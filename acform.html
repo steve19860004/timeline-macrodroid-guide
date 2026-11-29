@@ -73,6 +73,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=new URLSearchParams(location.search);
 const SHOP={n:(P.get('n')||'').slice(0,40),m:(P.get('m')||'').slice(0,20),t:(P.get('t')||'').slice(0,20),l:(P.get('l')||'').slice(0,40)};
+const API=/^(https:\/\/script\.google(usercontent)?\.com\/|http:\/\/localhost:\d+\/)/.test(P.get('api')||'')?P.get('api'):'';
 if(SHOP.n||SHOP.m)$('#shop').textContent=[SHOP.n,SHOP.m].filter(Boolean).join(' · ');
 
 const SVC=[['cold','❄️','不冷／不夠冷'],['heat','🔥','暖氣不熱'],['leak','💧','漏水／滴水'],['noise','🔊','有怪聲'],['smell','👃','有異味'],['power','⚡','跳電／開不了機'],['code','🔢','面板閃燈／出現代碼'],['wash','🧽','想清洗保養'],['install','🛠️','安裝新機／移機'],['other','💬','其他問題']];
@@ -94,9 +95,11 @@ const URG=['越快越好','這週內','不急，排得到就好'];
 let D={svc:[],kind:'',brand:'',units:'1',age:'',wash:'',d:{},code:'',ping:'',floor:'',name:'',phone:'',addr:'',times:[],urgent:'',note:''};
 let PH=[];
 try{const s=JSON.parse(localStorage.getItem('acform')||'null');if(s&&s.svc)D=Object.assign(D,s)}catch(e){}
+const pre=(P.get('svc')||'').split(',').filter(k=>SVC.some(x=>x[0]===k));if(pre.length&&!D.svc.length)D.svc=pre;
+let SLOTS=null,SLOT=null,SLOTERR='',sending=false;
 const keep=()=>{try{localStorage.setItem('acform',JSON.stringify(D))}catch(e){}};
 const only=k=>D.svc.length===1&&D.svc[0]===k;
-const STEPS=['svc','machine','detail','photo','contact','send'];
+const STEPS=API?['svc','machine','detail','photo','contact','time','send']:['svc','machine','detail','photo','contact','send'];
 let st=0;
 
 function opts(key,list,multi,one,val){const cur=val!==undefined?val:D[key];
@@ -128,10 +131,20 @@ function render(){
    <div class="q"><label class="f" style="margin-top:0" for="fname">怎麼稱呼</label><input id="fname" autocomplete="name" placeholder="例如 王先生" value="${esc(D.name)}">
    <label class="f" for="fphone">電話</label><input id="fphone" type="tel" autocomplete="tel" inputmode="tel" placeholder="09xx-xxx-xxx" value="${esc(D.phone)}">
    <label class="f" for="faddr">地址或區域</label><input id="faddr" autocomplete="street-address" placeholder="例如 台中市西屯區○○路" value="${esc(D.addr)}"></div>
-   <div class="q"><b>什麼時間方便？<small>（可複選）</small></b>${opts('times',TIMES,1)}</div>
+   ${API?'':`<div class="q"><b>什麼時間方便？<small>（可複選）</small></b>${opts('times',TIMES,1)}</div>`}
    <div class="q"><b>急不急？</b>${opts('urgent',URG,0,1)}</div>
    <div class="q"><b>還有要補充的嗎？<small>（選填）</small></b><textarea id="fnote" placeholder="例如 家裡有長輩怕熱、需要先打電話">${esc(D.note)}</textarea></div><div class="err" id="err"></div>`;
-  if(s==='send'){const t=buildText();
+  if(s==='time'){h=`<h2>選師傅到府的時間</h2><p class="hint">下面都是師傅還空著的時段${only('wash')?'，選好送出就預約成功':'，師傅看完狀況會再跟你確認'}。</p>`;
+    if(SLOTS===null){h+=`<div class="q">正在查詢師傅的空檔…</div>`;loadSlots()}
+    else if(SLOTERR)h+=`<div class="warn">${esc(SLOTERR)}</div>`;
+    else{const byDay={};SLOTS.forEach(x=>(byDay[x.date]=byDay[x.date]||[]).push(x));const W='日一二三四五六';
+      h+=Object.keys(byDay).slice(0,10).map(dt=>`<div class="q"><b>${dt.slice(5).replace('-','/')}（${W[byDay[dt][0].dow]}）</b><div class="opts">${byDay[dt].map(x=>{const on=SLOT&&SLOT.date===x.date&&SLOT.time===x.time;return`<button type="button" class="opt slot${on?' on':''}" data-d="${x.date}" data-t="${x.time}" aria-pressed="${on}">${x.time}–${x.end}</button>`}).join('')}</div></div>`).join('')||'<div class="warn">最近兩週都排滿了，請選下面的「請師傅跟我約時間」。</div>'}
+    const none=SLOT&&SLOT.none;h+=`<div class="q"><button type="button" class="opt slot${none?' on':''}" data-none="1" style="width:100%">都不方便，請師傅跟我約時間</button>${none?`<b style="margin-top:12px">什麼時間比較方便？<small>（可複選）</small></b>${opts('times',TIMES,1)}`:''}</div><div class="err" id="err"></div>`}
+  if(s==='send'&&API){const t=buildText().split('\n—— 以下代碼')[0].replace(/\n+$/,'');
+    h=`<h2>確認後送出</h2><p class="hint">按「送出」就完成了，照片會一起傳給師傅。</p><div class="sum">${esc(t)}${SLOT&&!SLOT.none?`\n預約時段：${esc(SLOT.date)} ${esc(SLOT.time)}`:''}</div>
+     <input name="website" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+     <div class="sendbox"><button class="btn" id="submitApi">${sending?'送出中…':'送出'}</button><div class="err" id="err"></div></div>`}
+  else if(s==='send'){const t=buildText();
     h=`<h2>確認後傳給師傅</h2><p class="hint">按下面綠色按鈕，選師傅的 LINE 聊天室就送出了。</p>
      <div class="sum">${esc(t.split('\n#AC1:')[0])}</div>
      <div class="sendbox"><button class="btn line" id="sendLine">用 LINE 傳給師傅</button>
@@ -143,7 +156,7 @@ function render(){
   $('#bar').style.width=((st+1)/STEPS.length*100)+'%';
   $('#back').style.visibility=st?'visible':'hidden';
   $('#next').style.display=s==='send'?'none':'';
-  $('#next').textContent=s==='contact'?'看一下內容':'下一步';
+  $('#next').textContent=(s==='contact'&&!API)||s==='time'?'看一下內容':'下一步';
   bind();window.scrollTo(0,0);
 }
 function bind(){
@@ -156,6 +169,8 @@ function bind(){
   const fo=document.getElementById('fother');if(fo)fo.oninput=()=>{D.d.other=fo.value;keep()};
   const ap=document.getElementById('addph');if(ap){const f=$('#phf');ap.onclick=()=>f.click();f.onchange=async()=>{for(const file of f.files){if(PH.length>=9)break;const d=await shrink(file);if(d)PH.push(d)}f.value='';drawPh()};drawPh()}
   const sl=document.getElementById('sendLine');if(sl)sl.onclick=send;
+  document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{SLOT=b.dataset.none?{none:true}:{date:b.dataset.d,time:b.dataset.t};const y=window.scrollY;render();window.scrollTo(0,y)});
+  const sa=document.getElementById('submitApi');if(sa)sa.onclick=submitApi;
   const cp=document.getElementById('copy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(buildText());cp.textContent='已複製 ✓'}catch(e){cp.textContent='無法複製，請改用上面的按鈕'}};
 }
 function drawPh(){const w=document.getElementById('phs');if(!w)return;w.innerHTML=PH.map((p,i)=>`<div><img src="${p.url}" alt="照片 ${i+1}"><button type="button" data-i="${i}" aria-label="刪除">×</button></div>`).join('');
@@ -165,6 +180,7 @@ function shrink(file){return new Promise(res=>{const img=new Image();img.onload=
 
 function check(){const s=STEPS[st];
   if(s==='svc'&&!D.svc.length)return'請至少選一個';
+  if(s==='time'&&!SLOT&&!SLOTERR)return'請選一個時段，或選「請師傅跟我約時間」';
   if(s==='contact'){if(!D.name.trim())return'請填怎麼稱呼';if(!/\d{6,}/.test(D.phone.replace(/\D/g,'')))return'請填電話，師傅才聯絡得到你'}
   return''}
 $('#next').onclick=()=>{const e=check();if(e){const box=document.getElementById('err');if(box)box.textContent=e;else alertBar(e);return}
@@ -193,6 +209,23 @@ async function send(){const text=buildText();
 function finish(){try{localStorage.removeItem('acform')}catch(e){}
   $('#main').innerHTML=`<div class="done"><div class="big">✅</div><h2>已經傳出去了</h2><p class="hint">師傅看到會盡快回覆你報價和時間。${PH.length?'別忘了把照片也傳給師傅。':''}</p></div>`;
   $('#next').style.display='none';$('#back').style.visibility='hidden';$('#bar').style.width='100%'}
+async function loadSlots(){try{const r=await fetch(API+'?action=slots');const j=await r.json();if(!j.ok)throw new Error(j.error);SLOTS=j.slots;SLOTERR=''}catch(e){SLOTS=[];SLOTERR='暫時查不到師傅的空檔，請選「請師傅跟我約時間」，或直接打電話。'}if(STEPS[st]==='time')render()}
+function toDataURL(blob){return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(blob)})}
+async function submitApi(){if(sending)return;sending=true;render();
+  try{const photos=[];for(const p of PH){const d=await toDataURL(p.blob);if(d)photos.push(d)}
+    const data={v:1,svc:D.svc,kind:D.kind.split('（')[0],brand:D.brand,units:D.units,age:D.age,wash:D.wash,d:D.d,code:D.code,ping:D.ping,floor:D.floor,name:D.name,phone:D.phone,addr:D.addr,times:SLOT&&!SLOT.none?[]:D.times,urgent:D.urgent,note:D.note,ph:PH.length,at:new Date().toISOString().slice(0,16)};
+    const hp=document.getElementById('hp');
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({data,photos,slot:SLOT&&!SLOT.none?SLOT:null,website:hp?hp.value:''})});
+    const j=await r.json();sending=false;
+    if(!j.ok){if(j.taken){SLOTS=null;SLOT=null;st=STEPS.indexOf('time');render();const w=document.createElement('div');w.className='warn';w.textContent=j.error;$('#main').prepend(w);return}throw new Error(j.error||'送出失敗')}
+    try{localStorage.removeItem('acform')}catch(e){}
+    const W='日一二三四五六';const sl=j.slot;const when=sl?`${sl.date.slice(5).replace('-','/')}（${W[new Date(sl.date+'T00:00:00+08:00').getDay()]}）${sl.time}`:'';
+    $('#main').innerHTML=`<div class="done"><div class="big">✅</div><h2>${sl?(j.status==='已預約'?'預約成功':'已送出，時段先幫你保留'):'已經送出了'}</h2>
+     <p class="hint">${sl?`時間：${esc(when)}<br>`:''}${j.status==='已預約'?'師傅會準時到府，有變動會先打電話給你。':'師傅看完狀況會打電話或傳訊息跟你確認報價和時間。'}</p>
+     ${SHOP.t?`<p class="hint">有急事可以直接打：<a href="tel:${esc(SHOP.t)}">${esc(SHOP.t)}</a></p>`:''}</div>`;
+    $('#next').style.display='none';$('#back').style.visibility='hidden';$('#bar').style.width='100%'}
+  catch(e){sending=false;render();const er=document.getElementById('err');if(er)er.textContent='送出失敗：'+e.message+'。請再按一次，或直接打電話。'}}
+if(API)document.querySelector('header p').textContent='不用打字，點一點就好，大約 1 分鐘。可以直接選師傅到府的時間，照片也能一起傳。';
 render();
 }
 </script>

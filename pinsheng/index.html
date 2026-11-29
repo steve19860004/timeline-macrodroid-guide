@@ -281,16 +281,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
 /* 設定：有 Google 日曆預約頁網址後填在 BOOK_URL */
 const SHOP={n:'品盛冷氣行',m:'呂昱暾',t:'0912132100',l:'steve19860001'};
 const BOOK_URL='https://calendar.app.google/zxkZeX9JvKLJAUeE7';
-const FORM_URL='../acform.html?'+new URLSearchParams(SHOP).toString();
+/* 網站後台（Google Apps Script）網址：填了之後，填單和預約合併成同一份表單，可上傳照片、直接選空檔 */
+const API='';
+const FORM_URL='../acform.html?'+new URLSearchParams(Object.assign({},SHOP,API?{api:API}:{})).toString();
 const LINE_ADD='https://line.me/R/ti/p/~'+encodeURIComponent(SHOP.l);
 const LINE_BOOK='https://line.me/R/msg/text/?'+encodeURIComponent('您好，我想預約冷氣清洗保養。\n台數：\n地址（區域）：\n方便的日期時段：');
 document.querySelectorAll('[data-form]').forEach(a=>a.href=FORM_URL);
 document.getElementById('formBtn').href=FORM_URL;
-const book=BOOK_URL||LINE_BOOK;
+const book=API?FORM_URL+'&svc=wash':(BOOK_URL||LINE_BOOK);
 document.querySelectorAll('[data-book]').forEach(a=>a.href=book);
 document.getElementById('bookBtn').href=book;
-if(BOOK_URL){document.querySelectorAll('[data-book],#bookBtn').forEach(a=>{a.target='_blank';a.rel='noopener'})}
-document.getElementById('lineBtn').href=LINE_ADD;document.getElementById('lineDock').href=LINE_ADD;
+if(BOOK_URL&&!API){document.querySelectorAll('[data-book],#bookBtn').forEach(a=>{a.target='_blank';a.rel='noopener'})}
+document.getElementById('lineBtn').href=LINE_ADD;
+if(API){document.getElementById('formBtn').lastChild.textContent='線上預約・填寫問題';document.querySelectorAll('.cta [data-form]').forEach(a=>a.lastChild.textContent='線上預約・填寫問題')}document.getElementById('lineDock').href=LINE_ADD;
 
 /* 價目：來自冷氣師傅助手 App 價格表 */
 const P=[

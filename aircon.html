@@ -84,6 +84,9 @@ details p{color:var(--sub)}
 .log{margin-top:20px;border-left:4px solid var(--blue);padding-left:18px}
 .log time{font-weight:700;color:var(--blue)}
 .pt{width:100%;border-collapse:collapse;font-size:15px}.pt th,.pt td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.pt th{color:var(--sub);font-weight:500}.pt th:last-child{text-align:right}.pt td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+
+.pnote{font-size:15px;color:var(--sub)}
+code{background:#eef3f8;padding:1px 6px;border-radius:5px}
 .cta{background:var(--deep);color:#fff;text-align:center}
 .cta h2{margin-bottom:14px}.cta p{color:#c4d8ee;margin-bottom:28px}
 footer{padding:28px 0 40px;font-size:14px;color:var(--sub)}
@@ -270,10 +273,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
  </div>
 </section>
 
+<section class="band" id="backend">
+ <div class="wrap">
+  <h2>網站後台設定教學（選用）</h2>
+  <p class="lead">設定好之後，客戶填單時可以直接上傳照片、選你空著的時段，一次送出；你的 Gmail 會收到通知，Google 日曆自動加上預約，App 按「同步」就抓得到。全部用你自己的 Google 帳號，免費。需要用電腦設定一次，大約 10 分鐘。</p>
+  <ol class="how">
+   <li><b>打開 Apps Script</b><br>電腦用 Chrome 打開 <code>script.google.com</code>，登入你的 Google 帳號，按「新專案」。</li>
+   <li><b>貼上程式</b><br>把編輯器裡原本的內容全部刪掉，貼上<a href="https://github.com/steve19860004/aircon-pro/blob/main/backend/Code.gs">後台程式</a>，把最上面的 <code>APP_KEY</code> 換成你自己想的一串英數字（像密碼一樣，不要給別人），店名也改成你的。按存檔。</li>
+   <li><b>授權</b><br>上方函式選單選「授權測試」，按「執行」→「審查權限」→ 選你的帳號 →「進階」→「前往…（不安全）」→「允許」。這是你自己寫的程式，所以 Google 會跳警告，放心按。</li>
+   <li><b>部署</b><br>右上角「部署」→「新增部署作業」→ 類型選「網頁應用程式」→ 執行身分選「我」、誰可以存取選「所有人」→ 部署，複製「網頁應用程式網址」。</li>
+   <li><b>填進 App</b><br>App 右上角 ⚙︎ →「網站聯動」：貼上網址、填剛剛的 APP_KEY，按「測試連線」看到「連線成功」就好了。之後在「需求單」傳給客戶的連結，就會變成可上傳照片、可選時段的版本。</li>
+  </ol>
+  <p class="pnote">之後如果改了程式，要到「部署」→「管理部署作業」→ 編輯 → 版本選「新版本」，網址才會用到新程式。</p>
+ </div>
+</section>
+
 <section class="band ice">
  <div class="wrap">
   <h2>更新紀錄</h2>
-  <div class="log"><p><time>2026-11-29</time>　v1.2.6：價格表新增「窗型清洗」，客戶需求單選窗型清洗時自動帶入。</p><p><time>2026-11-29</time>　v1.2：新增「客戶需求單」（客戶填互動表單傳 LINE，App 貼上自動分析原因、帶出報價、排時間、寫好回覆）；新增「工作報告」（施工前後照片對照、檢查項目、溫差、簽名，清洗報告自動更新保養日）；資料改存手機資料庫，照片多也放得下；AI 額度用完會顯示中文提示。</p><p><time>2026-11-29</time>　v1.1：價格表換成 2026 行情建議價（38 項收費，每項標出行情區間），基本安裝依 kW 分級，勘查估價加入排水管、樓層搬運、封板、插座、遮雨棚、RC 洗孔等項目。</p><p><time>2026-11-29</time>　v1.0.1 第一版：報價單、勘查估價、保養提醒、故障碼、聲音診斷。</p></div>
+  <div class="log"><p><time>2026-11-29</time>　v1.3：網站聯動。客戶在網站填單可直接上傳照片、選你 Google 日曆上空著的時段，一次送出；Gmail 收到通知、日曆自動加預約；App「需求單」按同步就抓到新案子，可看照片、確認或取消預約（日曆同步更新）、傳簡訊回覆。</p><p><time>2026-11-29</time>　v1.2.6：價格表新增「窗型清洗」，客戶需求單選窗型清洗時自動帶入。</p><p><time>2026-11-29</time>　v1.2：新增「客戶需求單」（客戶填互動表單傳 LINE，App 貼上自動分析原因、帶出報價、排時間、寫好回覆）；新增「工作報告」（施工前後照片對照、檢查項目、溫差、簽名，清洗報告自動更新保養日）；資料改存手機資料庫，照片多也放得下；AI 額度用完會顯示中文提示。</p><p><time>2026-11-29</time>　v1.1：價格表換成 2026 行情建議價（38 項收費，每項標出行情區間），基本安裝依 kW 分級，勘查估價加入排水管、樓層搬運、封板、插座、遮雨棚、RC 洗孔等項目。</p><p><time>2026-11-29</time>　v1.0.1 第一版：報價單、勘查估價、保養提醒、故障碼、聲音診斷。</p></div>
  </div>
 </section>
 
