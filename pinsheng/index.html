@@ -144,10 +144,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
    <div>
     <span class="area">台北市・新北市・桃園市</span>
     <h1>冷氣安裝<br>清洗保養・維修<br><span style="color:#ffd2ad">找品盛就對了</span></h1>
-    <p>冷氣不冷、漏水、有怪聲？點一點把狀況告訴師傅，不用打字，呂師傅會直接回覆報價和可以到府的時間。</p>
+    <p>清洗保養：選台數、看價格，直接預約時間。<br>冷氣有問題或要安裝：點一點說狀況、拍照，呂師傅看完回覆報價和時間。</p>
     <div class="acts">
-     <a class="btn b-or" id="formBtn" href="#"><svg width="22" height="22"><use href="#i-form"/></svg>填寫冷氣問題</a>
-     <a class="btn b-wh" id="bookBtn" href="#">預約清洗保養</a>
+     <a class="btn b-or" id="bookBtn" href="#"><svg width="22" height="22"><use href="#i-drop"/></svg>預約清洗（看價格）</a>
+     <a class="btn b-wh" id="formBtn" href="#">冷氣有問題・安裝估價</a>
      <a class="btn b-ol" href="tel:0912132100"><svg width="20" height="20"><use href="#i-phone"/></svg>0912-132-100</a>
     </div>
     <div class="facts"><span>價目公開</span><span>先報價、同意才施工</span><span>完工附工作報告</span><span>週一至週五 9:00–17:00</span></div>
@@ -219,8 +219,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
  <div class="wrap">
   <h2>服務流程</h2>
   <div class="flow">
-   <div class="st"><i>1</i><div><b>填寫冷氣問題</b><span>點一點，約 1 分鐘</span></div></div>
-   <div class="st"><i>2</i><div><b>師傅回覆報價</b><span>LINE 回覆價格與時間</span></div></div>
+   <div class="st"><i>1</i><div><b>線上預約或填單</b><span>點一點，約 1 分鐘</span></div></div>
+   <div class="st"><i>2</i><div><b>確認價格時間</b><span>清洗直接排好，問題師傅報價</span></div></div>
    <div class="st"><i>3</i><div><b>到府施工</b><span>額外處理先問過您</span></div></div>
    <div class="st"><i>4</i><div><b>完工報告</b><span>前後照片、檢查結果</span></div></div>
    <div class="st"><i>5</i><div><b>保養提醒</b><span>該洗冷氣時通知您</span></div></div>
@@ -257,10 +257,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
 
 <section class="band cta">
  <div class="wrap">
-  <h2>冷氣有狀況，先填單問問看</h2>
-  <p>不用打字，點一點就好。呂師傅看了會回覆報價和可以過去的時間。</p>
+  <h2>清洗直接預約，問題拍照問師傅</h2>
+  <p>不用打字，點一點就好。</p>
   <div class="acts">
-   <a class="btn b-or" data-form href="#"><svg width="22" height="22"><use href="#i-form"/></svg>填寫冷氣問題</a>
+   <a class="btn b-or" data-book href="#"><svg width="22" height="22"><use href="#i-drop"/></svg>預約清洗</a>
+   <a class="btn b-wh" data-form href="#">冷氣有問題・估價</a>
    <a class="btn b-ln" id="lineBtn" href="#"><svg width="20" height="20"><use href="#i-chat"/></svg>加 LINE 詢問</a>
    <a class="btn b-ol" href="tel:0912132100"><svg width="20" height="20"><use href="#i-phone"/></svg>撥打 0912-132-100</a>
   </div>
@@ -273,7 +274,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
 <nav class="dock" aria-label="快速聯絡">
  <a href="tel:0912132100"><svg><use href="#i-phone"/></svg>打電話</a>
  <a class="l" id="lineDock" href="#"><svg><use href="#i-chat"/></svg>LINE</a>
- <a class="f" data-form href="#"><svg><use href="#i-form"/></svg>填寫問題</a>
+ <a class="f" data-book href="#"><svg><use href="#i-drop"/></svg>預約清洗</a>
 </nav>
 
 <script>
@@ -283,17 +284,19 @@ const SHOP={n:'品盛冷氣行',m:'呂昱暾',t:'0912132100',l:'steve19860001'};
 const BOOK_URL='https://calendar.app.google/zxkZeX9JvKLJAUeE7';
 /* 網站後台（Google Apps Script）網址：填了之後，填單和預約合併成同一份表單，可上傳照片、直接選空檔 */
 const API='';
-const FORM_URL='../acform.html?'+new URLSearchParams(Object.assign({},SHOP,API?{api:API}:{})).toString();
+const WP='1500,2500,2500';   /* 分離式掛洗、拆洗、窗型清洗（每台） */
+const FORM_URL='../acform.html?'+new URLSearchParams(Object.assign({},SHOP,{wp:WP},API?{api:API}:{})).toString()+'&mode=fix';
+const WASH_URL='../acform.html?'+new URLSearchParams(Object.assign({},SHOP,{wp:WP},API?{api:API}:{})).toString()+'&mode=wash';
 const LINE_ADD='https://line.me/R/ti/p/~'+encodeURIComponent(SHOP.l);
 const LINE_BOOK='https://line.me/R/msg/text/?'+encodeURIComponent('您好，我想預約冷氣清洗保養。\n台數：\n地址（區域）：\n方便的日期時段：');
 document.querySelectorAll('[data-form]').forEach(a=>a.href=FORM_URL);
 document.getElementById('formBtn').href=FORM_URL;
-const book=API?FORM_URL+'&svc=wash':(BOOK_URL||LINE_BOOK);
+const book=API?WASH_URL:(BOOK_URL||LINE_BOOK);
 document.querySelectorAll('[data-book]').forEach(a=>a.href=book);
 document.getElementById('bookBtn').href=book;
 if(BOOK_URL&&!API){document.querySelectorAll('[data-book],#bookBtn').forEach(a=>{a.target='_blank';a.rel='noopener'})}
 document.getElementById('lineBtn').href=LINE_ADD;
-if(API){document.getElementById('formBtn').lastChild.textContent='線上預約・填寫問題';document.querySelectorAll('.cta [data-form]').forEach(a=>a.lastChild.textContent='線上預約・填寫問題')}document.getElementById('lineDock').href=LINE_ADD;
+document.getElementById('lineDock').href=LINE_ADD;
 
 /* 價目：來自冷氣師傅助手 App 價格表 */
 const P=[

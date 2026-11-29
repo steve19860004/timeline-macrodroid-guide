@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>冷氣問題填寫單</title>
-<meta name="description" content="冷氣不冷、漏水、有怪聲？點幾下說明狀況，師傅馬上回覆報價和時間。">
-<meta property="og:title" content="冷氣問題填寫單｜點幾下，師傅馬上回覆">
-<meta property="og:description" content="不用打字，選一選就能把冷氣狀況說清楚，送出後直接傳到 LINE 給師傅。">
+<title>冷氣預約・問題填寫</title>
+<meta name="description" content="冷氣清洗直接線上預約；冷氣不冷、漏水、有怪聲，拍照給師傅看，師傅回覆報價和時間。">
+<meta property="og:title" content="冷氣清洗預約・冷氣問題填寫">
+<meta property="og:description" content="清洗看得到價格、直接選時間；冷氣有問題拍照給師傅，馬上回覆報價。">
 <style>
 :root{--blue:#0b6bcb;--deep:#07345f;--ice:#eef5fc;--ink:#13202d;--sub:#536273;--line:#d9e3ee;--ok:#18864b;--orange:#ff7a1a}
 *{box-sizing:border-box;min-width:0}
@@ -18,7 +18,6 @@ header p{margin:0;color:#dcecff;font-size:15px}
 .bar{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:14px;overflow:hidden}
 .bar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
 main{max-width:640px;margin:0 auto;padding:16px 14px 120px}
-.step{display:none}.step.on{display:block}
 h2{font-size:21px;margin:6px 0 4px}
 .hint{color:var(--sub);font-size:15px;margin:0 0 12px}
 .q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
@@ -29,9 +28,26 @@ h2{font-size:21px;margin:6px 0 4px}
 .opt{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:16px;text-align:left;color:var(--ink);cursor:pointer}
 .opt .ic{font-size:22px;line-height:1}
 .opt.on{border-color:var(--blue);background:#e6f0fb;font-weight:700}
-.opt:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #8cc0f5;outline-offset:2px}
+.opt[disabled]{opacity:.4;cursor:not-allowed}
+.opt small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,.mode:focus-visible{outline:3px solid #8cc0f5;outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips .opt{min-height:44px;padding:8px 14px;border-radius:99px}
+.mode{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;font:inherit;color:var(--ink);cursor:pointer}
+.mode .t{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900}
+.mode .t span{font-size:28px}
+.mode p{margin:6px 0 0;color:var(--sub);font-size:15px}
+.mode .tag{display:inline-block;margin-top:10px;background:#e3f4ea;color:var(--ok);font-weight:700;font-size:14px;border-radius:99px;padding:3px 12px}
+.mode .tag.b{background:#e6f0fb;color:var(--blue)}
+.mode:hover{border-color:var(--blue)}
+.step{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+.step+.step{border-top:1px solid var(--line)}
+.step .n{display:flex;align-items:center;gap:6px}
+.step .n button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:22px;color:var(--blue);cursor:pointer}
+.step .n output{min-width:34px;text-align:center;font-size:20px;font-weight:700}
+.price{background:var(--deep);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.price .row{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:#cfe3fa}
+.price .tot{display:flex;justify-content:space-between;font-size:22px;font-weight:900;margin-top:6px}
 input,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 textarea{min-height:90px}
 label.f{display:block;font-size:15px;color:var(--sub);margin:10px 0 4px}
@@ -45,8 +61,9 @@ label.f{display:block;font-size:15px;color:var(--sub);margin:10px 0 4px}
 .nav .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
 .btn{flex:1;min-height:52px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:17px;background:var(--blue);color:#fff;cursor:pointer}
 .btn.g{flex:0 0 32%;background:#e6f0fb;color:var(--blue)}
+.btn.or{background:var(--orange)}
 .btn.line{background:#06c755}
-.btn[disabled]{opacity:.45}
+.btn[disabled]{opacity:.5}
 .sum{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;white-space:pre-wrap;font-size:15px;line-height:1.7}
 .done{text-align:center;padding:30px 10px}
 .done .big{font-size:54px}
@@ -59,9 +76,9 @@ label.f{display:block;font-size:15px;color:var(--sub);margin:10px 0 4px}
 </head>
 <body>
 <header>
-  <div class="shop" id="shop">冷氣師傅助手</div>
-  <h1>冷氣問題填寫單</h1>
-  <p>不用打字，點一點就好，大約 1 分鐘。填完傳給師傅，師傅會回你報價和可以來的時間。</p>
+  <div class="shop" id="shop">冷氣師傅</div>
+  <h1 id="ttl">冷氣預約・問題填寫</h1>
+  <p id="sub">點一點就好，不用打字。</p>
   <div class="bar"><i id="bar"></i></div>
 </header>
 <main id="main"></main>
@@ -74,9 +91,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const P=new URLSearchParams(location.search);
 const SHOP={n:(P.get('n')||'').slice(0,40),m:(P.get('m')||'').slice(0,20),t:(P.get('t')||'').slice(0,20),l:(P.get('l')||'').slice(0,40)};
 const API=/^(https:\/\/script\.google(usercontent)?\.com\/|http:\/\/localhost:\d+\/)/.test(P.get('api')||'')?P.get('api'):'';
+const WP=(P.get('wp')||'').split(',').map(Number);const HASWP=WP.length===3&&WP.every(n=>n>0);
+const [W_STD,W_DEEP,W_WIN]=HASWP?WP:[0,0,0];
 if(SHOP.n||SHOP.m)$('#shop').textContent=[SHOP.n,SHOP.m].filter(Boolean).join(' · ');
 
-const SVC=[['cold','❄️','不冷／不夠冷'],['heat','🔥','暖氣不熱'],['leak','💧','漏水／滴水'],['noise','🔊','有怪聲'],['smell','👃','有異味'],['power','⚡','跳電／開不了機'],['code','🔢','面板閃燈／出現代碼'],['wash','🧽','想清洗保養'],['install','🛠️','安裝新機／移機'],['other','💬','其他問題']];
+const SVC=[['cold','❄️','不冷／不夠冷'],['heat','🔥','暖氣不熱'],['leak','💧','漏水／滴水'],['noise','🔊','有怪聲'],['smell','👃','有異味'],['power','⚡','跳電／開不了機'],['code','🔢','面板閃燈／出現代碼'],['install','🛠️','安裝新機／移機'],['other','💬','其他問題']];
 const KIND=['分離式（掛在牆上，外面有室外機）','窗型（裝在窗戶或牆洞）','吊隱式（藏在天花板裡）','一對多（一台室外機接好幾台）','不知道'];
 const BRAND=['大金','日立','國際牌','三菱','東元','聲寶','LG','格力','華菱','禾聯','奇美','其他','不知道'];
 const AGE=['1 年內','1–3 年','3–5 年','5–10 年','10 年以上','不知道'];
@@ -91,141 +110,154 @@ const DETAIL={
  install:[['instType','要做什麼？',0,['新裝（原本沒冷氣）','換新機（要拆舊機）','移機']],['lift','有沒有電梯？',0,['有電梯','沒有電梯','透天／平房']],['outPos','室外機要放哪裡？',0,['地面或陽台','外牆要吊掛','頂樓','還不確定']],['hasHole','牆上有沒有冷氣孔？',0,['已經有冷氣孔','需要打洞','不確定']]]};
 const TIMES=['平日上午','平日下午','平日晚上','週六','週日'];
 const URG=['越快越好','這週內','不急，排得到就好'];
+const METHOD=[['掛洗','不拆機，直接清洗內部',W_STD],['拆洗','拆開洗得最徹底，很久沒洗、有霉味建議',W_DEEP],['請師傅建議','到現場看了再決定',0]];
+const ACCESS=['可以（陽台、地面、頂樓）','不行（外牆要吊掛）','不確定'];
 
-let D={svc:[],kind:'',brand:'',units:'1',age:'',wash:'',d:{},code:'',ping:'',floor:'',name:'',phone:'',addr:'',times:[],urgent:'',note:''};
-let PH=[];
-try{const s=JSON.parse(localStorage.getItem('acform')||'null');if(s&&s.svc)D=Object.assign(D,s)}catch(e){}
-const pre=(P.get('svc')||'').split(',').filter(k=>SVC.some(x=>x[0]===k));if(pre.length&&!D.svc.length)D.svc=pre;
-let SLOTS=null,SLOT=null,SLOTERR='',sending=false;
-const keep=()=>{try{localStorage.setItem('acform',JSON.stringify(D))}catch(e){}};
+const blank=()=>({mode:'',svc:[],kind:'',brand:'',units:'1',age:'',wash:'',d:{},code:'',ping:'',floor:'',wc:{split:1,window:0,method:'',access:''},name:'',phone:'',addr:'',times:[],urgent:'',note:''});
+let D=blank(),PH=[];
+try{const s=JSON.parse(localStorage.getItem('acform2')||'null');if(s&&s.mode)D=Object.assign(blank(),s)}catch(e){}
+const keep=()=>{try{localStorage.setItem('acform2',JSON.stringify(D))}catch(e){}};
+const pm=P.get('mode')||(P.get('svc')==='wash'?'wash':'');if(pm==='wash'||pm==='fix'){if(D.mode!==pm){D=blank();D.mode=pm}}
+let SLOTS=null,SLOT=null,SLOTERR='',sending=false,st=0;
+
+function steps(){if(D.mode==='wash')return['mode','wclean','contact'].concat(API?['time']:[],['send']);
+  if(D.mode==='fix'){const s=['mode','svc','machine'];if(D.svc.some(k=>DETAIL[k]||k==='code'||k==='other'))s.push('detail');return s.concat(['photo','contact','send'])}return['mode']}
 const only=k=>D.svc.length===1&&D.svc[0]===k;
-const STEPS=API?['svc','machine','detail','photo','contact','time','send']:['svc','machine','detail','photo','contact','send'];
-let st=0;
+const deepBlocked=()=>D.wc.access==='不行（外牆要吊掛）';
+function washCalc(){const w=D.wc,lines=[];let lo=0,hi=0;
+  if(w.split>0){const m=deepBlocked()&&w.method==='拆洗'?'掛洗':w.method;
+    if(m==='請師傅建議'||!m){lo+=w.split*W_STD;hi+=w.split*W_DEEP;lines.push([`分離式 ${w.split} 台（現場決定掛洗或拆洗）`,`$${(w.split*W_STD).toLocaleString()}–${(w.split*W_DEEP).toLocaleString()}`])}
+    else{const p=m==='拆洗'?W_DEEP:W_STD;lo+=w.split*p;hi+=w.split*p;lines.push([`分離式${m} ${w.split} 台 × $${p.toLocaleString()}`,`$${(w.split*p).toLocaleString()}`])}}
+  if(w.window>0){lo+=w.window*W_WIN;hi+=w.window*W_WIN;lines.push([`窗型清洗 ${w.window} 台 × $${W_WIN.toLocaleString()}`,`$${(w.window*W_WIN).toLocaleString()}`])}
+  return{lines,lo,hi,text:lo===hi?`$${lo.toLocaleString()}`:`$${lo.toLocaleString()}–${hi.toLocaleString()}`}}
 
 function opts(key,list,multi,one,val){const cur=val!==undefined?val:D[key];
   return`<div class="opts${one?' one':''}">${list.map(o=>{const v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[2]:o,ic=Array.isArray(o)?`<span class="ic">${o[1]}</span>`:'';
   const on=multi?(cur||[]).includes(v):cur===v;return`<button type="button" class="opt${on?' on':''}" data-k="${esc(key)}" data-v="${esc(v)}" data-m="${multi?1:0}" aria-pressed="${on}">${ic}${esc(t)}</button>`}).join('')}</div>`}
 function chips(key,list){return`<div class="chips">${list.map(v=>`<button type="button" class="opt${D[key]===v?' on':''}" data-k="${key}" data-v="${esc(v)}" data-m="0" aria-pressed="${D[key]===v}">${esc(v)}</button>`).join('')}</div>`}
+function counter(k,label,sub){return`<div class="step"><div><b>${label}</b>${sub?`<div class="hint" style="margin:0">${sub}</div>`:''}</div><div class="n"><button type="button" data-c="${k}" data-d="-1" aria-label="減少">−</button><output>${D.wc[k]}</output><button type="button" data-c="${k}" data-d="1" aria-label="增加">＋</button></div></div>`}
+function priceBox(){if(!HASWP)return'';const c=washCalc();if(!c.lines.length)return'';
+  return`<div class="price">${c.lines.map(l=>`<div class="row"><span>${esc(l[0])}</span><span>${esc(l[1])}</span></div>`).join('')}<div class="tot"><span>預估費用</span><span>${esc(c.text)}</span></div></div>`}
 
-function render(){
-  const s=STEPS[st];let h='';
-  if(s==='svc')h=`<h2>冷氣怎麼了？</h2><p class="hint">可以選好幾個。</p><div class="q">${opts('svc',SVC,1)}</div>`;
+function render(){const S=steps(),s=S[st];let h='';
+  $('#ttl').textContent=D.mode==='wash'?'冷氣清洗預約':D.mode==='fix'?'冷氣問題・安裝估價':'冷氣預約・問題填寫';
+  $('#sub').textContent=D.mode==='wash'?(API?'選台數、看價格、選時間，送出就預約好了。':'選台數、看價格，送出後師傅跟你約時間。'):D.mode==='fix'?'點選狀況、拍幾張照片，師傅看完會回覆報價和時間。':'請先選你要做什麼。';
+  if(s==='mode')h=`<h2>你要做什麼？</h2><p class="hint">選一個就好。</p>
+    <button type="button" class="mode" data-mode="wash"><div class="t"><span>🧽</span>冷氣清洗保養</div><p>${HASWP?`分離式掛洗 $${W_STD.toLocaleString()}、拆洗 $${W_DEEP.toLocaleString()}，窗型 $${W_WIN.toLocaleString()}（每台）`:'分離式、窗型冷氣清洗'}</p><span class="tag">${API?'看得到價格，直接選時間預約':'看得到價格'}</span></button>
+    <button type="button" class="mode" data-mode="fix"><div class="t"><span>🛠️</span>冷氣有問題・安裝估價</div><p>不冷、漏水、有怪聲、跳電、閃燈，或要安裝、移機</p><span class="tag b">拍照給師傅看，師傅回覆報價和時間</span></button>`;
+  if(s==='wclean'){const w=D.wc;h=`<h2>要洗幾台？</h2><p class="hint">價格會直接算給你看。</p>
+    <div class="q">${counter('split','分離式','掛在牆上，外面有室外機')}${counter('window','窗型','裝在窗戶或牆洞')}</div>
+    ${w.split>0?`<div class="q"><b>分離式要怎麼洗？</b><div class="opts one">${METHOD.map(([v,sub,p])=>{const dis=v==='拆洗'&&deepBlocked();const on=w.method===v&&!dis;return`<button type="button" class="opt${on?' on':''}" data-w="method" data-v="${v}" ${dis?'disabled':''}><span style="flex:1">${v}<small>${sub}</small></span>${p&&HASWP?`<b>$${p.toLocaleString()}</b>`:''}</button>`}).join('')}</div></div>
+     <div class="q"><b>師傅到得了室外機嗎？<small>（拆洗要先在室外機回收冷媒）</small></b><div class="opts one">${ACCESS.map(v=>`<button type="button" class="opt${w.access===v?' on':''}" data-w="access" data-v="${v}">${v}</button>`).join('')}</div>${deepBlocked()?'<div class="warn" style="margin-bottom:0">室外機到不了就沒辦法拆洗，只能掛洗。</div>':''}</div>`:''}
+    <div class="q"><b>上次清洗是多久前？</b>${chips('wash',WASH)}</div>${priceBox()}<div class="err" id="err"></div>`}
+  if(s==='svc')h=`<h2>冷氣怎麼了？</h2><p class="hint">可以選好幾個。</p><div class="q">${opts('svc',SVC,1)}</div><div class="err" id="err"></div>`;
   if(s==='machine')h=`<h2>是哪一種冷氣？</h2><p class="hint">不確定的選「不知道」就好。</p>
-   <div class="q"><b>機型</b>${opts('kind',KIND,0,1)}</div>
-   <div class="q"><b>品牌</b>${chips('brand',BRAND)}</div>
+   <div class="q"><b>機型</b>${opts('kind',KIND,0,1)}</div><div class="q"><b>品牌</b>${chips('brand',BRAND)}</div>
    <div class="q"><b>${only('install')?'要裝幾台？':'有問題的有幾台？'}</b>${chips('units',['1','2','3','4 台以上'])}</div>
    ${only('install')?'':`<div class="q"><b>大概用幾年了？</b>${chips('age',AGE)}</div><div class="q"><b>上次清洗是多久前？</b>${chips('wash',WASH)}</div>`}`;
-  if(s==='detail'){const parts=D.svc.filter(k=>DETAIL[k]||k==='code'||k==='install'||k==='other');
-    h=`<h2>再多說一點</h2><p class="hint">選得越清楚，報價越準。</p>`;
+  if(s==='detail'){h=`<h2>再多說一點</h2><p class="hint">選得越清楚，報價越準。</p>`;
     D.svc.forEach(k=>{const name=(SVC.find(x=>x[0]===k)||[])[2];
       if(DETAIL[k])DETAIL[k].forEach(([qk,qt,multi,list])=>{h+=`<div class="q"><b>${esc(name)}：${esc(qt)}${multi?' <small>（可複選）</small>':''}</b>${opts('d.'+qk,list,multi,0,D.d[qk])}</div>`});
-      if(k==='code')h+=`<div class="q"><b>面板或燈號顯示什麼？</b><input id="fcode" placeholder="例如 U4、E7，或「運轉燈閃 5 下」" value="${esc(D.code)}"><p class="tips" style="padding:0;list-style:none">也可以下一步直接拍照給師傅看。</p></div>`;
+      if(k==='code')h+=`<div class="q"><b>面板或燈號顯示什麼？</b><input id="fcode" placeholder="例如 U4、E7，或「運轉燈閃 5 下」" value="${esc(D.code)}"></div>`;
       if(k==='install')h+=`<div class="q"><b>房間大約幾坪？幾樓？</b><div style="display:flex;gap:8px"><input id="fping" inputmode="decimal" placeholder="坪數，例如 6" value="${esc(D.ping)}"><input id="ffloor" inputmode="numeric" placeholder="樓層，例如 4" value="${esc(D.floor)}"></div></div>`;
-      if(k==='other')h+=`<div class="q"><b>請簡單說一下</b><textarea id="fother" placeholder="想到什麼寫什麼就好">${esc(D.d.other||'')}</textarea></div>`});
-    if(!parts.length)h+=`<div class="q">這一步沒有要問的，直接按「下一步」。</div>`}
-  if(s==='photo')h=`<h2>拍幾張照片（建議）</h2><p class="hint">有照片師傅判斷會準很多。沒有也可以跳過。</p>
+      if(k==='other')h+=`<div class="q"><b>請簡單說一下</b><textarea id="fother" placeholder="想到什麼寫什麼就好">${esc(D.d.other||'')}</textarea></div>`})}
+  if(s==='photo')h=`<h2>拍幾張照片給師傅看</h2><p class="hint">有照片，師傅才能直接報價。真的沒辦法拍也可以跳過。</p>
    <div class="q"><button type="button" class="add" id="addph">📷 拍照或從相簿選</button><input type="file" id="phf" accept="image/*" multiple hidden>
-   <div class="photos" id="phs"></div>
-   <ul class="tips"><li>整台室內機、室外機各一張</li><li>機器側面的貼紙（銘牌，有型號）</li><li>漏水、閃燈、壞掉的地方拍近一點</li></ul></div>`;
+   <div class="photos" id="phs"></div><ul class="tips"><li>整台室內機、室外機各一張</li><li>機器側面的貼紙（銘牌，有型號）</li><li>漏水、閃燈、壞掉的地方拍近一點</li>${only('install')?'<li>要裝的位置、室外機要放的地方</li>':''}</ul></div>`;
   if(s==='contact')h=`<h2>怎麼聯絡你？</h2>
    <div class="q"><label class="f" style="margin-top:0" for="fname">怎麼稱呼</label><input id="fname" autocomplete="name" placeholder="例如 王先生" value="${esc(D.name)}">
    <label class="f" for="fphone">電話</label><input id="fphone" type="tel" autocomplete="tel" inputmode="tel" placeholder="09xx-xxx-xxx" value="${esc(D.phone)}">
-   <label class="f" for="faddr">地址或區域</label><input id="faddr" autocomplete="street-address" placeholder="例如 台中市西屯區○○路" value="${esc(D.addr)}"></div>
-   ${API?'':`<div class="q"><b>什麼時間方便？<small>（可複選）</small></b>${opts('times',TIMES,1)}</div>`}
-   <div class="q"><b>急不急？</b>${opts('urgent',URG,0,1)}</div>
-   <div class="q"><b>還有要補充的嗎？<small>（選填）</small></b><textarea id="fnote" placeholder="例如 家裡有長輩怕熱、需要先打電話">${esc(D.note)}</textarea></div><div class="err" id="err"></div>`;
-  if(s==='time'){h=`<h2>選師傅到府的時間</h2><p class="hint">下面都是師傅還空著的時段${only('wash')?'，選好送出就預約成功':'，師傅看完狀況會再跟你確認'}。</p>`;
+   <label class="f" for="faddr">地址</label><input id="faddr" autocomplete="street-address" placeholder="例如 桃園市中壢區○○路○號○樓" value="${esc(D.addr)}"></div>
+   ${D.mode==='fix'||!API?`<div class="q"><b>什麼時間方便師傅過去？<small>（可複選）</small></b>${opts('times',TIMES,1)}</div>`:''}
+   ${D.mode==='fix'?`<div class="q"><b>急不急？</b>${opts('urgent',URG,0,1)}</div>`:''}
+   <div class="q"><b>還有要補充的嗎？<small>（選填）</small></b><textarea id="fnote" placeholder="例如 需要先打電話、停車位置">${esc(D.note)}</textarea></div><div class="err" id="err"></div>`;
+  if(s==='time'){h=`<h2>選師傅到府的時間</h2><p class="hint">下面都是師傅還空著的時段，選好送出就預約成功。</p>`;
     if(SLOTS===null){h+=`<div class="q">正在查詢師傅的空檔…</div>`;loadSlots()}
     else if(SLOTERR)h+=`<div class="warn">${esc(SLOTERR)}</div>`;
     else{const byDay={};SLOTS.forEach(x=>(byDay[x.date]=byDay[x.date]||[]).push(x));const W='日一二三四五六';
       h+=Object.keys(byDay).slice(0,10).map(dt=>`<div class="q"><b>${dt.slice(5).replace('-','/')}（${W[byDay[dt][0].dow]}）</b><div class="opts">${byDay[dt].map(x=>{const on=SLOT&&SLOT.date===x.date&&SLOT.time===x.time;return`<button type="button" class="opt slot${on?' on':''}" data-d="${x.date}" data-t="${x.time}" aria-pressed="${on}">${x.time}–${x.end}</button>`}).join('')}</div></div>`).join('')||'<div class="warn">最近兩週都排滿了，請選下面的「請師傅跟我約時間」。</div>'}
     const none=SLOT&&SLOT.none;h+=`<div class="q"><button type="button" class="opt slot${none?' on':''}" data-none="1" style="width:100%">都不方便，請師傅跟我約時間</button>${none?`<b style="margin-top:12px">什麼時間比較方便？<small>（可複選）</small></b>${opts('times',TIMES,1)}`:''}</div><div class="err" id="err"></div>`}
-  if(s==='send'&&API){const t=buildText().split('\n—— 以下代碼')[0].replace(/\n+$/,'');
-    h=`<h2>確認後送出</h2><p class="hint">按「送出」就完成了，照片會一起傳給師傅。</p><div class="sum">${esc(t)}${SLOT&&!SLOT.none?`\n預約時段：${esc(SLOT.date)} ${esc(SLOT.time)}`:''}</div>
+  if(s==='send'){const t=buildText(true);const wash=D.mode==='wash';
+    h=`<h2>${wash?'確認預約內容':'確認後送給師傅'}</h2><p class="hint">${API?(wash?'按「確認預約」就完成了。':'按「送出」，照片會一起傳給師傅，師傅看完會回覆報價。'):'按下面綠色按鈕，選師傅的 LINE 聊天室就送出了。'}</p>
+     ${wash?priceBox():''}<div class="sum">${esc(t)}</div>
      <input name="website" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-     <div class="sendbox"><button class="btn" id="submitApi">${sending?'送出中…':'送出'}</button><div class="err" id="err"></div></div>`}
-  else if(s==='send'){const t=buildText();
-    h=`<h2>確認後傳給師傅</h2><p class="hint">按下面綠色按鈕，選師傅的 LINE 聊天室就送出了。</p>
-     <div class="sum">${esc(t.split('\n#AC1:')[0])}</div>
-     <div class="sendbox"><button class="btn line" id="sendLine">用 LINE 傳給師傅</button>
-     ${PH.length?`<div class="warn">LINE 的文字分享帶不了照片。傳完文字後，請再到聊天室把剛剛拍的 ${PH.length} 張照片傳給師傅。</div>`:''}
-     <button class="btn g" id="copy" style="flex:none">複製內容</button>
-     ${SHOP.l?`<a class="btn g" style="flex:none;display:grid;place-items:center;text-decoration:none" href="https://line.me/R/ti/p/${encodeURIComponent(SHOP.l.startsWith('@')?SHOP.l:'~'+SHOP.l)}">還沒加師傅 LINE？先加好友</a>`:''}
+     <div class="sendbox">${API?`<button class="btn ${wash?'or':''}" id="submitApi">${sending?'送出中…':wash?'確認預約':'送出給師傅報價'}</button>`:`<button class="btn line" id="sendLine">用 LINE 傳給師傅</button>${PH.length?`<div class="warn">LINE 的文字分享帶不了照片。傳完文字後，請再到聊天室把剛剛拍的 ${PH.length} 張照片傳給師傅。</div>`:''}`}
+     <div class="err" id="err"></div>
      ${SHOP.t?`<p class="hint" style="text-align:center;margin-top:6px">也可以直接打電話：<a href="tel:${esc(SHOP.t)}">${esc(SHOP.t)}</a></p>`:''}</div>`}
-  $('#main').innerHTML=`<section class="step on">${h}</section>`;
-  $('#bar').style.width=((st+1)/STEPS.length*100)+'%';
+  $('#main').innerHTML=h;
+  $('#bar').style.width=((st+1)/Math.max(S.length,3)*100)+'%';
   $('#back').style.visibility=st?'visible':'hidden';
-  $('#next').style.display=s==='send'?'none':'';
-  $('#next').textContent=(s==='contact'&&!API)||s==='time'?'看一下內容':'下一步';
-  bind();window.scrollTo(0,0);
-}
+  $('#next').style.display=s==='send'||s==='mode'?'none':'';
+  $('#next').textContent=S[st+1]==='send'?'看一下內容':'下一步';
+  bind();window.scrollTo(0,0)}
+
 function bind(){
-  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v,m=b.dataset.m==='1';
+  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(D.mode!==b.dataset.mode){const n=blank();n.name=D.name;n.phone=D.phone;n.addr=D.addr;D=n;D.mode=b.dataset.mode}keep();st=1;render()});
+  document.querySelectorAll('.opt[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v,m=b.dataset.m==='1';
     if(k.startsWith('d.')){const kk=k.slice(2);if(m){const a=D.d[kk]||[];D.d[kk]=a.includes(v)?a.filter(x=>x!==v):a.concat(v)}else D.d[kk]=v}
-    else if(m){D[k]=D[k].includes(v)?D[k].filter(x=>x!==v):D[k].concat(v)}else D[k]=v;
-    keep();const y=window.scrollY;render();window.scrollTo(0,y)});
+    else if(m){D[k]=D[k].includes(v)?D[k].filter(x=>x!==v):D[k].concat(v)}else D[k]=v;keep();rerender()});
+  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{D.wc[b.dataset.w]=b.dataset.v;if(deepBlocked()&&D.wc.method==='拆洗')D.wc.method='掛洗';keep();rerender()});
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;D.wc[k]=Math.max(0,Math.min(20,D.wc[k]+Number(b.dataset.d)));keep();rerender()});
   const map={fcode:'code',fping:'ping',ffloor:'floor',fname:'name',fphone:'phone',faddr:'addr',fnote:'note'};
   for(const id in map){const el=document.getElementById(id);if(el)el.oninput=()=>{D[map[id]]=el.value;keep()}}
   const fo=document.getElementById('fother');if(fo)fo.oninput=()=>{D.d.other=fo.value;keep()};
   const ap=document.getElementById('addph');if(ap){const f=$('#phf');ap.onclick=()=>f.click();f.onchange=async()=>{for(const file of f.files){if(PH.length>=9)break;const d=await shrink(file);if(d)PH.push(d)}f.value='';drawPh()};drawPh()}
-  const sl=document.getElementById('sendLine');if(sl)sl.onclick=send;
-  document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{SLOT=b.dataset.none?{none:true}:{date:b.dataset.d,time:b.dataset.t};const y=window.scrollY;render();window.scrollTo(0,y)});
+  document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{SLOT=b.dataset.none?{none:true}:{date:b.dataset.d,time:b.dataset.t};rerender()});
+  const sl=document.getElementById('sendLine');if(sl)sl.onclick=sendLine;
   const sa=document.getElementById('submitApi');if(sa)sa.onclick=submitApi;
-  const cp=document.getElementById('copy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(buildText());cp.textContent='已複製 ✓'}catch(e){cp.textContent='無法複製，請改用上面的按鈕'}};
 }
+function rerender(){const y=window.scrollY;render();window.scrollTo(0,y)}
 function drawPh(){const w=document.getElementById('phs');if(!w)return;w.innerHTML=PH.map((p,i)=>`<div><img src="${p.url}" alt="照片 ${i+1}"><button type="button" data-i="${i}" aria-label="刪除">×</button></div>`).join('');
   w.querySelectorAll('button').forEach(b=>b.onclick=()=>{PH.splice(+b.dataset.i,1);drawPh()})}
 function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1280/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
   c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{if(!b)return res(null);res({blob:b,url:URL.createObjectURL(b)})},'image/jpeg',.8)};img.onerror=()=>res(null);img.src=URL.createObjectURL(file)})}
 
-function check(){const s=STEPS[st];
+function check(){const s=steps()[st];
+  if(s==='wclean'){if(D.wc.split+D.wc.window<1)return'請至少選 1 台';if(D.wc.split>0&&!D.wc.method)return'請選分離式要怎麼洗';if(D.wc.split>0&&D.wc.method==='拆洗'&&!D.wc.access)return'請選師傅到不到得了室外機'}
   if(s==='svc'&&!D.svc.length)return'請至少選一個';
+  if(s==='contact'){if(!D.name.trim())return'請填怎麼稱呼';if(!/\d{8,}/.test(D.phone.replace(/\D/g,'')))return'請填電話，師傅才聯絡得到你';if(!D.addr.trim())return'請填地址，至少到區'}
   if(s==='time'&&!SLOT&&!SLOTERR)return'請選一個時段，或選「請師傅跟我約時間」';
-  if(s==='contact'){if(!D.name.trim())return'請填怎麼稱呼';if(!/\d{6,}/.test(D.phone.replace(/\D/g,'')))return'請填電話，師傅才聯絡得到你'}
   return''}
-$('#next').onclick=()=>{const e=check();if(e){const box=document.getElementById('err');if(box)box.textContent=e;else alertBar(e);return}
-  st++;if(STEPS[st]==='detail'&&!D.svc.some(k=>DETAIL[k]||k==='code'||k==='other'))st++;render()};
-$('#back').onclick=()=>{st--;if(STEPS[st]==='detail'&&!D.svc.some(k=>DETAIL[k]||k==='code'||k==='other'))st--;render()};
-function alertBar(m){const d=document.createElement('div');d.className='warn';d.textContent=m;$('#main').prepend(d);setTimeout(()=>d.remove(),2500)}
+$('#next').onclick=()=>{const e=check();if(e){const box=document.getElementById('err');if(box){box.textContent=e;box.scrollIntoView({block:'center'})}return}st++;render()};
+$('#back').onclick=()=>{st=Math.max(0,st-1);render()};
 
+function payload(){return{v:1,mode:D.mode,svc:D.mode==='wash'?['wash']:D.svc,kind:D.mode==='wash'?'':D.kind.split('（')[0],brand:D.brand,units:D.mode==='wash'?String(D.wc.split+D.wc.window):D.units,age:D.age,wash:D.wash,
+  d:D.mode==='wash'?{}:D.d,wc:D.mode==='wash'?D.wc:null,code:D.code,ping:D.ping,floor:D.floor,name:D.name,phone:D.phone,addr:D.addr,
+  times:(D.mode==='fix'||!API||(SLOT&&SLOT.none))?D.times:[],urgent:D.urgent,note:D.note,ph:PH.length,est:D.mode==='wash'&&HASWP?washCalc().text:'',at:new Date().toISOString().slice(0,16)}}
 function enc(o){const u=new TextEncoder().encode(JSON.stringify(o));let s='';u.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function buildText(){const L=[],svcN=D.svc.map(k=>(SVC.find(x=>x[0]===k)||[])[2]).filter(Boolean);
-  L.push('【冷氣問題填寫單】');L.push(`稱呼：${D.name||'—'}　電話：${D.phone||'—'}`);if(D.addr)L.push('地址：'+D.addr);
-  L.push('需求：'+svcN.join('、'));
-  L.push('機型：'+[D.kind.split('（')[0],D.brand,D.units&&(D.units.includes('台')?D.units:D.units+' 台'),D.age&&'用了 '+D.age,D.wash&&'上次清洗 '+D.wash].filter(Boolean).join('／'));
-  D.svc.forEach(k=>{const name=(SVC.find(x=>x[0]===k)||[])[2];const a=[];
-    (DETAIL[k]||[]).forEach(([qk])=>{const v=D.d[qk];if(v&&v.length)a.push(Array.isArray(v)?v.join('、'):v)});
-    if(k==='code'&&D.code)a.push('顯示：'+D.code);if(k==='install'&&(D.ping||D.floor))a.push([D.ping&&D.ping+' 坪',D.floor&&D.floor+' 樓'].filter(Boolean).join('、'));
-    if(k==='other'&&D.d.other)a.push(D.d.other);if(a.length)L.push('‧'+name+'：'+a.join('；'))});
-  if(D.times.length||D.urgent)L.push('方便時間：'+(D.times.join('、')||'都可以')+(D.urgent?'（'+D.urgent+'）':''));
-  if(D.note)L.push('備註：'+D.note);if(PH.length)L.push(`照片：${PH.length} 張（另外傳）`);
-  L.push('');L.push('—— 以下代碼給師傅的 App 讀取，請勿刪除 ——');
-  L.push('#AC1:'+enc({v:1,svc:D.svc,kind:D.kind.split('（')[0],brand:D.brand,units:D.units,age:D.age,wash:D.wash,d:D.d,code:D.code,ping:D.ping,floor:D.floor,name:D.name,phone:D.phone,addr:D.addr,times:D.times,urgent:D.urgent,note:D.note,ph:PH.length,at:new Date().toISOString().slice(0,16)}));
+function buildText(short){const L=[];const wash=D.mode==='wash';
+  L.push(wash?'【冷氣清洗預約】':'【冷氣問題・估價】');L.push(`稱呼：${D.name||'—'}　電話：${D.phone||'—'}`);if(D.addr)L.push('地址：'+D.addr);
+  if(wash){const w=D.wc;if(w.split)L.push(`分離式 ${w.split} 台：${deepBlocked()&&w.method==='拆洗'?'掛洗':w.method||'請師傅建議'}${w.access?'（室外機：'+w.access.split('（')[0]+'）':''}`);if(w.window)L.push(`窗型 ${w.window} 台`);if(D.wash)L.push('上次清洗：'+D.wash);if(HASWP)L.push('預估費用：'+washCalc().text)}
+  else{L.push('需求：'+D.svc.map(k=>(SVC.find(x=>x[0]===k)||[])[2]).filter(Boolean).join('、'));
+    L.push('機型：'+[D.kind.split('（')[0],D.brand,D.units&&(D.units.includes('台')?D.units:D.units+' 台'),D.age&&'用了 '+D.age,D.wash&&'上次清洗 '+D.wash].filter(Boolean).join('／'));
+    D.svc.forEach(k=>{const name=(SVC.find(x=>x[0]===k)||[])[2];const a=[];(DETAIL[k]||[]).forEach(([qk])=>{const v=D.d[qk];if(v&&v.length)a.push(Array.isArray(v)?v.join('、'):v)});
+      if(k==='code'&&D.code)a.push('顯示：'+D.code);if(k==='install'&&(D.ping||D.floor))a.push([D.ping&&D.ping+' 坪',D.floor&&D.floor+' 樓'].filter(Boolean).join('、'));if(k==='other'&&D.d.other)a.push(D.d.other);if(a.length)L.push('‧'+name+'：'+a.join('；'))})}
+  if(SLOT&&!SLOT.none)L.push('預約時間：'+SLOT.date+' '+SLOT.time);
+  else if(D.times.length||D.urgent)L.push('方便時間：'+(D.times.join('、')||'都可以')+(D.urgent?'（'+D.urgent+'）':''));
+  if(D.note)L.push('備註：'+D.note);if(PH.length)L.push(`照片：${PH.length} 張${API?'':'（另外傳）'}`);
+  if(!short){L.push('');L.push('—— 以下代碼給師傅的 App 讀取，請勿刪除 ——');L.push('#AC1:'+enc(payload()))}
   return L.join('\n')}
-async function send(){const text=buildText();
-  if(PH.length&&navigator.canShare){const files=PH.map((p,i)=>new File([p.blob],`冷氣照片${i+1}.jpg`,{type:'image/jpeg'}));
-    if(navigator.canShare({files,text})){try{await navigator.share({files,text});return finish()}catch(e){if(e.name==='AbortError')return}}}
-  location.href='https://line.me/R/msg/text/?'+encodeURIComponent(text);setTimeout(finish,1500)}
-function finish(){try{localStorage.removeItem('acform')}catch(e){}
-  $('#main').innerHTML=`<div class="done"><div class="big">✅</div><h2>已經傳出去了</h2><p class="hint">師傅看到會盡快回覆你報價和時間。${PH.length?'別忘了把照片也傳給師傅。':''}</p></div>`;
-  $('#next').style.display='none';$('#back').style.visibility='hidden';$('#bar').style.width='100%'}
-async function loadSlots(){try{const r=await fetch(API+'?action=slots');const j=await r.json();if(!j.ok)throw new Error(j.error);SLOTS=j.slots;SLOTERR=''}catch(e){SLOTS=[];SLOTERR='暫時查不到師傅的空檔，請選「請師傅跟我約時間」，或直接打電話。'}if(STEPS[st]==='time')render()}
+async function loadSlots(){try{const r=await fetch(API+'?action=slots');const j=await r.json();if(!j.ok)throw new Error(j.error);SLOTS=j.slots;SLOTERR=''}catch(e){SLOTS=[];SLOTERR='暫時查不到師傅的空檔，請選「請師傅跟我約時間」，或直接打電話。'}if(steps()[st]==='time')rerender()}
 function toDataURL(blob){return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(blob)})}
-async function submitApi(){if(sending)return;sending=true;render();
+async function submitApi(){if(sending)return;sending=true;rerender();
   try{const photos=[];for(const p of PH){const d=await toDataURL(p.blob);if(d)photos.push(d)}
-    const data={v:1,svc:D.svc,kind:D.kind.split('（')[0],brand:D.brand,units:D.units,age:D.age,wash:D.wash,d:D.d,code:D.code,ping:D.ping,floor:D.floor,name:D.name,phone:D.phone,addr:D.addr,times:SLOT&&!SLOT.none?[]:D.times,urgent:D.urgent,note:D.note,ph:PH.length,at:new Date().toISOString().slice(0,16)};
     const hp=document.getElementById('hp');
-    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({data,photos,slot:SLOT&&!SLOT.none?SLOT:null,website:hp?hp.value:''})});
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({data:payload(),photos,slot:D.mode==='wash'&&SLOT&&!SLOT.none?SLOT:null,website:hp?hp.value:''})});
     const j=await r.json();sending=false;
-    if(!j.ok){if(j.taken){SLOTS=null;SLOT=null;st=STEPS.indexOf('time');render();const w=document.createElement('div');w.className='warn';w.textContent=j.error;$('#main').prepend(w);return}throw new Error(j.error||'送出失敗')}
-    try{localStorage.removeItem('acform')}catch(e){}
-    const W='日一二三四五六';const sl=j.slot;const when=sl?`${sl.date.slice(5).replace('-','/')}（${W[new Date(sl.date+'T00:00:00+08:00').getDay()]}）${sl.time}`:'';
-    $('#main').innerHTML=`<div class="done"><div class="big">✅</div><h2>${sl?(j.status==='已預約'?'預約成功':'已送出，時段先幫你保留'):'已經送出了'}</h2>
-     <p class="hint">${sl?`時間：${esc(when)}<br>`:''}${j.status==='已預約'?'師傅會準時到府，有變動會先打電話給你。':'師傅看完狀況會打電話或傳訊息跟你確認報價和時間。'}</p>
-     ${SHOP.t?`<p class="hint">有急事可以直接打：<a href="tel:${esc(SHOP.t)}">${esc(SHOP.t)}</a></p>`:''}</div>`;
-    $('#next').style.display='none';$('#back').style.visibility='hidden';$('#bar').style.width='100%'}
-  catch(e){sending=false;render();const er=document.getElementById('err');if(er)er.textContent='送出失敗：'+e.message+'。請再按一次，或直接打電話。'}}
-if(API)document.querySelector('header p').textContent='不用打字，點一點就好，大約 1 分鐘。可以直接選師傅到府的時間，照片也能一起傳。';
+    if(!j.ok){if(j.taken){SLOTS=null;SLOT=null;st=steps().indexOf('time');render();const w=document.createElement('div');w.className='warn';w.textContent=j.error;$('#main').prepend(w);return}throw new Error(j.error||'送出失敗')}
+    finish(j)}
+  catch(e){sending=false;rerender();const er=document.getElementById('err');if(er)er.textContent='送出失敗：'+e.message+'。請再按一次，或直接打電話。'}}
+function sendLine(){const text=buildText(false);
+  if(PH.length&&navigator.canShare){const files=PH.map((p,i)=>new File([p.blob],`冷氣照片${i+1}.jpg`,{type:'image/jpeg'}));
+    if(navigator.canShare({files,text})){navigator.share({files,text}).then(()=>finish(null)).catch(()=>{});return}}
+  location.href='https://line.me/R/msg/text/?'+encodeURIComponent(text);setTimeout(()=>finish(null),1500)}
+function finish(j){try{localStorage.removeItem('acform2')}catch(e){}const wash=D.mode==='wash';const sl=j&&j.slot;const W='日一二三四五六';
+  const when=sl?`${sl.date.slice(5).replace('-','/')}（${W[new Date(sl.date+'T00:00:00+08:00').getDay()]}）${sl.time}`:'';
+  $('#main').innerHTML=`<div class="done"><div class="big">✅</div><h2>${wash?(sl?'預約成功':'已送出預約'):'已送給師傅'}</h2>
+   <p class="hint">${sl?`時間：${esc(when)}<br>`:''}${wash&&HASWP?`預估費用：${esc(washCalc().text)}<br>`:''}${wash?(sl?'師傅會準時到府，有變動會先打電話給你。':'師傅會打電話跟你約時間。'):'師傅看完照片會打電話或傳簡訊，回覆報價和可以過去的時間。'}</p>
+   ${!API&&PH.length?'<p class="hint">別忘了把照片也傳給師傅。</p>':''}${SHOP.t?`<p class="hint">有急事可以直接打：<a href="tel:${esc(SHOP.t)}">${esc(SHOP.t)}</a></p>`:''}</div>`;
+  $('#next').style.display='none';$('#back').style.visibility='hidden';$('#bar').style.width='100%'}
+if(D.mode)st=1;
 render();
 }
 </script>
