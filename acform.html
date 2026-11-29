@@ -119,6 +119,7 @@ try{const s=JSON.parse(localStorage.getItem('acform2')||'null');if(s&&s.mode)D=O
 const keep=()=>{try{localStorage.setItem('acform2',JSON.stringify(D))}catch(e){}};
 const pm=P.get('mode')||(P.get('svc')==='wash'?'wash':'');if(pm==='wash'||pm==='fix'){if(D.mode!==pm){D=blank();D.mode=pm}}
 let SLOTS=null,SLOT=null,SLOTERR='',sending=false,st=0;
+const SID=Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 
 function steps(){if(D.mode==='wash')return['mode','wclean','contact'].concat(API?['time']:[],['send']);
   if(D.mode==='fix'){const s=['mode','svc','machine'];if(D.svc.some(k=>DETAIL[k]||k==='code'||k==='other'))s.push('detail');return s.concat(['photo','contact','send'])}return['mode']}
@@ -221,7 +222,7 @@ function check(){const s=steps()[st];
 $('#next').onclick=()=>{const e=check();if(e){const box=document.getElementById('err');if(box){box.textContent=e;box.scrollIntoView({block:'center'})}return}st++;render()};
 $('#back').onclick=()=>{st=Math.max(0,st-1);render()};
 
-function payload(){return{v:1,mode:D.mode,svc:D.mode==='wash'?['wash']:D.svc,kind:D.mode==='wash'?'':D.kind.split('（')[0],brand:D.brand,units:D.mode==='wash'?String(D.wc.split+D.wc.window):D.units,age:D.age,wash:D.wash,
+function payload(){return{v:1,sid:SID,mode:D.mode,svc:D.mode==='wash'?['wash']:D.svc,kind:D.mode==='wash'?'':D.kind.split('（')[0],brand:D.brand,units:D.mode==='wash'?String(D.wc.split+D.wc.window):D.units,age:D.age,wash:D.wash,
   d:D.mode==='wash'?{}:D.d,wc:D.mode==='wash'?D.wc:null,code:D.code,ping:D.ping,floor:D.floor,name:D.name,phone:D.phone,addr:D.addr,
   times:(D.mode==='fix'||!API||(SLOT&&SLOT.none))?D.times:[],urgent:D.urgent,note:D.note,ph:PH.length,est:D.mode==='wash'&&HASWP?washCalc().text:'',at:new Date().toISOString().slice(0,16)}}
 function enc(o){const u=new TextEncoder().encode(JSON.stringify(o));let s='';u.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
