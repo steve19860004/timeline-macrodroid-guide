@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冷氣問題填寫單</title>
+<meta name="description" content="冷氣不冷、漏水、有怪聲？點幾下說明狀況，師傅馬上回覆報價和時間。">
+<meta property="og:title" content="冷氣問題填寫單｜點幾下，師傅馬上回覆">
+<meta property="og:description" content="不用打字，選一選就能把冷氣狀況說清楚，送出後直接傳到 LINE 給師傅。">
+<style>
+:root{--blue:#0b6bcb;--deep:#07345f;--ice:#eef5fc;--ink:#13202d;--sub:#536273;--line:#d9e3ee;--ok:#18864b;--orange:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ice);color:var(--ink);font:17px/1.6 "Noto Sans TC",system-ui,-apple-system,sans-serif}
+header{background:var(--blue);color:#fff;padding:18px 18px 22px}
+header .shop{font-size:14px;color:#d4e6fb}
+header h1{margin:4px 0 2px;font-size:25px;line-height:1.25}
+header p{margin:0;color:#dcecff;font-size:15px}
+.bar{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+main{max-width:640px;margin:0 auto;padding:16px 14px 120px}
+.step{display:none}.step.on{display:block}
+h2{font-size:21px;margin:6px 0 4px}
+.hint{color:var(--sub);font-size:15px;margin:0 0 12px}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.q>b{display:block;font-size:17px;margin-bottom:10px}
+.q>b small{font-weight:400;color:var(--sub);font-size:14px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opt{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:16px;text-align:left;color:var(--ink);cursor:pointer}
+.opt .ic{font-size:22px;line-height:1}
+.opt.on{border-color:var(--blue);background:#e6f0fb;font-weight:700}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #8cc0f5;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .opt{min-height:44px;padding:8px 14px;border-radius:99px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:90px}
+label.f{display:block;font-size:15px;color:var(--sub);margin:10px 0 4px}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.photos div{position:relative}
+.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.photos button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:18px}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:2px dashed #9fb7d1;border-radius:12px;background:#fff;color:var(--blue);font:inherit;font-weight:700}
+.tips{font-size:14px;color:var(--sub);margin:8px 0 0;padding-left:1.2em}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.nav .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.btn{flex:1;min-height:52px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:17px;background:var(--blue);color:#fff;cursor:pointer}
+.btn.g{flex:0 0 32%;background:#e6f0fb;color:var(--blue)}
+.btn.line{background:#06c755}
+.btn[disabled]{opacity:.45}
+.sum{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;white-space:pre-wrap;font-size:15px;line-height:1.7}
+.done{text-align:center;padding:30px 10px}
+.done .big{font-size:54px}
+.warn{background:#fff6e2;border:1px solid #f0d99a;border-radius:12px;padding:12px;font-size:15px;margin:12px 0}
+.err{color:#c62f2f;font-size:15px;margin-top:8px;min-height:1em}
+.sendbox{display:grid;gap:10px;margin-top:14px}
+.sendbox .btn{flex:none;width:100%}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="shop" id="shop">冷氣師傅助手</div>
+  <h1>冷氣問題填寫單</h1>
+  <p>不用打字，點一點就好，大約 1 分鐘。填完傳給師傅，師傅會回你報價和可以來的時間。</p>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+<main id="main"></main>
+<div class="nav"><div class="in"><button class="btn g" id="back">上一步</button><button class="btn" id="next">下一步</button></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=new URLSearchParams(location.search);
+const SHOP={n:(P.get('n')||'').slice(0,40),m:(P.get('m')||'').slice(0,20),t:(P.get('t')||'').slice(0,20),l:(P.get('l')||'').slice(0,40)};
+if(SHOP.n||SHOP.m)$('#shop').textContent=[SHOP.n,SHOP.m].filter(Boolean).join(' · ');
+
+const SVC=[['cold','❄️','不冷／不夠冷'],['heat','🔥','暖氣不熱'],['leak','💧','漏水／滴水'],['noise','🔊','有怪聲'],['smell','👃','有異味'],['power','⚡','跳電／開不了機'],['code','🔢','面板閃燈／出現代碼'],['wash','🧽','想清洗保養'],['install','🛠️','安裝新機／移機'],['other','💬','其他問題']];
+const KIND=['分離式（掛在牆上，外面有室外機）','窗型（裝在窗戶或牆洞）','吊隱式（藏在天花板裡）','一對多（一台室外機接好幾台）','不知道'];
+const BRAND=['大金','日立','國際牌','三菱','東元','聲寶','LG','格力','華菱','禾聯','奇美','其他','不知道'];
+const AGE=['1 年內','1–3 年','3–5 年','5–10 年','10 年以上','不知道'];
+const WASH=['半年內','1 年內','1–2 年','2 年以上或沒洗過','不知道'];
+const DETAIL={
+ cold:[['coldHow','不冷的狀況',0,['完全不冷，只吹風','有冷但不夠冷','冷一下就不冷了','只有某些時候不冷']],['outdoor','室外機的風扇有沒有在轉？',0,['有在轉','沒有在轉','不確定／看不到']],['frost','銅管或出風口有沒有結霜？',0,['有結霜','沒有','不確定']]],
+ heat:[['heatHow','暖氣的狀況',0,['完全不熱','有熱但不夠熱','熱一下就停了']]],
+ leak:[['leakWhere','哪裡在漏水？',1,['室內機下方滴水','出風口噴水珠','牆壁滲水','室外機漏水']],['leakWhen','什麼時候漏？',0,['開一陣子才漏','一開就漏','下雨天才漏','不確定']]],
+ noise:[['noiseWhere','聲音從哪裡來？',0,['室內機','室外機','不確定']],['noiseLike','聽起來像什麼？',1,['嗡嗡聲','喀喀聲','嘶嘶聲（像漏氣）','尖銳摩擦聲','東西拍打聲','水流聲']],['noiseWhen','什麼時候會響？',0,['剛開機時','一直都有','關機後','不一定']]],
+ smell:[['smellLike','是什麼味道？',0,['霉味','酸臭味','燒焦味','其他味道']]],
+ power:[['powerHow','狀況是？',0,['一開就跳電','開一陣子才跳電','完全沒反應','遙控器沒反應，但機器有電']]],
+ install:[['instType','要做什麼？',0,['新裝（原本沒冷氣）','換新機（要拆舊機）','移機']],['lift','有沒有電梯？',0,['有電梯','沒有電梯','透天／平房']],['outPos','室外機要放哪裡？',0,['地面或陽台','外牆要吊掛','頂樓','還不確定']],['hasHole','牆上有沒有冷氣孔？',0,['已經有冷氣孔','需要打洞','不確定']]]};
+const TIMES=['平日上午','平日下午','平日晚上','週六','週日'];
+const URG=['越快越好','這週內','不急，排得到就好'];
+
+let D={svc:[],kind:'',brand:'',units:'1',age:'',wash:'',d:{},code:'',ping:'',floor:'',name:'',phone:'',addr:'',times:[],urgent:'',note:''};
+let PH=[];
+try{const s=JSON.parse(localStorage.getItem('acform')||'null');if(s&&s.svc)D=Object.assign(D,s)}catch(e){}
+const keep=()=>{try{localStorage.setItem('acform',JSON.stringify(D))}catch(e){}};
+const only=k=>D.svc.length===1&&D.svc[0]===k;
+const STEPS=['svc','machine','detail','photo','contact','send'];
+let st=0;
+
+function opts(key,list,multi,one,val){const cur=val!==undefined?val:D[key];
+  return`<div class="opts${one?' one':''}">${list.map(o=>{const v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[2]:o,ic=Array.isArray(o)?`<span class="ic">${o[1]}</span>`:'';
+  const on=multi?(cur||[]).includes(v):cur===v;return`<button type="button" class="opt${on?' on':''}" data-k="${esc(key)}" data-v="${esc(v)}" data-m="${multi?1:0}" aria-pressed="${on}">${ic}${esc(t)}</button>`}).join('')}</div>`}
+function chips(key,list){return`<div class="chips">${list.map(v=>`<button type="button" class="opt${D[key]===v?' on':''}" data-k="${key}" data-v="${esc(v)}" data-m="0" aria-pressed="${D[key]===v}">${esc(v)}</button>`).join('')}</div>`}
+
+function render(){
+  const s=STEPS[st];let h='';
+  if(s==='svc')h=`<h2>冷氣怎麼了？</h2><p class="hint">可以選好幾個。</p><div class="q">${opts('svc',SVC,1)}</div>`;
+  if(s==='machine')h=`<h2>是哪一種冷氣？</h2><p class="hint">不確定的選「不知道」就好。</p>
+   <div class="q"><b>機型</b>${opts('kind',KIND,0,1)}</div>
+   <div class="q"><b>品牌</b>${chips('brand',BRAND)}</div>
+   <div class="q"><b>${only('install')?'要裝幾台？':'有問題的有幾台？'}</b>${chips('units',['1','2','3','4 台以上'])}</div>
+   ${only('install')?'':`<div class="q"><b>大概用幾年了？</b>${chips('age',AGE)}</div><div class="q"><b>上次清洗是多久前？</b>${chips('wash',WASH)}</div>`}`;
+  if(s==='detail'){const parts=D.svc.filter(k=>DETAIL[k]||k==='code'||k==='install'||k==='other');
+    h=`<h2>再多說一點</h2><p class="hint">選得越清楚，報價越準。</p>`;
+    D.svc.forEach(k=>{const name=(SVC.find(x=>x[0]===k)||[])[2];
+      if(DETAIL[k])DETAIL[k].forEach(([qk,qt,multi,list])=>{h+=`<div class="q"><b>${esc(name)}：${esc(qt)}${multi?' <small>（可複選）</small>':''}</b>${opts('d.'+qk,list,multi,0,D.d[qk])}</div>`});
+      if(k==='code')h+=`<div class="q"><b>面板或燈號顯示什麼？</b><input id="fcode" placeholder="例如 U4、E7，或「運轉燈閃 5 下」" value="${esc(D.code)}"><p class="tips" style="padding:0;list-style:none">也可以下一步直接拍照給師傅看。</p></div>`;
+      if(k==='install')h+=`<div class="q"><b>房間大約幾坪？幾樓？</b><div style="display:flex;gap:8px"><input id="fping" inputmode="decimal" placeholder="坪數，例如 6" value="${esc(D.ping)}"><input id="ffloor" inputmode="numeric" placeholder="樓層，例如 4" value="${esc(D.floor)}"></div></div>`;
+      if(k==='other')h+=`<div class="q"><b>請簡單說一下</b><textarea id="fother" placeholder="想到什麼寫什麼就好">${esc(D.d.other||'')}</textarea></div>`});
+    if(!parts.length)h+=`<div class="q">這一步沒有要問的，直接按「下一步」。</div>`}
+  if(s==='photo')h=`<h2>拍幾張照片（建議）</h2><p class="hint">有照片師傅判斷會準很多。沒有也可以跳過。</p>
+   <div class="q"><button type="button" class="add" id="addph">📷 拍照或從相簿選</button><input type="file" id="phf" accept="image/*" multiple hidden>
+   <div class="photos" id="phs"></div>
+   <ul class="tips"><li>整台室內機、室外機各一張</li><li>機器側面的貼紙（銘牌，有型號）</li><li>漏水、閃燈、壞掉的地方拍近一點</li></ul></div>`;
+  if(s==='contact')h=`<h2>怎麼聯絡你？</h2>
+   <div class="q"><label class="f" style="margin-top:0" for="fname">怎麼稱呼</label><input id="fname" autocomplete="name" placeholder="例如 王先生" value="${esc(D.name)}">
+   <label class="f" for="fphone">電話</label><input id="fphone" type="tel" autocomplete="tel" inputmode="tel" placeholder="09xx-xxx-xxx" value="${esc(D.phone)}">
+   <label class="f" for="faddr">地址或區域</label><input id="faddr" autocomplete="street-address" placeholder="例如 台中市西屯區○○路" value="${esc(D.addr)}"></div>
+   <div class="q"><b>什麼時間方便？<small>（可複選）</small></b>${opts('times',TIMES,1)}</div>
+   <div class="q"><b>急不急？</b>${opts('urgent',URG,0,1)}</div>
+   <div class="q"><b>還有要補充的嗎？<small>（選填）</small></b><textarea id="fnote" placeholder="例如 家裡有長輩怕熱、需要先打電話">${esc(D.note)}</textarea></div><div class="err" id="err"></div>`;
+  if(s==='send'){const t=buildText();
+    h=`<h2>確認後傳給師傅</h2><p class="hint">按下面綠色按鈕，選師傅的 LINE 聊天室就送出了。</p>
+     <div class="sum">${esc(t.split('\n#AC1:')[0])}</div>
+     <div class="sendbox"><button class="btn line" id="sendLine">用 LINE 傳給師傅</button>
+     ${PH.length?`<div class="warn">LINE 的文字分享帶不了照片。傳完文字後，請再到聊天室把剛剛拍的 ${PH.length} 張照片傳給師傅。</div>`:''}
+     <button class="btn g" id="copy" style="flex:none">複製內容</button>
+     ${SHOP.l?`<a class="btn g" style="flex:none;display:grid;place-items:center;text-decoration:none" href="https://line.me/R/ti/p/${encodeURIComponent(SHOP.l.startsWith('@')?SHOP.l:'~'+SHOP.l)}">還沒加師傅 LINE？先加好友</a>`:''}
+     ${SHOP.t?`<p class="hint" style="text-align:center;margin-top:6px">也可以直接打電話：<a href="tel:${esc(SHOP.t)}">${esc(SHOP.t)}</a></p>`:''}</div>`}
+  $('#main').innerHTML=`<section class="step on">${h}</section>`;
+  $('#bar').style.width=((st+1)/STEPS.length*100)+'%';
+  $('#back').style.visibility=st?'visible':'hidden';
+  $('#next').style.display=s==='send'?'none':'';
+  $('#next').textContent=s==='contact'?'看一下內容':'下一步';
+  bind();window.scrollTo(0,0);
+}
+function bind(){
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v,m=b.dataset.m==='1';
+    if(k.startsWith('d.')){const kk=k.slice(2);if(m){const a=D.d[kk]||[];D.d[kk]=a.includes(v)?a.filter(x=>x!==v):a.concat(v)}else D.d[kk]=v}
+    else if(m){D[k]=D[k].includes(v)?D[k].filter(x=>x!==v):D[k].concat(v)}else D[k]=v;
+    keep();const y=window.scrollY;render();window.scrollTo(0,y)});
+  const map={fcode:'code',fping:'ping',ffloor:'floor',fname:'name',fphone:'phone',faddr:'addr',fnote:'note'};
+  for(const id in map){const el=document.getElementById(id);if(el)el.oninput=()=>{D[map[id]]=el.value;keep()}}
+  const fo=document.getElementById('fother');if(fo)fo.oninput=()=>{D.d.other=fo.value;keep()};
+  const ap=document.getElementById('addph');if(ap){const f=$('#phf');ap.onclick=()=>f.click();f.onchange=async()=>{for(const file of f.files){if(PH.length>=9)break;const d=await shrink(file);if(d)PH.push(d)}f.value='';drawPh()};drawPh()}
+  const sl=document.getElementById('sendLine');if(sl)sl.onclick=send;
+  const cp=document.getElementById('copy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(buildText());cp.textContent='已複製 ✓'}catch(e){cp.textContent='無法複製，請改用上面的按鈕'}};
+}
+function drawPh(){const w=document.getElementById('phs');if(!w)return;w.innerHTML=PH.map((p,i)=>`<div><img src="${p.url}" alt="照片 ${i+1}"><button type="button" data-i="${i}" aria-label="刪除">×</button></div>`).join('');
+  w.querySelectorAll('button').forEach(b=>b.onclick=()=>{PH.splice(+b.dataset.i,1);drawPh()})}
+function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1280/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{if(!b)return res(null);res({blob:b,url:URL.createObjectURL(b)})},'image/jpeg',.8)};img.onerror=()=>res(null);img.src=URL.createObjectURL(file)})}
+
+function check(){const s=STEPS[st];
+  if(s==='svc'&&!D.svc.length)return'請至少選一個';
+  if(s==='contact'){if(!D.name.trim())return'請填怎麼稱呼';if(!/\d{6,}/.test(D.phone.replace(/\D/g,'')))return'請填電話，師傅才聯絡得到你'}
+  return''}
+$('#next').onclick=()=>{const e=check();if(e){const box=document.getElementById('err');if(box)box.textContent=e;else alertBar(e);return}
+  st++;if(STEPS[st]==='detail'&&!D.svc.some(k=>DETAIL[k]||k==='code'||k==='other'))st++;render()};
+$('#back').onclick=()=>{st--;if(STEPS[st]==='detail'&&!D.svc.some(k=>DETAIL[k]||k==='code'||k==='other'))st--;render()};
+function alertBar(m){const d=document.createElement('div');d.className='warn';d.textContent=m;$('#main').prepend(d);setTimeout(()=>d.remove(),2500)}
+
+function enc(o){const u=new TextEncoder().encode(JSON.stringify(o));let s='';u.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function buildText(){const L=[],svcN=D.svc.map(k=>(SVC.find(x=>x[0]===k)||[])[2]).filter(Boolean);
+  L.push('【冷氣問題填寫單】');L.push(`稱呼：${D.name||'—'}　電話：${D.phone||'—'}`);if(D.addr)L.push('地址：'+D.addr);
+  L.push('需求：'+svcN.join('、'));
+  L.push('機型：'+[D.kind.split('（')[0],D.brand,D.units&&(D.units.includes('台')?D.units:D.units+' 台'),D.age&&'用了 '+D.age,D.wash&&'上次清洗 '+D.wash].filter(Boolean).join('／'));
+  D.svc.forEach(k=>{const name=(SVC.find(x=>x[0]===k)||[])[2];const a=[];
+    (DETAIL[k]||[]).forEach(([qk])=>{const v=D.d[qk];if(v&&v.length)a.push(Array.isArray(v)?v.join('、'):v)});
+    if(k==='code'&&D.code)a.push('顯示：'+D.code);if(k==='install'&&(D.ping||D.floor))a.push([D.ping&&D.ping+' 坪',D.floor&&D.floor+' 樓'].filter(Boolean).join('、'));
+    if(k==='other'&&D.d.other)a.push(D.d.other);if(a.length)L.push('‧'+name+'：'+a.join('；'))});
+  if(D.times.length||D.urgent)L.push('方便時間：'+(D.times.join('、')||'都可以')+(D.urgent?'（'+D.urgent+'）':''));
+  if(D.note)L.push('備註：'+D.note);if(PH.length)L.push(`照片：${PH.length} 張（另外傳）`);
+  L.push('');L.push('—— 以下代碼給師傅的 App 讀取，請勿刪除 ——');
+  L.push('#AC1:'+enc({v:1,svc:D.svc,kind:D.kind.split('（')[0],brand:D.brand,units:D.units,age:D.age,wash:D.wash,d:D.d,code:D.code,ping:D.ping,floor:D.floor,name:D.name,phone:D.phone,addr:D.addr,times:D.times,urgent:D.urgent,note:D.note,ph:PH.length,at:new Date().toISOString().slice(0,16)}));
+  return L.join('\n')}
+async function send(){const text=buildText();
+  if(PH.length&&navigator.canShare){const files=PH.map((p,i)=>new File([p.blob],`冷氣照片${i+1}.jpg`,{type:'image/jpeg'}));
+    if(navigator.canShare({files,text})){try{await navigator.share({files,text});return finish()}catch(e){if(e.name==='AbortError')return}}}
+  location.href='https://line.me/R/msg/text/?'+encodeURIComponent(text);setTimeout(finish,1500)}
+function finish(){try{localStorage.removeItem('acform')}catch(e){}
+  $('#main').innerHTML=`<div class="done"><div class="big">✅</div><h2>已經傳出去了</h2><p class="hint">師傅看到會盡快回覆你報價和時間。${PH.length?'別忘了把照片也傳給師傅。':''}</p></div>`;
+  $('#next').style.display='none';$('#back').style.visibility='hidden';$('#bar').style.width='100%'}
+render();
+}
+</script>
+</body>
+</html>
