@@ -283,7 +283,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
 const SHOP={n:'品盛冷氣行',m:'呂昱暾',t:'0912132100',l:'steve19860001'};
 const BOOK_URL='https://calendar.app.google/zxkZeX9JvKLJAUeE7';
 /* 網站後台（Google Apps Script）網址：填了之後，填單和預約合併成同一份表單，可上傳照片、直接選空檔 */
-const API='';
+const API='https://script.google.com/macros/s/AKfycbzCpyPQhnYv-keNliq1OXGFjodUJoTi2jACBbiRDkXbE5LdAFRgJQA4BZYsG0mJrOvw/exec';
 const WP='1500,2500,2500';   /* 分離式掛洗、拆洗、窗型清洗（每台） */
 const FORM_URL='../acform.html?'+new URLSearchParams(Object.assign({},SHOP,{wp:WP},API?{api:API}:{})).toString()+'&mode=fix';
 const WASH_URL='../acform.html?'+new URLSearchParams(Object.assign({},SHOP,{wp:WP},API?{api:API}:{})).toString()+'&mode=wash';
