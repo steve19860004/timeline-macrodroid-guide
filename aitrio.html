@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>三 AI 協同｜問一次，Gemini／ChatGPT／Claude 自動分工 教學與下載</title>
+<meta property="og:image" content="https://steve19860004.github.io/timeline-macrodroid-guide/aitrio-img/cover.jpg">
+<meta property="og:title" content="三 AI 協同｜問一次，Gemini／ChatGPT／Claude 自動分工">
 <meta name="description" content="免 Root Android App：問一個問題，指揮官自動拆工作，交給 Gemini、ChatGPT、Claude 各做擅長的部分，再整合成一份答案。用你已訂閱的 App，不用另付 API 費。">
 <style>
   *{box-sizing:border-box}
@@ -43,6 +45,7 @@
   .flow{display:grid;gap:8px;margin:14px 0;counter-reset:f}
   .flow div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 48px;position:relative;font-size:15.5px}
   .flow div::before{counter-increment:f;content:counter(f);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--brand2);color:#fff;font-size:14px;display:grid;place-items:center;font-weight:700}
+  .cover{width:100%;border-radius:14px;display:block;margin:6px 0 4px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
   .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
   .shots figure{margin:0;text-align:center}
   .shots img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
@@ -69,6 +72,8 @@
 
 <main class="wrap">
 
+  <img class="cover" src="aitrio-img/cover.jpg" alt="三 AI 協同：問一次，三家 AI 自動分工合作">
+
   <div class="note"><b>⚠️ 重要公告（2026/11/30）：v1.0.3 起 App 簽章已更新（資安強化）。</b>裝過 v1.0.2 以前版本的人<b>無法直接覆蓋更新</b>，請先<b>移除舊版</b>再安裝新版。重裝會清掉 API Key、「關於我」和歷史紀錄，請先把「關於我」的內容複製起來。</div>
 
   <section>
@@ -86,10 +91,9 @@
   <section>
     <h2><span class="n">📱</span>App 畫面</h2>
     <div class="shots">
-      <figure><img src="aitrio-img/app1.jpg" alt="首頁：三家 AI 各自的強項與用法" loading="lazy"><figcaption>① 首頁：三家強項、四步驟用法、五種模式</figcaption></figure>
-      <figure><img src="aitrio-img/app2.jpg" alt="指揮官自動分工，Gemini 用免費 API 查完資料" loading="lazy"><figcaption>② 指揮官自動拆成三步，Gemini 用免費 API 直接查完</figcaption></figure>
-      <figure><img src="aitrio-img/app3.jpg" alt="工作卡：送到 Claude、ChatGPT，最後整合" loading="lazy"><figcaption>③ 每張卡一鍵送到 App，第 2 步自動附上第 1 步結果，最後整合</figcaption></figure>
-      <figure><img src="aitrio-img/app4.jpg" alt="設定：關於我" loading="lazy"><figcaption>④「關於我」寫一次，三家 AI 都知道你是誰</figcaption></figure>
+      <figure><img src="aitrio-img/app1.jpg" alt="指揮官自動分工" loading="lazy"><figcaption>① 問一次：指揮官自動拆成三步，Gemini 用免費 API 直接開始查</figcaption></figure>
+      <figure><img src="aitrio-img/app2.jpg" alt="工作卡送到 Claude、ChatGPT 與整合" loading="lazy"><figcaption>② 每張卡一鍵送到 App，第 2 步自動附上第 1 步結果，最後整合</figcaption></figure>
+      <figure><img src="aitrio-img/app3.jpg" alt="設定：關於我" loading="lazy"><figcaption>③「關於我」寫一次，三家 AI 都知道你是誰</figcaption></figure>
     </div>
   </section>
 
