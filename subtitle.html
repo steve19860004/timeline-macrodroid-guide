@@ -48,7 +48,7 @@
     <a class="back" href="index.html">← 回首頁</a>
     <span class="tag">Android · 免 root · Shizuku 加強 · 即時字幕</span>
     <h1>即時繁中字幕</h1>
-    <p>在 YouTube、瀏覽器、FB、IG 等任何 App 看英文／日文／韓文影片時，自動在畫面上加上<b>台灣繁體中文字幕</b>。一次只顯示一句、一定一行，可中文＋原文雙語同步。免 root。</p>
+    <p>在 YouTube、瀏覽器、FB、IG 等任何 App 看英文／日文／韓文／中文影片時，自動在畫面上加上<b>台灣繁體中文字幕</b>。一次只顯示一句、一定一行，可中文＋原文雙語同步。免 root。</p>
     <a class="cta" href="https://github.com/steve19860004/live-subtitle/releases/latest/download/LiveSubtitle.apk" download>下載 APK ↓<small>LiveSubtitle.apk（永遠指向最新版）</small></a>
     <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/live-subtitle/releases/latest" style="color:var(--mint)">版本說明與歷史版本 →</a></p>
   </div>
@@ -76,8 +76,10 @@
     <ol>
       <li>下載並安裝上方 <b>APK</b>。</li>
       <li>打開 App → <b>② 權限</b>：點「顯示在其他 App 上層」開啟；錄音、通知按「允許」。</li>
-      <li><b>③ 影片語言與引擎</b>：選影片原文（英／日／韓），引擎先用「免費離線」。
+      <li><b>③ 影片語言與引擎</b>：選影片原文（<b>自動偵測</b>／英／日／韓／<b>中文</b>），引擎先用「免費離線」。
         <ul>
+          <li><b>中文</b>：簡體或大陸影片，直接聽寫成台灣繁體字幕（不用翻譯）。</li>
+          <li><b>自動偵測</b>：英／日／韓／中自動判斷。Gemini 模式最準；免費模式要看手機的 Google 語音服務是否支援（Android 14 以上較好）。確定語言時直接選該語言最準。</li>
           <li>若顯示「找不到 Google 語音服務」（陸版 vivo／小米常見）→ 按「安裝 Speech Services by Google」，到 Play 商店安裝或更新。</li>
           <li>想用 Gemini：到 <a href="https://aistudio.google.com/api-keys">aistudio.google.com</a> 免費取得 API 金鑰貼上，模型用預設 <code>gemini-3.5-flash-lite</code>。</li>
         </ul>
@@ -143,6 +145,7 @@
   <section>
     <h2><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>v1.1.0（build-3）</b>（2026-11-30）：影片原文新增「中文」（簡體／大陸片直接轉繁體字幕）與「自動偵測」（英／日／韓／中自動判斷）。</li>
       <li><b>v1.0.1（build-2）</b>（2026-11-30）：第一版 — 免費離線＋Gemini 雙引擎、英／日／韓、單句單行字幕、中英雙語同步、三種字型、快速設定圖塊、Shizuku 加強模式。</li>
     </ul>
   </section>
