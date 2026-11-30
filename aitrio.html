@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三 AI 協同｜問一次，Gemini／ChatGPT／Claude 自動分工 教學與下載</title>
+<meta name="description" content="免 Root Android App：問一個問題，指揮官自動拆工作，交給 Gemini、ChatGPT、Claude 各做擅長的部分，再整合成一份答案。用你已訂閱的 App，不用另付 API 費。">
+<style>
+  *{box-sizing:border-box}
+  :root{--bg:#f5f6fa;--ink:#1d2433;--brand:#1e2a47;--brand2:#3b5bdb;--mint:#ffd36b;--line:#dfe3ec;--soft:#eef0f6;--warn:#8a5a00;--warnbg:#fff6e2;--blue:#1c4e8a;--bluebg:#e8f0fb;--red:#9a2b2b;--redbg:#fbecec;--gemini:#3b7bff;--chatgpt:#10a37f;--claude:#e07a3a}
+  body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.75 "Noto Sans TC",system-ui,-apple-system,sans-serif}
+  a{color:var(--brand2)}
+  header{background:var(--brand);color:#fff;border-bottom:6px solid var(--mint)}
+  .wrap{max-width:820px;margin:auto;padding:26px 22px}
+  header .wrap{padding:44px 22px}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.08em;color:#ffe3a1;border:1px solid #3a4a72;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:clamp(30px,6.5vw,48px);line-height:1.12;margin:.1em 0 .3em}
+  header p{color:#dde3f2;margin:.4em 0 1.4em}
+  .cta{display:inline-block;background:var(--mint);color:#2a2200;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:10px;font-size:18px}
+  .cta:hover{background:#ffc940}
+  .cta small{display:block;font-weight:400;font-size:12px;color:#5a4a10}
+  section{border-bottom:1px solid var(--line);padding:10px 0 26px}
+  h2{font-size:22px;margin:1.3em 0 .4em;display:flex;align-items:center;gap:10px}
+  h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:15px;display:grid;place-items:center}
+  ol,ul{padding-left:1.4em}
+  li{margin:.5em 0}
+  code{background:var(--soft);padding:2px 7px;border-radius:5px;font-size:13.5px;border:1px solid var(--line);word-break:break-all}
+  .note{background:var(--warnbg);border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .note b{color:var(--warn)}
+  .tip{background:var(--bluebg);border:1px solid #bcd4f2;border-left:4px solid #3a7bd5;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .tip b{color:var(--blue)}
+  .danger{background:var(--redbg);border:1px solid #e9b8b8;border-left:4px solid #c0504d;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .danger b{color:var(--red)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  .roles{display:grid;gap:10px;margin:14px 0}
+  .role{background:#fff;border-radius:12px;border-left:6px solid;padding:10px 14px}
+  .role b{font-size:17px}
+  .role span{display:block;color:#5b6477;font-size:14.5px}
+  .r-g{border-color:var(--gemini)}.r-c{border-color:var(--chatgpt)}.r-a{border-color:var(--claude)}
+  .flow{display:grid;gap:8px;margin:14px 0;counter-reset:f}
+  .flow div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 48px;position:relative;font-size:15.5px}
+  .flow div::before{counter-increment:f;content:counter(f);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--brand2);color:#fff;font-size:14px;display:grid;place-items:center;font-weight:700}
+  details{border-top:1px solid var(--line);padding:4px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:600;padding:10px 0}
+  footer{color:#5b6477;font-size:14px;text-align:center;padding:30px 22px 50px}
+  .back{display:inline-block;margin-bottom:10px;color:#ffe3a1;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="back" href="index.html">← 回首頁</a>
+    <span class="tag">Android · 免 root · AI 分工</span>
+    <h1>三 AI 協同</h1>
+    <p>問一次，指揮官自動把工作拆給 Gemini、ChatGPT、Claude，各做最擅長的部分，最後整合成一份答案。<b>用你已經訂閱的三個 App 回答，不用另外付 API 費。</b></p>
+    <a class="cta" href="https://github.com/steve19860004/ai-trio/releases/latest/download/AiTrio.apk" download>下載 APK ↓<small>AiTrio.apk（永遠指向最新版）</small></a>
+    <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/ai-trio/releases/latest" style="color:var(--mint)">版本說明與歷史版本 →</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="n">★</span>為什麼要做這個</h2>
+    <p>很多人同時有 ChatGPT、Gemini、Claude，但每次都要自己判斷「這題該問誰」、在三個 App 之間複製貼上、再自己比對答案。三家其實各有強項：</p>
+    <div class="roles">
+      <div class="role r-g"><b>🔍 Gemini</b><span>上網查最新資訊（價格、法規、補助、新聞）、Google 地圖／YouTube 相關、彙整資料並附來源</span></div>
+      <div class="role r-c"><b>💡 ChatGPT</b><span>創意發想、文案、FB 貼文、口語化說明、給客人看的文字、第二意見</span></div>
+      <div class="role r-a"><b>🛠 Claude</b><span>寫程式、除錯、技術步驟、長篇嚴謹文件、規劃與推理</span></div>
+    </div>
+    <p>這支 App 就是那個幫你派工的「指揮官」。</p>
+  </section>
+
+  <section>
+    <h2><span class="n">▶</span>運作方式</h2>
+    <div class="flow">
+      <div>輸入問題 → 指揮官看懂需求，決定要拆給誰，並<b>幫每個 AI 寫好專屬提示詞</b>（簡單的問題只派一家，不會硬拆）。</div>
+      <div>每張工作卡按「<b>送到 ○○ ↗</b>」，提示詞直接帶進那個 App 的輸入框，你只要按送出。</div>
+      <div>在 App 裡<b>複製 AI 的回答</b>，切回三 AI 協同，上方會跳出「偵測到剛複製的回答」→ 按「<b>放入</b>」。</div>
+      <div>有前後關係的工作（例如先查資料、再寫貼文），第 2 步送出時會<b>自動附上第 1 步查到的內容</b>。</div>
+      <div>全部回來後按「<b>交給 Claude 整合</b>」，整理成一份完整的最終答案，可複製或分享。</div>
+    </div>
+    <div class="tip"><b>Gemini 的工作會自動跑完：</b>填了 Gemini 免費 API Key 後，查資料類工作直接用免費 API 完成並附來源，不用切 App。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">1</span>安裝與設定</h2>
+    <ol>
+      <li>下載並安裝上方 <b>APK</b>。只需要網路，<b>不用開無障礙、通知或任何特殊權限</b>。</li>
+      <li>手機上裝好 <b>ChatGPT、Gemini、Claude</b> 的 App 並登入（沒裝的那家會自動改開網頁版）。</li>
+      <li><b>Gemini 免費 API Key（建議）</b>：到 <a href="https://aistudio.google.com/apikey">aistudio.google.com</a> 建立 Key → 按 Key 旁的複製鈕 → 回 App 按右上 ⚙ 貼上 → 按「測試」。出現 ✅ 就按「儲存」。
+        <ul>
+          <li>現在 Google 發的 Key 是 <code>AQ.</code> 開頭（舊的是 <code>AIza</code>），兩種都能用。</li>
+          <li>測試時 App 會自動抓你帳號能用的模型並換上，不用自己填模型名稱。</li>
+          <li>不填也能用：指揮官改用關鍵字快速分派。</li>
+        </ul>
+      </li>
+      <li><b>關於我（建議）</b>：在 ⚙ 最上面寫幾行你的背景與偏好，或按「填入範例」再修改。之後送給三家 AI 的提示詞都會自動附上，它們一開始就知道你是誰、要什麼風格，不用每次重新自我介紹。</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>五種模式</h2>
+    <table>
+      <tr><th>模式</th><th>用途</th></tr>
+      <tr><td>自動分工</td><td>預設。指揮官判斷怎麼拆、交給誰。</td></tr>
+      <tr><td>三家會診</td><td>同一題三家都答，最後比較：共同結論、哪裡說法不同、哪個較可信。適合重要決定、怕 AI 亂講的時候。</td></tr>
+      <tr><td>只問 Gemini／ChatGPT／Claude</td><td>已經知道要問誰，直接送，一樣會附「關於我」。</td></tr>
+    </table>
+    <div class="tip"><b>小技巧：</b>每張工作卡左上可以<b>改派給別家</b>，提示詞也能自己修改再送。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">$</span>要花錢嗎？</h2>
+    <ul>
+      <li><b>App 免費</b>，開源、無廣告。</li>
+      <li>回答用你<b>已經訂閱（或免費版）的三個 App</b>，不會多花錢。</li>
+      <li>指揮官和 Gemini 自動查資料用 <b>Gemini 免費 API 額度</b>。額度用完會提示你改按「送到 Gemini」。</li>
+      <li><b>全自動模式（選配）</b>：在 ⚙ 填 OpenAI／Anthropic／OpenRouter 的 API Key，對應角色會多一顆「API 自動」，開「全自動」後全部跑完並自動整合，不用切 App。這部分是<b>按量付費</b>，不填完全不影響一般用法。</li>
+    </ul>
+    <div class="note"><b>提醒：</b>ChatGPT Plus、Google AI Pro、Claude Pro 這些訂閱<b>都不包含 API 額度</b>，API 要另外儲值。所以一般建議用半自動（送到 App）就好。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">?</span>疑難排解</h2>
+    <details>
+      <summary>按「送到 App」後，輸入框是空的？</summary>
+      <p>有些 App 不接受直接帶入文字。<b>提示詞已經自動複製好了</b>，在輸入框長按 →「貼上」再送出即可。</p>
+    </details>
+    <details>
+      <summary>切回來沒跳出「偵測到剛複製的回答」？</summary>
+      <p>①確認在 AI App 裡有按「複製」那則回答。②也可以直接按工作卡上的「📋 貼上回答」。③如果你複製的內容跟送出去的提示詞一樣，App 會當成不是回答而忽略。</p>
+    </details>
+    <details>
+      <summary>Gemini Key 測試出現 ❌？</summary>
+      <p>Key 下方會顯示錯誤碼和 Google 的原始訊息：<br>
+      <b>401／403</b>：Key 沒有完整複製（請用 AI Studio 的複製鈕，不要手選），或那個專案沒開 Gemini API，重新建一把試試。<br>
+      <b>404</b>：模型名稱過期，按「抓取可用模型清單」或再按一次測試，會自動換新模型。<br>
+      <b>429</b>：免費額度暫時用完，等一分鐘再試。</p>
+    </details>
+    <details>
+      <summary>陸版手機（vivo／小米）沒有 Gemini App？</summary>
+      <p>沒裝的 App 會自動改開網頁版（gemini.google.com），提示詞已複製，貼上即可。或乾脆在 ⚙ 填 Gemini 免費 Key，讓 Gemini 的工作直接用 API 跑完，就不用開 App。</p>
+    </details>
+    <details>
+      <summary>為什麼不做成全自動按送出、自動抓答案？</summary>
+      <p>要自動操作別家 App 得用無障礙服務去按按鈕、讀畫面，那幾個 App 一改版就會壞，而且違反它們的使用條款，帳號有被限制的風險。半自動多按兩下，換來穩定和安全。真的要全自動，請用上面的「全自動模式（API）」。</p>
+    </details>
+  </section>
+
+  <section>
+    <h2><span class="n">♥</span>隱私與授權</h2>
+    <ul>
+      <li>API Key、「關於我」、歷史紀錄都<b>只存在你的手機</b>。</li>
+      <li>用 API 時，內容會直接送到你自己設定的 AI 官方伺服器（Google／OpenAI／Anthropic／OpenRouter），不經過其他地方。</li>
+      <li>開源 <b>GPLv3</b>、免費、無廣告。<a href="https://github.com/steve19860004/ai-trio">GitHub 原始碼</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">◷</span>更新紀錄</h2>
+    <ul>
+      <li><b>v1.0.2（build 3）</b>（2026-11-30）：新增「關於我」— 寫一次，送給三家 AI 的提示詞都會自動附上你的背景與偏好；可一鍵填入範例、可關閉。</li>
+      <li><b>v1.0.1（build 2）</b>（2026-11-30）：支援 Google 新版 <code>AQ.</code> 開頭的 Gemini Key；模型不能用時自動換成帳號可用的最新模型；Key 測試結果直接顯示錯誤碼與原因。</li>
+      <li><b>v1.0.0（build 1）</b>（2026-11-30）：首版。指揮官自動分工（Gemini 免費 API 或關鍵字）、一鍵送到三家 App、剪貼簿自動偵測回答、兩步驟任務自動帶入前一步結果、整合答案、三家會診、歷史紀錄、選配全自動 API 模式。</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  三 AI 協同 · 免 root · 開源 GPLv3<br>
+  <a href="https://github.com/steve19860004/ai-trio">GitHub 原始碼</a>
+</footer>
+
+</body>
+</html>
