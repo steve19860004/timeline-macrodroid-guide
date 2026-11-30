@@ -43,6 +43,10 @@
   .flow{display:grid;gap:8px;margin:14px 0;counter-reset:f}
   .flow div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 48px;position:relative;font-size:15.5px}
   .flow div::before{counter-increment:f;content:counter(f);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--brand2);color:#fff;font-size:14px;display:grid;place-items:center;font-weight:700}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+  .shots figure{margin:0;text-align:center}
+  .shots img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+  .shots figcaption{font-size:13.5px;color:#5b6477;margin-top:6px}
   details{border-top:1px solid var(--line);padding:4px 0}
   details:first-of-type{border-top:0}
   summary{cursor:pointer;font-weight:600;padding:10px 0}
@@ -77,6 +81,16 @@
       <div class="role r-a"><b>🛠 Claude</b><span>寫程式、除錯、技術步驟、長篇嚴謹文件、規劃與推理</span></div>
     </div>
     <p>這支 App 就是那個幫你派工的「指揮官」。</p>
+  </section>
+
+  <section>
+    <h2><span class="n">📱</span>App 畫面</h2>
+    <div class="shots">
+      <figure><img src="aitrio-img/app1.jpg" alt="首頁：三家 AI 各自的強項與用法" loading="lazy"><figcaption>① 首頁：三家強項、四步驟用法、五種模式</figcaption></figure>
+      <figure><img src="aitrio-img/app2.jpg" alt="指揮官自動分工，Gemini 用免費 API 查完資料" loading="lazy"><figcaption>② 指揮官自動拆成三步，Gemini 用免費 API 直接查完</figcaption></figure>
+      <figure><img src="aitrio-img/app3.jpg" alt="工作卡：送到 Claude、ChatGPT，最後整合" loading="lazy"><figcaption>③ 每張卡一鍵送到 App，第 2 步自動附上第 1 步結果，最後整合</figcaption></figure>
+      <figure><img src="aitrio-img/app4.jpg" alt="設定：關於我" loading="lazy"><figcaption>④「關於我」寫一次，三家 AI 都知道你是誰</figcaption></figure>
+    </div>
   </section>
 
   <section>
