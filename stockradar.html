@@ -46,11 +46,12 @@
 <header>
   <div class="wrap">
     <a class="back" href="index.html">← 回首頁</a>
-    <span class="tag">Android · 免 root · AI 台股情報＋持股紀律＋提醒</span>
+    <span class="tag">Android＋Windows · 免 root · AI 台股情報＋持股紀律＋提醒</span>
     <h1>台股 AI 雷達</h1>
     <p style="margin:-6px 0 10px;font-size:14px;opacity:.8">（原名：股市情報雷達）</p>
     <p>你的口袋 AI 股票研究員：自動蒐集官方重訊、財經新聞、國際動態、法人籌碼與月營收並查證；個股有 K 線技術分析、財報與未來獲利預估、AI 對話；還能依類股做長中短期 AI 選股，到了買點或高點會<b>響鈴＋語音提醒</b>；「持股」頁幫你記錄成本、檢查集中度、定期定額與寫好賣出規則，<b>守住投資紀律</b>。</p>
     <a class="cta" href="https://github.com/steve19860004/stock-radar-app/releases/latest/download/StockRadar.apk" download>下載 APK ↓<small>StockRadar.apk（永遠指向最新版）</small></a>
+    <a class="cta" href="https://github.com/steve19860004/stock-radar-app/releases/latest/download/StockRadar-Windows-Setup.msi" download>下載 Windows 版 ↓<small>StockRadar-Windows-Setup.msi（電腦版，跟手機互通備份）</small></a>
     <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/stock-radar-app/releases/latest" style="color:var(--mint)">版本說明與歷史版本 →</a></p>
   </div>
 </header>
@@ -343,8 +344,23 @@
   </section>
 
   <section>
+    <h2><span class="n">💻</span>電腦版（Windows）</h2>
+    <p>同一套 AI 分析搬到電腦上：大螢幕看 K 線、情報清單和詳細內容並排顯示，關掉視窗會縮到右下角，繼續在背景更新與跳通知。</p>
+    <ul>
+      <li><b>目前有</b>：情報（搜尋、篩選、AI 深入分析、每日 AI 簡報）、自選股（即時報價、綜合評估）、個股視窗（K 線＋均線＋KD／MACD／RSI、市場信心溫度計、「現在適不適合買？」AI 評估、AI 對話）、設定、買賣提醒（觸價、持股異動、每日 AI 買點掃描，跳通知＋提示音＋語音）。</li>
+      <li><b>下一版再補</b>：持股頁、AI 選股頁（手機版照常可用）。</li>
+      <li><b>安裝</b>：下載上方 <code>StockRadar-Windows-Setup.msi</code> 直接安裝，不用另外裝 Java。不想安裝可改下載 <a href="https://github.com/steve19860004/stock-radar-app/releases/latest/download/StockRadar-Windows-portable.zip">免安裝版 zip</a>，解壓後執行 <code>StockRadar.exe</code>。</li>
+      <li><b>出現「Windows 已保護您的電腦」</b>：這是因為程式沒有付費的程式碼簽章，按「<b>其他資訊</b>」→「<b>仍要執行</b>」即可。</li>
+      <li><b>跟手機同步</b>：手機「設定 → 備份與還原 → 匯出備份檔」，把檔案傳到電腦（LINE、雲端硬碟、USB 都行），電腦版「設定 → 從備份檔還原」，自選股、AI 金鑰、提醒價位和分析紀錄就同步過來；反過來也一樣。</li>
+      <li><b>開機自動啟動</b>：設定 →「背景更新與通知」勾「開機時自動在背景啟動」。</li>
+      <li><b>AI 額度</b>：手機和電腦用同一把 Gemini 金鑰時額度是一起算的，建議只留一邊開背景更新，或把「背景每天最多呼叫 AI」調低。</li>
+    </ul>
+  </section>
+
+  <section>
     <h2><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>build-37</b>（2026-12-01）：<b>新增 Windows 電腦版</b>（安裝版 .msi／免安裝版 .zip）— 情報、自選股、個股 K 線分析與 AI 評估、AI 對話、設定、買賣提醒；關閉視窗縮到系統匣繼續背景更新與通知；備份檔跟手機版互通。手機版功能不變。</li>
       <li><b>build-36</b>（2026-11-30）：<b>AI 選股不再一按就額度不足</b> — 省額度模式下選股不開「上網查」（Gemini 搜尋功能另外計額度，免費金鑰最容易 429），每次只用 1 次 AI；沒填金鑰或額度用完時，自動改用規則排序（依營收、獲利、技術面與籌碼分數）照樣給出結果，標示「規則」。</li>
       <li><b>build-35</b>（2026-11-30）：<b>大幅節省 AI 額度</b> — 月營收、三大法人買賣超直接用數字判斷利多／利空，不再送 AI；官方例行公告（股東會、代子公司公告等）自動標為低重要度；其他新聞先用關鍵字標上利多／利空（標示「規則」），有額度時 AI 再覆蓋。個股頁新增「<b>⚡ 免 AI 快速評估</b>」：不耗額度、沒填金鑰也能用，幾秒算出結論、買進區間、停損與目標價。</li>
       <li><b>build-33</b>（2026-11-30）：依網友建議新增 — 個股頁可切換「<b>日K／60分K</b>」（60 分 K 約半年資料，可能延遲約 20 分鐘，只用來看盤中線型）；「<b>⚙ 指標參數</b>」可自訂均線天數（預設 5／10／20／60）、KD、MACD、RSI 參數，K 線圖、技術面評分與 AI 分析一起套用，可一鍵恢復預設。</li>
