@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>即時繁中字幕｜任何影片自動上台灣繁體中文字幕・免費・免 Root</title>
+<title>即時繁中字幕｜任何影片自動上台灣繁體中文字幕・Android／Windows・免費</title>
 <meta property="og:image" content="https://steve19860004.github.io/timeline-macrodroid-guide/subtitle-img/cover.jpg">
 <meta property="og:title" content="即時繁中字幕｜任何影片自動上台灣繁體字幕">
 <meta name="description" content="Android 免 Root App：YouTube、Twitch、抖音等任何影片自動上台灣繁體中文字幕，中英日韓自動判斷，免費不限次數、手機上辨識不上傳。">
@@ -66,6 +66,7 @@
     <h1>即時繁中字幕</h1>
     <p>在 YouTube、瀏覽器、FB、IG 等任何 App 看英文／日文／韓文／中文影片時，自動在畫面上加上<b>台灣繁體中文字幕</b>。一次只顯示一句、一定一行，可中文＋原文雙語同步。免 root。</p>
     <a class="cta" href="https://github.com/steve19860004/live-subtitle/releases/latest/download/LiveSubtitle.apk" download>下載 APK ↓<small>LiveSubtitle.apk（永遠指向最新版）</small></a>
+    <a class="cta" href="https://github.com/steve19860004/live-subtitle-pc/releases/latest/download/LiveSubtitlePC.zip" download style="margin-left:8px">電腦版 ↓<small>Windows 10／11（LiveSubtitlePC.zip）</small></a>
     <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/live-subtitle/releases/latest" style="color:var(--mint)">版本說明與歷史版本 →</a></p>
   </div>
 </header>
@@ -101,6 +102,24 @@
     <div class="note"><b>老實說：</b>翻譯是手機上逐句直翻，日韓文偶爾會生硬；Netflix、Disney+ 等有版權保護的 App 無法擷取聲音；執行時狀態列會有「螢幕共享」圖示（系統規定）。第一次要下載約 240MB 辨識模型。</div>
   </section>
 
+
+
+  <section id="pc">
+    <h2><span class="n">💻</span>電腦版（Windows 10／11）</h2>
+    <p>抓的是「<b>電腦正在播放的任何聲音</b>」：Chrome／Edge 影片、PotPlayer、VLC、LINE 通話、遊戲…都能上台灣繁中字幕。辨識一樣用 SenseVoice，翻譯用 Meta 開源的 <b>NLLB-200</b>，全部在電腦上執行、免費不限次數。</p>
+    <ol>
+      <li>下載 <a href="https://github.com/steve19860004/live-subtitle-pc/releases/latest/download/LiveSubtitlePC.zip"><b>LiveSubtitlePC.zip</b></a>，解壓縮後執行 <code>LiveSubtitle.exe</code>。</li>
+      <li>若跳出「Windows 已保護您的電腦」→ 按「<b>其他資訊 → 仍要執行</b>」（程式未購買程式碼簽章，屬正常）。</li>
+      <li>第一次按「<b>下載模型</b>」（約 860MB）。</li>
+      <li>按「開始上字幕」，或在任何程式按 <b>Ctrl + Alt + Z</b> 開／關字幕；右下角工作列的「字」圖示也能點。</li>
+    </ol>
+    <ul>
+      <li>字幕條可用滑鼠拖曳；勾「鎖定字幕」後滑鼠會穿透、不擋操作。</li>
+      <li>一樣有雙語、三種字型、字級、底色、字幕更新方式、字幕紀錄（存到「文件 → 即時繁中字幕」）。</li>
+      <li>遊戲請用「無邊框視窗」模式，獨佔全螢幕時字幕可能被蓋住。</li>
+      <li>翻譯模型 NLLB-200 為 CC-BY-NC 授權，<b>限非商業使用</b>。<a href="https://github.com/steve19860004/live-subtitle-pc">原始碼</a></li>
+    </ul>
+  </section>
 
   <section>
     <h2><span class="n">▣</span>App 畫面</h2>
@@ -222,6 +241,7 @@
   <section>
     <h2><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>電腦版 v1.0.2</b>（2026-11-30）：推出 Windows 電腦版 — 抓電腦播放的任何聲音，SenseVoice 辨識＋NLLB 翻譯成台灣繁中，Ctrl+Alt+Z 開關、字幕紀錄匯出。</li>
       <li><b>v1.5.0（build-13）</b>（2026-11-30）：新增「字幕紀錄」— 自動記錄每句原文＋繁中，可匯出 TXT、SRT（雙語或只有中文），存到下載資料夾或分享（感謝社團網友建議）。</li>
       <li><b>v1.4.1（build-11）</b>（2026-11-30）：新增「字幕更新方式」— 平穩（預設，約 1.5 秒更新、字幕框不縮放）／最快（0.6 秒）／講完一句才顯示，改善邊講邊出字看久了晃眼的問題（感謝社團網友建議）。</li>
       <li><b>v1.4.0（build-10）</b>（2026-11-30）：免 Shizuku 也好用 — 點「字」關字幕改為暫停並保留授權（再開免確認）、一鍵關閉電池最佳化、vivo／小米背景設定捷徑。</li>
