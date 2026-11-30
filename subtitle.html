@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>即時繁中字幕｜任何影片自動上台灣繁體中文字幕 教學與下載</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--bg:#f6f8f6;--ink:#15332e;--brand:#143e39;--brand2:#1c5a4f;--mint:#bff0ce;--line:#d4ded6;--soft:#eef3ee;--warn:#8a5a00;--warnbg:#fff6e2;--blue:#1c4e8a;--bluebg:#e8f0fb;--red:#9a2b2b;--redbg:#fbecec}
+  body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.75 "Noto Sans TC",system-ui,-apple-system,sans-serif}
+  a{color:var(--brand2)}
+  header{background:var(--brand);color:#fff;border-bottom:6px solid var(--mint)}
+  .wrap{max-width:820px;margin:auto;padding:26px 22px}
+  header .wrap{padding:44px 22px}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.08em;color:#bdeccc;border:1px solid #2d6a5d;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:clamp(30px,6.5vw,48px);line-height:1.12;margin:.1em 0 .3em}
+  header p{color:#dcebe0;margin:.4em 0 1.4em}
+  .cta{display:inline-block;background:var(--mint);color:#0f2f29;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:10px;font-size:18px}
+  .cta:hover{background:#a6e6ba}
+  .cta small{display:block;font-weight:400;font-size:12px;color:#2b5a4f}
+  section{border-bottom:1px solid var(--line);padding:10px 0 26px}
+  h2{font-size:22px;margin:1.3em 0 .4em;display:flex;align-items:center;gap:10px}
+  h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:15px;display:grid;place-items:center}
+  ol,ul{padding-left:1.4em}
+  li{margin:.5em 0}
+  code{background:var(--soft);padding:2px 7px;border-radius:5px;font-size:13.5px;border:1px solid var(--line);word-break:break-all}
+  .note{background:var(--warnbg);border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .note b{color:var(--warn)}
+  .tip{background:var(--bluebg);border:1px solid #bcd4f2;border-left:4px solid #3a7bd5;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .tip b{color:var(--blue)}
+  .danger{background:var(--redbg);border:1px solid #e9b8b8;border-left:4px solid #c0504d;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .danger b{color:var(--red)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  details{border-top:1px solid var(--line);padding:4px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:600;padding:10px 0}
+  footer{color:#5a6b63;font-size:14px;text-align:center;padding:30px 22px 50px}
+  .back{display:inline-block;margin-bottom:10px;color:#bdeccc;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="back" href="index.html">← 回首頁</a>
+    <span class="tag">Android · 免 root · Shizuku 加強 · 即時字幕</span>
+    <h1>即時繁中字幕</h1>
+    <p>在 YouTube、瀏覽器、FB、IG 等任何 App 看英文／日文／韓文影片時，自動在畫面上加上<b>台灣繁體中文字幕</b>。一次只顯示一句、一定一行，可中文＋原文雙語同步。免 root。</p>
+    <a class="cta" href="https://github.com/steve19860004/live-subtitle/releases/latest/download/LiveSubtitle.apk" download>下載 APK ↓<small>LiveSubtitle.apk（永遠指向最新版）</small></a>
+    <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/live-subtitle/releases/latest" style="color:var(--mint)">版本說明與歷史版本 →</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="n">★</span>運作方式</h2>
+    <ol>
+      <li>用 Android 內建的「播放聲音擷取」拿到影片正在播放的聲音（<b>不錄麥克風、不錄畫面</b>）。</li>
+      <li>辨識出原文 → 翻成台灣繁體中文（自動簡轉繁＋台灣用語，例：视频→影片）。</li>
+      <li>用懸浮字幕顯示在畫面下方，可拖曳位置。</li>
+    </ol>
+    <table>
+      <tr><th>引擎</th><th>說明</th></tr>
+      <tr><td>免費離線</td><td>Google 語音服務辨識＋手機上翻譯。<b>不限次數、不用金鑰</b>。翻譯逐句直翻、品質普通。需 Android 13 以上。</td></tr>
+      <tr><td>Gemini 高品質</td><td>填自己的 Gemini API 金鑰，一次完成聽寫＋翻譯，<b>翻譯較自然</b>。免費額度有上限，看長片可能用完（顯示 429）。</td></tr>
+    </table>
+    <div class="note"><b>限制：</b>Netflix、Disney+ 等有版權保護的 App 會禁止擷取聲音，這類 App 無法上字幕。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">1</span>安裝與設定</h2>
+    <ol>
+      <li>下載並安裝上方 <b>APK</b>。</li>
+      <li>打開 App → <b>② 權限</b>：點「顯示在其他 App 上層」開啟；錄音、通知按「允許」。</li>
+      <li><b>③ 影片語言與引擎</b>：選影片原文（英／日／韓），引擎先用「免費離線」。
+        <ul>
+          <li>若顯示「找不到 Google 語音服務」（陸版 vivo／小米常見）→ 按「安裝 Speech Services by Google」，到 Play 商店安裝或更新。</li>
+          <li>想用 Gemini：到 <a href="https://aistudio.google.com/api-keys">aistudio.google.com</a> 免費取得 API 金鑰貼上，模型用預設 <code>gemini-3.5-flash-lite</code>。</li>
+        </ul>
+      </li>
+      <li><b>④ 字幕樣式</b>：選雙語或只中文、三種字型（黑體／明體／粗黑體）、字級、底色，按「預覽」看效果。</li>
+      <li>按 <b>① 開始上字幕</b> → 系統問「要開始錄製或投放嗎？」選<b>整個螢幕 → 開始</b>（只拿聲音）→ 切到影片 App 播放。</li>
+    </ol>
+    <div class="tip"><b>看片時一鍵開關：</b>下拉快速設定 → 編輯（鉛筆）→ 把「<b>繁中字幕</b>」圖塊拖進去。之後看影片時下拉點一下就開／關。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Shizuku 加強模式（選用）</h2>
+    <p>不用 Shizuku 也能正常使用。有裝 <b>Shizuku</b> 的話：</p>
+    <ol>
+      <li>先開啟 Shizuku App 並啟動服務。</li>
+      <li>本 App → ② 權限 → 按「<b>連接 Shizuku</b>」→ 允許 → 再按「<b>Shizuku 一鍵授權</b>」。</li>
+    </ol>
+    <p>效果：之後開字幕<b>不再跳「開始錄製或投放」確認視窗</b>，自動補齊懸浮窗／錄音／通知權限，並加入電池白名單避免被系統殺掉。</p>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>vivo／iQOO 與小米注意</h2>
+    <ul>
+      <li><b>vivo／iQOO</b>：設定 → 電池 → 後台耗電管理 → 即時繁中字幕 → 允許後台高耗電。</li>
+      <li><b>小米 HyperOS</b>：設定 → 應用設定 → 即時繁中字幕 → 省電策略 → 無限制；懸浮窗在「其他權限 → 顯示懸浮窗」。</li>
+      <li>執行中狀態列會出現投放／錄製圖示，是系統規定，屬正常現象。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">?</span>常見問題</h2>
+    <details>
+      <summary>字幕顯示「沒收到聲音」？</summary>
+      <p>影片暫停中、或該 App 禁止擷取聲音（Netflix 等）。換 YouTube 或瀏覽器測試看看。</p>
+    </details>
+    <details>
+      <summary>免費模式一直顯示語音辨識錯誤？</summary>
+      <p>①確認已安裝並更新「Speech Services by Google」。②在 Google 語音服務的設定裡下載該語言。③手機有多個語音服務時，可在 App 按「切換語音服務」改用 Google 的。④還是不行就改用 Gemini 模式。</p>
+    </details>
+    <details>
+      <summary>Gemini 模式顯示 429？</summary>
+      <p>免費額度用完了。打開「省額度模式」（請求次數約減半），或切回免費離線模式；額度隔天會恢復。</p>
+    </details>
+    <details>
+      <summary>字幕擋到影片按鈕？</summary>
+      <p>直接按住字幕上下拖到適合的位置；或在 ④ 開「鎖定字幕（點擊穿透）」，點字幕的地方會直接點到影片。</p>
+    </details>
+    <details>
+      <summary>字幕比聲音慢一點？</summary>
+      <p>要先聽完一句才能翻譯，所以會晚約 1～3 秒，這是即時翻譯的正常延遲。</p>
+    </details>
+  </section>
+
+  <section>
+    <h2><span class="n">♥</span>隱私與授權</h2>
+    <ul>
+      <li>只擷取影片播放的聲音；免費模式由 Google 語音服務處理，Gemini 模式會把聲音片段送到你自己的 Gemini 金鑰。</li>
+      <li><b>API 金鑰只存你手機本機</b>。</li>
+      <li>開源 <b>GPLv3</b>、免費、無廣告。簡繁轉換字典來自 OpenCC。<a href="https://github.com/steve19860004/live-subtitle">GitHub 原始碼</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">◷</span>更新紀錄</h2>
+    <ul>
+      <li><b>v1.0.1（build-2）</b>（2026-11-30）：第一版 — 免費離線＋Gemini 雙引擎、英／日／韓、單句單行字幕、中英雙語同步、三種字型、快速設定圖塊、Shizuku 加強模式。</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  即時繁中字幕 · 免 root · 開源 GPLv3<br>
+  <a href="https://github.com/steve19860004/live-subtitle">GitHub 原始碼</a>
+</footer>
+
+</body>
+</html>
