@@ -21,6 +21,10 @@
   .cta{display:inline-block;background:var(--mint);color:#0f2f29;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:10px;font-size:18px}
   .cta:hover{background:#a6e6ba}
   .cta small{display:block;font-weight:400;font-size:12px;color:#2b5a4f}
+  .dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+  .dl .cta{flex:1 1 240px;text-align:center}
+  .dl .cta.pc{background:#d7f2e0}
+  .dl .cta.pc:hover{background:#c3ecd1}
   section{border-bottom:1px solid var(--line);padding:10px 0 26px}
   h2{font-size:22px;margin:1.3em 0 .4em;display:flex;align-items:center;gap:10px}
   h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:15px;display:grid;place-items:center}
@@ -62,12 +66,14 @@
 <header>
   <div class="wrap">
     <a class="back" href="index.html">← 回首頁</a>
-    <span class="tag">Android · 免 root · Shizuku 加強 · 即時字幕</span>
+    <span class="tag">Android · Windows · 免 root · 即時字幕</span>
     <h1>即時繁中字幕</h1>
     <p>在 YouTube、瀏覽器、FB、IG 等任何 App 看外語或大陸影片時，自動在畫面上加上<b>台灣繁體中文字幕</b>。支援英日韓中粵＋法德西俄越泰印尼等 <b>20 多種語言</b>；影片本身有字幕時還能<b>直接讀字幕翻譯</b>。一次只顯示一句、一定一行，可中文＋原文雙語同步。免 root。</p>
-    <a class="cta" href="https://github.com/steve19860004/live-subtitle/releases/latest/download/LiveSubtitle.apk" download>下載 APK ↓<small>LiveSubtitle.apk（永遠指向最新版）</small></a>
-    <a class="cta" href="https://github.com/steve19860004/live-subtitle-pc/releases/latest/download/LiveSubtitlePC.zip" download style="margin-left:8px">電腦版 ↓<small>Windows 10／11（LiveSubtitlePC.zip）</small></a>
-    <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/live-subtitle/releases/latest" style="color:var(--mint)">版本說明與歷史版本 →</a></p>
+    <div class="dl">
+      <a class="cta" href="https://github.com/steve19860004/live-subtitle/releases/latest/download/LiveSubtitle.apk" download>📱 手機版 APK ↓<small>Android 10 以上（LiveSubtitle.apk，永遠最新版）</small></a>
+      <a class="cta pc" href="https://github.com/steve19860004/live-subtitle-pc/releases/latest/download/LiveSubtitlePC.zip" download>💻 電腦版 ↓<small>Windows 10／11（LiveSubtitlePC.zip）</small></a>
+    </div>
+    <p style="margin-top:14px;font-size:14px">版本說明與歷史版本：<a href="https://github.com/steve19860004/live-subtitle/releases/latest" style="color:var(--mint)">手機版 →</a>　<a href="https://github.com/steve19860004/live-subtitle-pc/releases/latest" style="color:var(--mint)">電腦版 →</a></p>
   </div>
 </header>
 
