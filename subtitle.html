@@ -65,7 +65,7 @@
     </ol>
     <table>
       <tr><th>引擎</th><th>說明</th></tr>
-      <tr><td>免費離線</td><td>Google 語音服務辨識＋手機上翻譯。<b>不限次數、不用金鑰</b>。翻譯逐句直翻、品質普通。需 Android 13 以上。</td></tr>
+      <tr><td>免費離線</td><td>用開源 <b>SenseVoice</b> 模型在手機上辨識（中／英／日／韓／粵，自動判斷語言）＋手機上翻譯。<b>不限次數、不用金鑰、不需 Google 語音服務</b>。第一次要下載約 240MB 模型。翻譯逐句直翻、品質普通。</td></tr>
       <tr><td>Gemini 高品質</td><td>填自己的 Gemini API 金鑰，一次完成聽寫＋翻譯，<b>翻譯較自然</b>。免費額度有上限，看長片可能用完（顯示 429）。</td></tr>
     </table>
     <div class="note"><b>限制：</b>Netflix、Disney+ 等有版權保護的 App 會禁止擷取聲音，這類 App 無法上字幕。</div>
@@ -79,8 +79,8 @@
       <li><b>③ 影片語言與引擎</b>：選影片原文（<b>自動偵測</b>／英／日／韓／<b>中文</b>），引擎先用「免費離線」。
         <ul>
           <li><b>中文</b>：簡體或大陸影片，直接聽寫成台灣繁體字幕（不用翻譯）。</li>
-          <li><b>自動偵測</b>：英／日／韓／中自動判斷。Gemini 模式最準；免費模式要看手機的 Google 語音服務是否支援（Android 14 以上較好）。確定語言時直接選該語言最準。</li>
-          <li>若顯示「找不到 Google 語音服務」（陸版 vivo／小米常見）→ 按「安裝 Speech Services by Google」，到 Play 商店安裝或更新。</li>
+          <li><b>自動偵測</b>：每一句自動判斷是英／日／韓／中。確定語言時直接選該語言會更準一點。</li>
+          <li><b>免費模式第一次</b>：按「<b>下載辨識模型（約 240MB）</b>」，建議用 Wi-Fi；下載中斷再按一次會接續。</li>
           <li>想用 Gemini：到 <a href="https://aistudio.google.com/api-keys">aistudio.google.com</a> 免費取得 API 金鑰貼上，模型用預設 <code>gemini-3.5-flash-lite</code>。</li>
         </ul>
       </li>
@@ -117,12 +117,8 @@
       <p>影片暫停中、或該 App 禁止擷取聲音（Netflix 等）。換 YouTube 或瀏覽器測試看看。</p>
     </details>
     <details>
-      <summary>字幕顯示「Google 語音服務沒有麥克風權限」？</summary>
-      <p>陸版手機常把 Google 語音服務的麥克風關掉。App 的 ③ 會顯示「語音服務的麥克風權限」，點它開啟即可（有 Shizuku 會自動開）。手動：設定 → 應用程式 → Speech Services by Google → 權限 → 麥克風 → 允許。</p>
-    </details>
-    <details>
-      <summary>免費模式一直顯示語音辨識錯誤？</summary>
-      <p>①確認已安裝並更新「Speech Services by Google」。②在 Google 語音服務的設定裡下載該語言。③手機有多個語音服務時，可在 App 按「切換語音服務」改用 Google 的。④還是不行就改用 Gemini 模式。</p>
+      <summary>字幕顯示「尚未下載辨識模型」？</summary>
+      <p>到 App 的 ③ 選「免費離線」→ 按「下載辨識模型」。下載完成後再點懸浮按鈕「字」重新開啟字幕。</p>
     </details>
     <details>
       <summary>Gemini 模式顯示 429？</summary>
@@ -141,7 +137,7 @@
   <section>
     <h2><span class="n">♥</span>隱私與授權</h2>
     <ul>
-      <li>只擷取影片播放的聲音；免費模式由 Google 語音服務處理，Gemini 模式會把聲音片段送到你自己的 Gemini 金鑰。</li>
+      <li>只擷取影片播放的聲音；免費模式完全在手機上辨識、不上傳，Gemini 模式會把聲音片段送到你自己的 Gemini 金鑰。</li>
       <li><b>API 金鑰只存你手機本機</b>。</li>
       <li>開源 <b>GPLv3</b>、免費、無廣告。簡繁轉換字典來自 OpenCC。<a href="https://github.com/steve19860004/live-subtitle">GitHub 原始碼</a></li>
     </ul>
@@ -150,6 +146,8 @@
   <section>
     <h2><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>v1.3.0（build-8）</b>（2026-11-30）：免費模式改用開源 SenseVoice 模型在手機上辨識（中／英／日／韓／粵、自動判斷語言），不再依賴 Google 語音服務，解決陸版手機「沒有麥克風權限」錯誤。第一次需下載約 240MB 模型。</li>
+      <li><b>v1.2.2（build-7）</b>（2026-11-30）：（舊免費引擎）背景麥克風權限處理。</li>
       <li><b>v1.2.1（build-6）</b>（2026-11-30）：字幕服務加上「麥克風」前景類型，修正切到影片 App 後免費模式仍顯示「沒有麥克風權限」。</li>
       <li><b>v1.2.0（build-5）</b>（2026-11-30）：新增常駐懸浮按鈕「字」，在任何 App 點一下開／關字幕、長按開設定，開機自動恢復。</li>
       <li><b>v1.1.1（build-4）</b>（2026-11-30）：修正免費模式「語音服務缺少權限」— 偵測並一鍵開啟 Google 語音服務的麥克風權限（Shizuku 自動開）。</li>
