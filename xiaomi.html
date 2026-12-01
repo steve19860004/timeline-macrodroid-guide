@@ -28,6 +28,15 @@
     ・手機<b>沒插卡</b>（開不了安全設定的 USB 偵錯）：改用 <b>無障礙模式</b>，HyperOS 寬度輸入會自動處理。
   </div>
 
+  <div class="note">
+    <b>無障礙模式注意（v1.1.1 起）：</b><br>
+    ・請更新到 <b>v1.1.1 以上</b>，舊版在 HyperOS 會卡在「尋找最小寬度」或「停止 地圖」。<br>
+    ・更新後到「設定 → 無障礙」把時間軸助手<b>關掉再打開一次</b>（小米更新 App 後，無障礙常常顯示已開、實際沒在跑）。<br>
+    ・裝過舊的「時間軸助手 0.25 小米」：請把它的無障礙<b>關掉</b>，兩個同時開會互相干擾。<br>
+    ・無障礙模式需要<b>螢幕亮著、已解鎖</b>才能跑；要鎖屏也能自動執行請用 Shizuku 模式。<br>
+    ・仍失敗時，App「狀態」欄會附上診斷文字，請截圖回報。
+  </div>
+
   <p>完整教學請見 <a href="index.html">主頁下載與使用教學 →</a></p>
   <p style="color:#5a6b63;font-size:14px;margin-top:30px">若你要自己用 adb 授權保活：<br><code>adb shell pm grant tw.local.timeline android.permission.WRITE_SECURE_SETTINGS</code></p>
 </div>
