@@ -320,7 +320,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const money=v=>typeof v==='number'?'$'+v.toLocaleString('en-US'):v;
 const TODAY=new Date(Date.now()+8*36e5).toISOString().slice(0,10);
 const PPN=PROMO_PP.split(',').map(Number),WPN=WP.split(',').map(Number);
-const PROMO_ON=PPN.length===3&&PPN.every(n=>n>0)&&TODAY>=PROMO_START&&TODAY<=PROMO_END;
+const PROMO_ON=PPN.length===3&&PPN.every(n=>n>0)&&TODAY<=PROMO_END;
 const PRICE_PROMO=PROMO_ON?{'分離式掛洗':PPN[0],'分離式拆洗':PPN[1],'窗型清洗':PPN[2]}:{};
 if(PROMO_ON){const md=d=>`${+d.slice(5,7)}/${+d.slice(8,10)}`,m=v=>'$'+v.toLocaleString('en-US');
   const el=document.getElementById('promo');el.hidden=false;
