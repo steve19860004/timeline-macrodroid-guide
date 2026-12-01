@@ -189,7 +189,7 @@ function render(){const S=steps(),s=S[st];let h='';
     if(SLOTS===null){h+=`<div class="q">正在查詢師傅的空檔…</div>`;loadSlots()}
     else if(SLOTERR)h+=`<div class="warn">${esc(SLOTERR)}</div>`;
     else{const byDay={};SLOTS.forEach(x=>(byDay[x.date]=byDay[x.date]||[]).push(x));const W='日一二三四五六';
-      h+=Object.keys(byDay).slice(0,10).map(dt=>`<div class="q"><b>${dt.slice(5).replace('-','/')}（${W[byDay[dt][0].dow]}）</b><div class="opts">${byDay[dt].map(x=>{const on=SLOT&&SLOT.date===x.date&&SLOT.time===x.time;return`<button type="button" class="opt slot${on?' on':''}" data-d="${x.date}" data-t="${x.time}" aria-pressed="${on}">${x.time}–${x.end}</button>`}).join('')}</div></div>`).join('')||'<div class="warn">最近兩週都排滿了，請選下面的「請師傅跟我約時間」。</div>'}
+      h+=Object.keys(byDay).slice(0,31).map(dt=>`<div class="q"><b>${dt.slice(5).replace('-','/')}（${W[byDay[dt][0].dow]}）</b><div class="opts">${byDay[dt].map(x=>{const on=SLOT&&SLOT.date===x.date&&SLOT.time===x.time;return`<button type="button" class="opt slot${on?' on':''}" data-d="${x.date}" data-t="${x.time}" aria-pressed="${on}">${x.time}–${x.end}</button>`}).join('')}</div></div>`).join('')||'<div class="warn">目前開放的日期都排滿了，請選下面的「請師傅跟我約時間」。</div>'}
     const none=SLOT&&SLOT.none;h+=`<div class="q"><button type="button" class="opt slot${none?' on':''}" data-none="1" style="width:100%">都不方便，請師傅跟我約時間</button>${none?`<b style="margin-top:12px">什麼時間比較方便？<small>（可複選）</small></b>${opts('times',TIMES,1)}`:''}</div><div class="err" id="err"></div>`}
   if(s==='send'){const t=buildText(true);const wash=D.mode==='wash';
     h=`<h2>${wash?'確認預約內容':'確認後送給師傅'}</h2><p class="hint">${API?(wash?'按「確認預約」就完成了。':'按「送出」，照片會一起傳給師傅，師傅看完會回覆報價。'):'按下面綠色按鈕，選師傅的 LINE 聊天室就送出了。'}</p>
