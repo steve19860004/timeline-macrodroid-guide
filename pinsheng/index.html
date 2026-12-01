@@ -56,6 +56,12 @@ p{margin:.5em 0}
 .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;font-size:15px;color:#cfe3fa}
 .facts span::before{content:"✓ ";color:#8fe0b0;font-weight:700}
 .art{width:100%;height:auto;display:block}
+/* 活動 */
+.promo{background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;margin:0 0 22px;border:3px solid #ffd43b;box-shadow:0 6px 0 rgba(7,52,95,.25);max-width:34em}
+.promo b.t{display:block;color:#d7263d;font-size:clamp(19px,2.4vw,23px);font-weight:900}
+.promo .pp{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:16px;font-weight:700}
+.promo s,.pt s,.svc .from s{color:var(--sub);font-weight:400;margin-right:4px}
+.tagp{display:inline-block;background:#d7263d;color:#fff;border-radius:6px;padding:0 6px;font-size:13px;margin-left:6px;vertical-align:2px}
 /* services */
 .band{padding:clamp(52px,7vw,88px) 0}
 .ice{background:var(--ice)}
@@ -145,6 +151,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
     <span class="area">台北市・新北市・桃園市</span>
     <h1>冷氣安裝<br>清洗保養・維修<br><span style="color:#ffd2ad">找品盛就對了</span></h1>
     <p>清洗保養：選台數、看價格，直接預約時間。<br>冷氣有問題或要安裝：點一點說狀況、拍照，呂師傅看完回覆報價和時間。</p>
+    <div class="promo" id="promo" hidden></div>
     <div class="acts">
      <a class="btn b-or" id="bookBtn" href="#"><svg width="22" height="22"><use href="#i-drop"/></svg>預約清洗（看價格）</a>
      <a class="btn b-wh" id="formBtn" href="#">冷氣有問題・安裝估價</a>
@@ -248,7 +255,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
   <h2>常見問題</h2>
   <details><summary>冷氣多久要清洗一次？</summary><p>一般家庭建議一年一次；有養寵物、靠近馬路或使用時間長的，可以半年一次。濾網建議每 2～4 週自己沖洗。</p></details>
   <details><summary>掛洗跟拆洗差在哪？</summary><p>掛洗是機器不拆下來，直接清洗鰭片與內部；拆洗會把機體拆開，連風扇滾筒、排水盤都洗到。很久沒洗、有霉味或出風口噴黑點的，建議拆洗。拆洗需要先回收冷媒，所以師傅要能到得了室外機。</p></details>
-  <details><summary>清洗要多少錢？</summary><p>分離式掛洗每台 $1,500、拆洗每台 $2,500，窗型冷氣清洗每台 $2,500。</p></details>
+  <details><summary>清洗要多少錢？</summary><p>分離式掛洗每台 $1,500、拆洗每台 $2,500，窗型冷氣清洗每台 $2,000。</p></details>
   <details><summary>怎麼付款？</summary><p>完工確認後付款，可以付現金或轉帳。</p></details>
   <details><summary>到府檢測一定要收錢嗎？</summary><p>到府檢查後決定維修，就不另收檢測費；只檢查不維修，收到府檢測費 $600。</p></details>
   <details><summary>安裝費包含什麼？</summary><p>標準安裝含 5 米銅管、訊號線、排水管明管施工與試機。超過的銅管、專用電源迴路、室外機架、洗孔、拆舊機等，依價目表另計，施工前會先確認。</p></details>
@@ -284,9 +291,12 @@ const SHOP={n:'品盛冷氣行',m:'呂昱暾',t:'0912132100',l:'steve19860001'};
 const BOOK_URL='https://calendar.app.google/zxkZeX9JvKLJAUeE7';
 /* 網站後台（Google Apps Script）網址：填了之後，填單和預約合併成同一份表單，可上傳照片、直接選空檔 */
 const API='https://script.google.com/macros/s/AKfycbzCpyPQhnYv-keNliq1OXGFjodUJoTi2jACBbiRDkXbE5LdAFRgJQA4BZYsG0mJrOvw/exec';
-const WP='1500,2500,2500';   /* 分離式掛洗、拆洗、窗型清洗（每台） */
-const FORM_URL='../acform.html?'+new URLSearchParams(Object.assign({},SHOP,{wp:WP},API?{api:API}:{})).toString()+'&mode=fix';
-const WASH_URL='../acform.html?'+new URLSearchParams(Object.assign({},SHOP,{wp:WP},API?{api:API}:{})).toString()+'&mode=wash';
+const WP='1500,2500,2000';   /* 分離式掛洗、拆洗、窗型清洗（每台） */
+/* 活動價：PROMO_PP=分離式掛洗、拆洗、窗型 活動價；期間內網站與預約頁自動顯示，過了 PROMO_END 自動恢復原價。不辦活動就把 PROMO_PP 清成 '' */
+const PROMO_PP='1000,2000,1500',PROMO_START='2026-12-02',PROMO_END='2026-12-31',PROMO_TITLE='冷氣清洗限時現折 $500';
+const PQ=PROMO_PP?{pp:PROMO_PP,pf:PROMO_START,pe:PROMO_END}:{};
+const FORM_URL='../acform.html?'+new URLSearchParams(Object.assign({},SHOP,{wp:WP},PQ,API?{api:API}:{})).toString()+'&mode=fix';
+const WASH_URL='../acform.html?'+new URLSearchParams(Object.assign({},SHOP,{wp:WP},PQ,API?{api:API}:{})).toString()+'&mode=wash';
 const LINE_ADD='https://line.me/R/ti/p/~'+encodeURIComponent(SHOP.l);
 const LINE_BOOK='https://line.me/R/msg/text/?'+encodeURIComponent('您好，我想預約冷氣清洗保養。\n台數：\n地址（區域）：\n方便的日期時段：');
 document.querySelectorAll('[data-form]').forEach(a=>a.href=FORM_URL);
@@ -302,15 +312,24 @@ document.getElementById('lineDock').href=LINE_ADD;
 const P=[
  ['分離式安裝',[['2.2–2.9 kW','含 5 米銅管',3500],['3.0–4.5 kW','含 5 米銅管',4300],['4.6–6.4 kW','含 5 米銅管',5500],['6.5–9.2 kW','含 5 米銅管',6500],['9.3–11 kW','含 5 米銅管',7500],['12–15 kW','含 5 米銅管',9000],['吊隱式安裝','依現場評估','現場報價']]],
  ['窗型安裝',[['2.2–2.9 kW','',1200],['3.0–4.5 kW','',1300],['4.6–6.4 kW','',1500],['6.5–9.2 kW','',1700],['9.3 kW 以上','',2500]]],
- ['清洗保養',[['分離式掛洗','每台',1500],['分離式拆洗','每台；需能到室外機回收冷媒',2500],['窗型清洗','每台',2500]]],
+ ['清洗保養',[['分離式掛洗','每台',1500],['分離式拆洗','每台；需能到室外機回收冷媒',2500],['窗型清洗','每台',2000]]],
  ['維修檢測',[['到府檢測費','有維修就不另收',600],['追加冷媒','每台每次',2000],['啟動電容更換','依零件',1800],['排水管疏通','',800],['冷媒洩漏檢修（抓漏）','依現場',2500]]],
  ['安裝加價',[['銅管延長 2分3分','每米',400],['銅管延長 2分4分／5分','每米',500],['220V 專用迴路','每組',2200],['電源線延長','每米',100],['更換或加裝插座','',600],['排水管延長','每米',65],['排水器','',900],['抽水馬達','',2200],['磚牆洗孔','每孔',800],['RC 牆洗孔','每孔',1200],['冷氣孔封板','',250],['室外機架','',1500],['遮雨棚','',1100],['高空／吊掛作業','起',2000],['無電梯搬運','每層',100]]],
  ['拆機移機',[['拆舊機（分離式）','',1500],['拆舊機（窗型）','',800],['分離式移機（原地）','',5000],['窗型移機（原地）','',2000]]]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>typeof v==='number'?'$'+v.toLocaleString('en-US'):v;
+const TODAY=new Date(Date.now()+8*36e5).toISOString().slice(0,10);
+const PPN=PROMO_PP.split(',').map(Number),WPN=WP.split(',').map(Number);
+const PROMO_ON=PPN.length===3&&PPN.every(n=>n>0)&&TODAY>=PROMO_START&&TODAY<=PROMO_END;
+const PRICE_PROMO=PROMO_ON?{'分離式掛洗':PPN[0],'分離式拆洗':PPN[1],'窗型清洗':PPN[2]}:{};
+if(PROMO_ON){const md=d=>`${+d.slice(5,7)}/${+d.slice(8,10)}`,m=v=>'$'+v.toLocaleString('en-US');
+  const el=document.getElementById('promo');el.hidden=false;
+  el.innerHTML=`<b class="t">🎉 ${md(PROMO_START)}–${md(PROMO_END)} ${esc(PROMO_TITLE)}</b><div class="pp"><span>分離式掛洗 <s>${m(WPN[0])}</s>${m(PPN[0])}</span><span>拆洗 <s>${m(WPN[1])}</s>${m(PPN[1])}</span><span>窗型 <s>${m(WPN[2])}</s>${m(PPN[2])}</span></div>`;
+  const fr=document.querySelector('[data-book]').closest('article').querySelector('.from');
+  if(fr)fr.innerHTML=`分離式掛洗 <s>${m(WPN[0])}</s><b>${m(PPN[0])}</b>／台 <span class="tagp">活動價</span>`;}
 const tabs=document.getElementById('tabs'),tb=document.getElementById('ptable');
 function show(i){tabs.querySelectorAll('.tab').forEach((t,j)=>t.setAttribute('aria-selected',i===j));
-  tb.innerHTML=P[i][1].map(([n,s,v])=>`<tr><td>${esc(n)}${s?`<small>${esc(s)}</small>`:''}</td><td>${esc(money(v))}</td></tr>`).join('')}
+  tb.innerHTML=P[i][1].map(([n,s,v])=>{const pv=PRICE_PROMO[n];return`<tr><td>${esc(n)}${pv?'<span class="tagp">活動價</span>':''}${s?`<small>${esc(s)}</small>`:''}</td><td>${pv?`<s>${esc(money(v))}</s>${esc(money(pv))}`:esc(money(v))}</td></tr>`}).join('')}
 tabs.innerHTML=P.map((p,i)=>`<button class="tab" role="tab" data-i="${i}">${esc(p[0])}</button>`).join('');
 tabs.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(+t.dataset.i));show(0);
 }
