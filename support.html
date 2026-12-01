@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>支持開發｜Steve 的免 Root 小工具</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--bg:#f6f8f6;--ink:#15332e;--brand:#143e39;--brand2:#1c5a4f;--mint:#bff0ce;--line:#d4ded6;--soft:#eef3ee;--warn:#8a5a00;--warnbg:#fff6e2;--blue:#1c4e8a;--bluebg:#e8f0fb}
+  body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.75 "Noto Sans TC",system-ui,-apple-system,sans-serif}
+  a{color:var(--brand2)}
+  header{background:var(--brand);color:#fff;border-bottom:6px solid var(--mint)}
+  header .wrap{padding:40px 22px}
+  .wrap{max-width:780px;margin:auto;padding:26px 22px}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.08em;color:#bdeccc;border:1px solid #2d6a5d;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:clamp(30px,7vw,46px);line-height:1.15;margin:.1em 0 .3em}
+  header p{color:#dcebe0;margin:.4em 0 0}
+  section{border-bottom:1px solid var(--line);padding:10px 0 26px}
+  h2{font-size:22px;margin:1.3em 0 .4em}
+  .tip{background:var(--bluebg);border:1px solid #bcd4f2;border-left:4px solid #3a7bd5;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .tip b{color:var(--blue)}
+  .note{background:var(--warnbg);border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .note b{color:var(--warn)}
+  .grid{display:grid;gap:12px}
+  .ch{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+  .ch .ico{flex:0 0 44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:22px;background:var(--soft)}
+  .ch .t{font-weight:700}
+  .ch .d{font-size:14px;color:#4c6159}
+  .ch .go{margin-left:auto;font-weight:700;color:var(--brand2);white-space:nowrap}
+  .ch.off{opacity:.5;pointer-events:none}
+  .ch.off .go{color:#888}
+  .bank{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .bank .row{display:flex;align-items:center;gap:14px}
+  .bank .acct{display:none;margin-top:12px;background:var(--soft);border:1px dashed #9db8a8;border-radius:10px;padding:12px 14px;font-size:17px}
+  .bank .acct.show{display:block}
+  .bank .num{font:700 22px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.06em}
+  button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:9px 16px;font-weight:700;background:var(--mint);color:#0f2f29}
+  button.sec{background:var(--soft);border:1px solid var(--line)}
+  ul{padding-left:1.4em} li{margin:.4em 0}
+  .apps a{display:block;padding:10px 14px;margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600}
+  .from{display:none}
+  .from.show{display:block}
+  #thanks li{list-style:"💚 "}
+  footer{color:#5a6b63;font-size:14px;text-align:center;padding:30px 22px 50px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="tag">全部免費 · 不訂閱 · 不鎖功能</span>
+    <h1>支持開發</h1>
+    <p>這些免 Root 小工具都是我下班後自己做的，全部免費、不訂閱、不鎖功能，以後也一樣。大部分改進來自網友回報的 bug 和建議，每次修正都要花 AI 開發工具的費用。如果覺得好用，歡迎請我喝杯咖啡，讓工具可以繼續更新下去 🙏</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="tip from" id="fromBox"></div>
+
+  <section>
+    <h2>贊助方式</h2>
+    <p>金額隨意，30 元、50 元都很感謝。<b>不贊助也完全不影響使用。</b></p>
+
+    <div class="bank" id="bankBox">
+      <div class="row">
+        <div class="ico" style="flex:0 0 44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:22px;background:var(--soft)">🏦</div>
+        <div><div style="font-weight:700">銀行轉帳（台灣）</div><div style="font-size:14px;color:#4c6159">網銀、ATM、LINE Bank 都可以，台灣網友最方便</div></div>
+        <button style="margin-left:auto" onclick="showBank()">顯示帳號</button>
+      </div>
+      <div class="acct" id="acct">
+        <div><span id="bankName"></span>（代碼 <b id="bankCode"></b>）</div>
+        <div class="num" id="bankNum"></div>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+          <button onclick="copyAcct()">複製帳號</button>
+          <span id="copied" style="align-self:center;font-size:14px;color:var(--brand2)"></span>
+        </div>
+        <div style="font-size:13.5px;color:#5a6b63;margin-top:8px">⚠️ 我<b>不會</b>主動私訊要你轉帳，也不會用其他帳號收款。如果有人自稱是我、要你匯到別的帳號，那是詐騙。</div>
+      </div>
+    </div>
+
+    <div class="grid" id="channels" style="margin-top:12px"></div>
+  </section>
+
+  <section>
+    <h2>贊助後可以得到</h2>
+    <ul>
+      <li>名字列進下面的<b>感謝名單</b>（贊助後用 <a href="https://github.com/steve19860004/timeline-macrodroid-guide/issues/new?title=%E8%B4%8A%E5%8A%A9%E7%99%BB%E8%A8%98&body=%E6%9A%B1%E7%A8%B1%EF%BC%9A%0A%E8%B4%8A%E5%8A%A9%E5%B9%B3%E5%8F%B0%EF%BC%9A%0A%E6%83%B3%E8%AA%AA%E7%9A%84%E8%A9%B1%EF%BC%88%E9%81%B8%E5%A1%AB%EF%BC%89%EF%BC%9A">這個連結</a> 告訴我暱稱；不想具名也沒關係）</li>
+      <li>你提的功能建議，我會<b>優先排進開發</b></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>不想花錢？這樣幫忙也很大</h2>
+    <ul>
+      <li><b>回報 bug、提建議</b>：寫清楚手機型號、Android 版本、怎麼操作會出問題，附上截圖。資訊越完整，我修得越快、也越省開發成本。</li>
+      <li>到 GitHub 幫專案按顆 <b>⭐ Star</b>。</li>
+      <li>分享給同樣需要的朋友或社團。</li>
+    </ul>
+    <div class="apps" id="apps"></div>
+  </section>
+
+  <section>
+    <h2>感謝名單</h2>
+    <ul id="thanks"></ul>
+  </section>
+
+</main>
+
+<footer>
+  <a href="index.html">← 回教學站首頁</a>
+</footer>
+
+<script>
+/* ======== 只要改這裡 ========
+   連結留空 "" 的管道會顯示「準備中」；申請好帳號後把網址填進去就會生效。 */
+const SUPPORT = {
+  bank: { name: "", code: "", number: "" },   // 不公開銀行帳號；改用下方贊助平台
+  channels: [
+    { icon: "💖", title: "GitHub Sponsors", desc: "可每月或單次，GitHub 不抽成", url: "" },
+    { icon: "☕", title: "Buy Me a Coffee", desc: "信用卡、PayPal，海外朋友適用", url: "" },
+    { icon: "🇹🇼", title: "台灣贊助頁（LINE Pay／超商）", desc: "Portaly／綠界等，免網銀也能贊助", url: "" }
+  ],
+  // 感謝名單：一行一個名字，例如 "小明"、"匿名網友"
+  thanks: []
+};
+/* 各 App 的回報頁（?app=代號 會在頁首顯示對應 App） */
+const APPS = {
+  toolbox:   { name: "免Root百寶箱",   repo: "android-enhancer-tw", page: "toolbox.html" },
+  lineai:    { name: "LINE AI 回覆",   repo: "line-ai-reply",       page: "lineai.html" },
+  stockradar:{ name: "台股 AI 雷達",   repo: "stock-radar-app",     page: "stockradar.html" },
+  timeline:  { name: "時間軸助手",     repo: "timeline-helper-app", page: "index.html" },
+  linerec:   { name: "LINE 通話錄音",  repo: "linecallreecorder-apk", page: "line.html" },
+  subtitle:  { name: "即時繁中字幕",   repo: "live-subtitle",       page: "subtitle.html" },
+  subtitlepc:{ name: "即時繁中字幕（Windows）", repo: "live-subtitle-pc", page: "subtitle.html" }
+};
+/* =========================== */
+
+const $ = id => document.getElementById(id);
+$("bankName").textContent = SUPPORT.bank.name;
+$("bankCode").textContent = SUPPORT.bank.code;
+$("bankNum").textContent = SUPPORT.bank.number.replace(/(\d{4})(?=\d)/g, "$1 ");
+if (!SUPPORT.bank.number) $("bankBox").style.display = "none";
+
+function showBank(){ $("acct").classList.toggle("show"); }
+function copyAcct(){
+  const t = SUPPORT.bank.number;
+  const done = () => { $("copied").textContent = "已複製 ✓"; };
+  try { navigator.clipboard.writeText(t).then(done, fallback); } catch(e){ fallback(); }
+  function fallback(){
+    const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a);
+    a.select(); try{ document.execCommand("copy"); done(); }catch(e){} a.remove();
+  }
+}
+
+$("channels").innerHTML = SUPPORT.channels.map(c => {
+  const on = !!c.url;
+  return `<a class="ch${on ? "" : " off"}" ${on ? `href="${c.url}" target="_blank" rel="noopener"` : ""}>
+    <div class="ico">${c.icon}</div>
+    <div><div class="t">${c.title}</div><div class="d">${c.desc}</div></div>
+    <div class="go">${on ? "前往 →" : "準備中"}</div></a>`;
+}).join("");
+
+$("thanks").innerHTML = SUPPORT.thanks.length
+  ? SUPPORT.thanks.map(n => `<li>${n.replace(/</g,"&lt;")}</li>`).join("")
+  : `<li style="list-style:none;color:#5a6b63">還沒有名單，第一位就是你？</li>`;
+
+const issueUrl = (repo, tpl) => `https://github.com/steve19860004/${repo}/issues/new?template=${tpl}`;
+$("apps").innerHTML = Object.values(APPS).filter((a,i,arr)=>arr.findIndex(b=>b.repo===a.repo)===i).map(a =>
+  `<a href="https://github.com/steve19860004/${a.repo}/issues/new/choose" target="_blank" rel="noopener">🐞 回報／建議：${a.name}</a>`
+).join("");
+
+const key = new URLSearchParams(location.search).get("app");
+if (key && APPS[key]) {
+  const a = APPS[key];
+  $("fromBox").innerHTML = `<b>你是從「${a.name}」來的。</b>謝謝使用！遇到問題可以直接
+    <a href="${issueUrl(a.repo,"bug.yml")}" target="_blank" rel="noopener">回報 bug</a> 或
+    <a href="${issueUrl(a.repo,"feature.yml")}" target="_blank" rel="noopener">提功能建議</a>，
+    教學在 <a href="${a.page}">這裡</a>。`;
+  $("fromBox").classList.add("show");
+}
+</script>
+</body>
+</html>
