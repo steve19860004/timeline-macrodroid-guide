@@ -92,7 +92,16 @@ const P=new URLSearchParams(location.search);
 const SHOP={n:(P.get('n')||'').slice(0,40),m:(P.get('m')||'').slice(0,20),t:(P.get('t')||'').slice(0,20),l:(P.get('l')||'').slice(0,40)};
 const API=/^(https:\/\/script\.google(usercontent)?\.com\/|http:\/\/localhost:\d+\/)/.test(P.get('api')||'')?P.get('api'):'';
 const WP=(P.get('wp')||'').split(',').map(Number);const HASWP=WP.length===3&&WP.every(n=>n>0);
-const [W_STD,W_DEEP,W_WIN]=HASWP?WP:[0,0,0];
+const [O_STD,O_DEEP,O_WIN]=HASWP?WP:[0,0,0];
+// 活動價：pp=掛洗,拆洗,窗型 活動價；pf/pe=活動起訖日(YYYY-MM-DD，台灣時間)，過了 pe 自動恢復原價
+const PP=(P.get('pp')||'').split(',').map(Number),ISD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
+const PF=ISD(P.get('pf'))?P.get('pf'):'',PE=ISD(P.get('pe'))?P.get('pe'):'';
+const TODAY=new Date(Date.now()+8*36e5).toISOString().slice(0,10);
+const PROMO=HASWP&&PP.length===3&&PP.every(n=>n>0)&&!!PE&&TODAY<=PE&&(!PF||TODAY>=PF);
+const [W_STD,W_DEEP,W_WIN]=PROMO?PP:[O_STD,O_DEEP,O_WIN];
+const MD=d=>`${+d.slice(5,7)}/${+d.slice(8,10)}`;
+const PROMO_TXT=PROMO?`活動價 ${PF?MD(PF)+'–':''}${MD(PE)}`:'';
+const OLD=(o,n)=>PROMO&&o>n?`<s style="opacity:.55;font-weight:400">$${o.toLocaleString()}</s> `:'';
 if(SHOP.n||SHOP.m)$('#shop').textContent=[SHOP.n,SHOP.m].filter(Boolean).join(' · ');
 
 const SVC=[['cold','❄️','不冷／不夠冷'],['heat','🔥','暖氣不熱'],['leak','💧','漏水／滴水'],['noise','🔊','有怪聲'],['smell','👃','有異味'],['power','⚡','跳電／開不了機'],['code','🔢','面板閃燈／出現代碼'],['install','🛠️','安裝新機／移機'],['other','💬','其他問題']];
@@ -110,7 +119,7 @@ const DETAIL={
  install:[['instType','要做什麼？',0,['新裝（原本沒冷氣）','換新機（要拆舊機）','移機']],['lift','有沒有電梯？',0,['有電梯','沒有電梯','透天／平房']],['outPos','室外機要放哪裡？',0,['地面或陽台','外牆要吊掛','頂樓','還不確定']],['hasHole','牆上有沒有冷氣孔？',0,['已經有冷氣孔','需要打洞','不確定']]]};
 const TIMES=['平日上午','平日下午','平日晚上','週六','週日'];
 const URG=['越快越好','這週內','不急，排得到就好'];
-const METHOD=[['掛洗','不拆機，直接清洗內部',W_STD],['拆洗','拆開洗得最徹底，很久沒洗、有霉味建議',W_DEEP],['請師傅建議','到現場看了再決定',0]];
+const METHOD=[['掛洗','不拆機，直接清洗內部',W_STD,O_STD],['拆洗','拆開洗得最徹底，很久沒洗、有霉味建議',W_DEEP,O_DEEP],['請師傅建議','到現場看了再決定',0]];
 const ACCESS=['可以（陽台、地面、頂樓）','不行（外牆要吊掛）','不確定'];
 
 const blank=()=>({mode:'',svc:[],kind:'',brand:'',units:'1',age:'',wash:'',d:{},code:'',ping:'',floor:'',wc:{split:1,window:0,method:'',access:''},name:'',phone:'',addr:'',times:[],urgent:'',note:''});
@@ -144,11 +153,11 @@ function render(){const S=steps(),s=S[st];let h='';
   $('#ttl').textContent=D.mode==='wash'?'冷氣清洗預約':D.mode==='fix'?'冷氣問題・安裝估價':'冷氣預約・問題填寫';
   $('#sub').textContent=D.mode==='wash'?(API?'選台數、看價格、選時間，送出就預約好了。':'選台數、看價格，送出後師傅跟你約時間。'):D.mode==='fix'?'點選狀況、拍幾張照片，師傅看完會回覆報價和時間。':'請先選你要做什麼。';
   if(s==='mode')h=`<h2>你要做什麼？</h2><p class="hint">選一個就好。</p>
-    <button type="button" class="mode" data-mode="wash"><div class="t"><span>🧽</span>冷氣清洗保養</div><p>${HASWP?`分離式掛洗 $${W_STD.toLocaleString()}、拆洗 $${W_DEEP.toLocaleString()}，窗型 $${W_WIN.toLocaleString()}（每台）`:'分離式、窗型冷氣清洗'}</p><span class="tag">${API?'看得到價格，直接選時間預約':'看得到價格'}</span></button>
+    <button type="button" class="mode" data-mode="wash"><div class="t"><span>🧽</span>冷氣清洗保養</div><p>${HASWP?`分離式掛洗 ${OLD(O_STD,W_STD)}$${W_STD.toLocaleString()}、拆洗 ${OLD(O_DEEP,W_DEEP)}$${W_DEEP.toLocaleString()}，窗型 ${OLD(O_WIN,W_WIN)}$${W_WIN.toLocaleString()}（每台）`:'分離式、窗型冷氣清洗'}</p>${PROMO?`<p style="color:#D7263D;font-weight:700">🎉 ${PROMO_TXT} 限時優惠</p>`:''}<span class="tag">${API?'看得到價格，直接選時間預約':'看得到價格'}</span></button>
     <button type="button" class="mode" data-mode="fix"><div class="t"><span>🛠️</span>冷氣有問題・安裝估價</div><p>不冷、漏水、有怪聲、跳電、閃燈，或要安裝、移機</p><span class="tag b">拍照給師傅看，師傅回覆報價和時間</span></button>`;
-  if(s==='wclean'){const w=D.wc;h=`<h2>要洗幾台？</h2><p class="hint">價格會直接算給你看。</p>
+  if(s==='wclean'){const w=D.wc;h=`<h2>要洗幾台？</h2><p class="hint">價格會直接算給你看。${PROMO?`<br><b style="color:#D7263D">🎉 現在是${PROMO_TXT}</b>`:''}</p>
     <div class="q">${counter('split','分離式','掛在牆上，外面有室外機')}${counter('window','窗型','裝在窗戶或牆洞')}</div>
-    ${w.split>0?`<div class="q"><b>分離式要怎麼洗？</b><div class="opts one">${METHOD.map(([v,sub,p])=>{const dis=v==='拆洗'&&deepBlocked();const on=w.method===v&&!dis;return`<button type="button" class="opt${on?' on':''}" data-w="method" data-v="${v}" ${dis?'disabled':''}><span style="flex:1">${v}<small>${sub}</small></span>${p&&HASWP?`<b>$${p.toLocaleString()}</b>`:''}</button>`}).join('')}</div></div>
+    ${w.split>0?`<div class="q"><b>分離式要怎麼洗？</b><div class="opts one">${METHOD.map(([v,sub,p,o])=>{const dis=v==='拆洗'&&deepBlocked();const on=w.method===v&&!dis;return`<button type="button" class="opt${on?' on':''}" data-w="method" data-v="${v}" ${dis?'disabled':''}><span style="flex:1">${v}<small>${sub}</small></span>${p&&HASWP?`<b>${OLD(o,p)}$${p.toLocaleString()}</b>`:''}</button>`}).join('')}</div></div>
      <div class="q"><b>師傅到得了室外機嗎？<small>（拆洗要先在室外機回收冷媒）</small></b><div class="opts one">${ACCESS.map(v=>`<button type="button" class="opt${w.access===v?' on':''}" data-w="access" data-v="${v}">${v}</button>`).join('')}</div>${deepBlocked()?'<div class="warn" style="margin-bottom:0">室外機到不了就沒辦法拆洗，只能掛洗。</div>':''}</div>`:''}
     <div class="q"><b>上次清洗是多久前？</b>${chips('wash',WASH)}</div>${priceBox()}<div class="err" id="err"></div>`}
   if(s==='svc')h=`<h2>冷氣怎麼了？</h2><p class="hint">可以選好幾個。</p><div class="q">${opts('svc',SVC,1)}</div><div class="err" id="err"></div>`;
@@ -228,7 +237,7 @@ function payload(){return{v:1,sid:SID,mode:D.mode,svc:D.mode==='wash'?['wash']:D
 function enc(o){const u=new TextEncoder().encode(JSON.stringify(o));let s='';u.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function buildText(short){const L=[];const wash=D.mode==='wash';
   L.push(wash?'【冷氣清洗預約】':'【冷氣問題・估價】');L.push(`稱呼：${D.name||'—'}　電話：${D.phone||'—'}`);if(D.addr)L.push('地址：'+D.addr);
-  if(wash){const w=D.wc;if(w.split)L.push(`分離式 ${w.split} 台：${deepBlocked()&&w.method==='拆洗'?'掛洗':w.method||'請師傅建議'}${w.access?'（室外機：'+w.access.split('（')[0]+'）':''}`);if(w.window)L.push(`窗型 ${w.window} 台`);if(D.wash)L.push('上次清洗：'+D.wash);if(HASWP)L.push('預估費用：'+washCalc().text)}
+  if(wash){const w=D.wc;if(w.split)L.push(`分離式 ${w.split} 台：${deepBlocked()&&w.method==='拆洗'?'掛洗':w.method||'請師傅建議'}${w.access?'（室外機：'+w.access.split('（')[0]+'）':''}`);if(w.window)L.push(`窗型 ${w.window} 台`);if(D.wash)L.push('上次清洗：'+D.wash);if(HASWP)L.push('預估費用：'+washCalc().text+(PROMO?'（'+PROMO_TXT+'）':''))}
   else{L.push('需求：'+D.svc.map(k=>(SVC.find(x=>x[0]===k)||[])[2]).filter(Boolean).join('、'));
     L.push('機型：'+[D.kind.split('（')[0],D.brand,D.units&&(D.units.includes('台')?D.units:D.units+' 台'),D.age&&'用了 '+D.age,D.wash&&'上次清洗 '+D.wash].filter(Boolean).join('／'));
     D.svc.forEach(k=>{const name=(SVC.find(x=>x[0]===k)||[])[2];const a=[];(DETAIL[k]||[]).forEach(([qk])=>{const v=D.d[qk];if(v&&v.length)a.push(Array.isArray(v)?v.join('、'):v)});
