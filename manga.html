@@ -49,7 +49,7 @@
     <a class="back" href="index.html">← 回首頁</a>
     <span class="tag">Android · 免 root · 手機上離線 AI 翻譯</span>
     <h1>漫畫翻譯機</h1>
-    <p>選漫畫圖片，自動<b>擦掉日文／韓文／英文</b>，換成<b>台灣繁體中文</b>，另存成新圖。翻譯在手機上離線完成，<b>免費、不限次數、不用帳號</b>；也可以改用 Gemini 拿到更好的品質。</p>
+    <p>選漫畫圖片，自動<b>擦掉日文／韓文／英文</b>，換成<b>台灣繁體中文</b>，另存成新圖；也能在<b>漫畫 App 上按懸浮的「譯」直接翻目前畫面</b>。翻譯在手機上離線完成，<b>免費、不限次數、不用帳號</b>；也可以改用 Gemini 拿到更好的品質。</p>
     <a class="cta" href="https://github.com/steve19860004/manga-translator-app/releases/latest/download/MangaTranslator.apk" download>下載 APK ↓<small>MangaTranslator.apk（永遠指向最新版）</small></a>
     <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/manga-translator-app/releases/latest" style="color:var(--accent)">版本說明與歷史版本 →</a></p>
   </div>
@@ -72,6 +72,7 @@
       <tr><td>AI 修圖</td><td>白底對話框直接擦乾淨；字壓在網點、圖案上的，用 AI 把背景補回來</td></tr>
       <tr><td>名稱對照</td><td>自己設定「原文＝譯名」，整本的角色名、招式名都翻得一樣</td></tr>
       <tr><td>對照看圖</td><td>翻好的圖左右滑換頁，<b>點一下切換原文／中文</b>對照；可以直接分享單頁</td></tr>
+      <tr><td>🎈 懸浮翻譯</td><td>在任何漫畫 App（少年ジャンプ+、LINEマンガ、Webtoon…）按懸浮的「譯」，翻好的畫面直接蓋在上面，不用另外找圖（B 模式，第 4 節）</td></tr>
       <tr><td>背景翻譯</td><td>整批翻譯時切去別的 App 也會繼續，通知列顯示進度，可隨時停止</td></tr>
     </table>
   </section>
@@ -92,7 +93,7 @@
     <table>
       <tr><th>引擎</th><th>特色</th></tr>
       <tr><td>高品質離線（預設）</td><td>免費、不限次數、不用網路、圖片不會上傳。要先下載模型，一頁大約十幾秒，建議旗艦或次旗艦手機（記憶體 8GB 以上）。</td></tr>
-      <tr><td>Gemini</td><td>翻譯品質最好、語氣最自然，手機配備要求低；需要自己的免費 API Key 和網路，免費額度有上限（見第 5 節）。</td></tr>
+      <tr><td>Gemini</td><td>翻譯品質最好、語氣最自然，手機配備要求低；需要自己的免費 API Key 和網路，免費額度有上限（見第 6 節）。</td></tr>
     </table>
     <p>選「高品質離線」的話，在同一頁下載模型（<b>建議連 Wi-Fi</b>，切出 App 也會繼續下載，斷線可以續傳）：</p>
     <table>
@@ -116,7 +117,32 @@
   </section>
 
   <section>
-    <h2><span class="n">4</span>設定說明</h2>
+    <h2><span class="n">4</span>懸浮翻譯：在漫畫 App 上直接翻（B 模式）</h2>
+    <p>不用找原文圖片，直接在正版漫畫 App 上翻。例如日漫的<b>少年ジャンプ+、マガポケ、LINEマンガ、ピッコマ</b>，官方英文版 <b>MANGA Plus</b>，韓漫的 <b>Naver Webtoon</b>，很多作品都有免費章節。</p>
+    <ol>
+      <li>主畫面按「<b>🎈 懸浮翻譯</b>」進入設定頁。</li>
+      <li><b>① 允許「顯示在其他應用程式上層」</b>：按「前往開啟」→ 找到漫畫翻譯機 → 打開。</li>
+      <li><b>② 選一種截圖方式</b>（見下表，建議第一種）。</li>
+      <li>按「<b>▶ 開啟懸浮翻譯</b>」，畫面上會出現紅色圓形的「<b>譯</b>」。</li>
+      <li>打開漫畫 App 翻到想看的頁面，按一下「譯」。按鈕旁邊會顯示進度，翻好後中文畫面直接蓋在上面。</li>
+      <li><b>點畫面任一處關閉</b>，翻下一頁再按一次「譯」。想留下來可以按「存到相簿」。</li>
+    </ol>
+    <table>
+      <tr><th>截圖方式</th><th>說明</th></tr>
+      <tr><td>無障礙截圖（建議）</td><td>Android 11 以上。開一次就好：設定 → 無障礙 →（已下載的應用／已安裝的服務）→ 漫畫翻譯機 → 開啟。只在按「譯」時截圖，不讀取畫面內容。</td></tr>
+      <tr><td>Shizuku 加強模式（選用）</td><td>有在用 Shizuku 的人，在設定頁按「用 Shizuku 授權並自動設定」。之後優先用 Shizuku 截圖，而且無障礙被系統關掉時，App 會自己開回來（vivo／OPPO 常見）。</td></tr>
+      <tr><td>螢幕錄製（備用）</td><td>上面兩種都沒有時，按「譯」會跳出系統的「開始錄製或投放」，按「立即開始」就能用；每次開啟懸浮翻譯要按一次。</td></tr>
+    </table>
+    <ul>
+      <li><b>移動按鈕</b>：拖曳「譯」；<b>長按</b>可以關閉懸浮翻譯，也可以從通知列關閉。</li>
+      <li><b>速度</b>：離線引擎一個畫面大約十幾秒，Gemini 大約 3～6 秒，所以是「按一下翻一頁」，不是邊滑邊即時翻。</li>
+      <li>翻好的畫面是一張截圖，<b>滑動前請先點一下關閉</b>。</li>
+    </ul>
+    <div class="note"><b>⚠️ 黑畫面：</b>有些漫畫 App 有防截圖保護，截出來是全黑，App 會提示「這個畫面禁止截圖」。這是 App 本身的限制，免 Root 沒辦法繞過，Shizuku 也一樣。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>設定說明</h2>
     <table>
       <tr><th>設定</th><th>說明</th></tr>
       <tr><td>原文語言</td><td>預設「自動偵測」。如果一直判斷錯（例如中文漫畫被當成日文），直接指定語言。</td></tr>
@@ -128,7 +154,7 @@
   </section>
 
   <section>
-    <h2><span class="n">5</span>改用 Gemini（選用）</h2>
+    <h2><span class="n">6</span>改用 Gemini（選用）</h2>
     <ol>
       <li>到 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> 用 Google 帳號登入，按「Create API key」，複製 <code>AIza</code> 開頭的金鑰（免費）。</li>
       <li>App「設定」→ 翻譯引擎選「<b>Gemini</b>」→ 貼上 API Key →「儲存」。</li>
@@ -143,7 +169,7 @@
   </section>
 
   <section>
-    <h2><span class="n">6</span>翻到一半停掉？設定電池</h2>
+    <h2><span class="n">7</span>翻到一半停掉？設定電池</h2>
     <p>手機系統為了省電，可能把背景翻譯或模型下載關掉。請把漫畫翻譯機設成不限制：</p>
     <ul>
       <li><b>vivo／iQOO（OriginOS）：</b>設定 → 電池 → 後台耗電管理 → 漫畫翻譯機 →「允許後台高耗電」。</li>
@@ -185,6 +211,7 @@
   <section>
     <h2><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>v0.3.0（build-5）</b>（2026-12-02）：新增<b>🎈 懸浮翻譯（B 模式）</b> — 在任何漫畫 App 按懸浮的「譯」翻譯目前畫面，結果直接蓋在畫面上，可存到相簿；截圖方式支援無障礙（Android 11 以上）、<b>Shizuku 加強模式</b>（無障礙被關會自動開回），沒有的話用系統螢幕錄製；偵測到防截圖的黑畫面會提示。</li>
       <li><b>v0.2.2（build-4）</b>（2026-12-02）：第一個公開版 — 改用正式簽章，之後可以直接覆蓋更新；從公開下載頁發佈。</li>
       <li><b>v0.2.0～0.2.1（build-2～3）</b>（2026-12-02，測試版）：新增<b>高品質離線引擎</b> — 漫畫對話框偵測、manga-ocr 日文辨識（直書、振假名）、ML Kit 韓英中辨識、手機上 Sakura（日文）／Qwen（韓英中）翻譯、OpenCC 轉台灣用語、AI 修圖；模型在設定頁下載、可續傳；保留 Gemini 引擎可切換。</li>
       <li><b>v0.1.0（build-1）</b>（2026-12-02，測試版）：首版 — Gemini 一次完成找字＋翻譯、擦字嵌字、自動直書／橫書、長條漫畫切段、多選／資料夾／分享匯入、背景翻譯、原文中文對照看圖、名稱對照。</li>
