@@ -79,6 +79,18 @@
       </div>
     </div>
 
+    <div class="bank" id="qrBox" style="margin-top:12px;display:none">
+      <div class="row">
+        <div style="flex:0 0 44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:22px;background:var(--soft)">📱</div>
+        <div><div style="font-weight:700" id="qrTitle"></div><div style="font-size:14px;color:#4c6159" id="qrDesc"></div></div>
+        <button style="margin-left:auto" onclick="document.getElementById('qrImg').classList.toggle('show')">顯示 QR Code</button>
+      </div>
+      <div class="acct" id="qrImg" style="text-align:center">
+        <img id="qrPic" alt="收款 QR Code" style="width:100%;max-width:300px;border-radius:8px">
+        <div style="font-size:14px;color:#4c6159;margin-top:6px">用另一支手機掃描；在同一支手機上看的話，<b>長按圖片存到相簿</b>，再從街口或銀行 App 的「掃描 → 相簿」選這張圖。</div>
+        <div style="font-size:13.5px;color:#5a6b63;margin-top:8px">⚠️ 我<b>不會</b>主動私訊要你轉帳。如果有人自稱是我、給你別的 QR Code 或帳號，那是詐騙。</div>
+      </div>
+    </div>
     <div class="grid" id="channels" style="margin-top:12px"></div>
   </section>
 
@@ -116,6 +128,8 @@
    連結留空 "" 的管道會顯示「準備中」；申請好帳號後把網址填進去就會生效。 */
 const SUPPORT = {
   bank: { name: "", code: "", number: "" },   // 不公開銀行帳號；改用下方贊助平台
+  // 收款 QR Code（街口支付，TWQR：街口、各家銀行 App、電支都能掃）。不想用就把 img 改成 ""
+  qr: { img: "jko-qr.png", title: "街口支付／銀行 App 掃碼", desc: "TWQR 通用碼：街口、各家銀行 App、全支付等都能掃，免手續費" },
   channels: [
     { icon: "💖", title: "GitHub Sponsors", desc: "可每月或單次，GitHub 不抽成", url: "" },
     { icon: "☕", title: "Buy Me a Coffee", desc: "信用卡、PayPal，海外朋友適用", url: "" }
@@ -152,6 +166,10 @@ function copyAcct(){
   }
 }
 
+if (SUPPORT.qr && SUPPORT.qr.img) {
+  $("qrTitle").textContent = SUPPORT.qr.title; $("qrDesc").textContent = SUPPORT.qr.desc;
+  $("qrPic").src = SUPPORT.qr.img; $("qrBox").style.display = "block";
+}
 $("channels").innerHTML = SUPPORT.channels.map(c => {
   const on = !!c.url;
   return `<a class="ch${on ? "" : " off"}" ${on ? `href="${c.url}" target="_blank" rel="noopener"` : ""}>
