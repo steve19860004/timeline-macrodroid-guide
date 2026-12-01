@@ -97,10 +97,14 @@ const [O_STD,O_DEEP,O_WIN]=HASWP?WP:[0,0,0];
 const PP=(P.get('pp')||'').split(',').map(Number),ISD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
 const PF=ISD(P.get('pf'))?P.get('pf'):'',PE=ISD(P.get('pe'))?P.get('pe'):'';
 const TODAY=new Date(Date.now()+8*36e5).toISOString().slice(0,10);
-const PROMO=HASWP&&PP.length===3&&PP.every(n=>n>0)&&!!PE&&TODAY<=PE&&(!PF||TODAY>=PF);
-const [W_STD,W_DEEP,W_WIN]=PROMO?PP:[O_STD,O_DEEP,O_WIN];
+// 活動價看「到府日期」：選了時段就看那天在不在活動期間；還沒選就先顯示活動價（今天還沒過截止日的話）
+const PROMO_OK=HASWP&&PP.length===3&&PP.every(n=>n>0)&&!!PE&&TODAY<=PE;
 const MD=d=>`${+d.slice(5,7)}/${+d.slice(8,10)}`;
-const PROMO_TXT=PROMO?`活動價 ${PF?MD(PF)+'–':''}${MD(PE)}`:'';
+const PROMO_RANGE=PROMO_OK?`${PF?MD(PF)+'–':''}${MD(PE)}`:'';
+let PROMO=false,W_STD=0,W_DEEP=0,W_WIN=0,PROMO_TXT='',PROMO_OUT=false;
+function applyPromo(d){const inR=!d||((!PF||d>=PF)&&d<=PE);PROMO=PROMO_OK&&inR;PROMO_OUT=PROMO_OK&&!inR;
+  [W_STD,W_DEEP,W_WIN]=PROMO?PP:[O_STD,O_DEEP,O_WIN];PROMO_TXT=PROMO?`活動價 ${PROMO_RANGE}`:''}
+applyPromo(null);
 const OLD=(o,n)=>PROMO&&o>n?`<s style="opacity:.55;font-weight:400">$${o.toLocaleString()}</s> `:'';
 if(SHOP.n||SHOP.m)$('#shop').textContent=[SHOP.n,SHOP.m].filter(Boolean).join(' · ');
 
@@ -119,7 +123,7 @@ const DETAIL={
  install:[['instType','要做什麼？',0,['新裝（原本沒冷氣）','換新機（要拆舊機）','移機']],['lift','有沒有電梯？',0,['有電梯','沒有電梯','透天／平房']],['outPos','室外機要放哪裡？',0,['地面或陽台','外牆要吊掛','頂樓','還不確定']],['hasHole','牆上有沒有冷氣孔？',0,['已經有冷氣孔','需要打洞','不確定']]]};
 const TIMES=['平日上午','平日下午','平日晚上','週六','週日'];
 const URG=['越快越好','這週內','不急，排得到就好'];
-const METHOD=[['掛洗','不拆機，直接清洗內部',W_STD,O_STD],['拆洗','拆開洗得最徹底，很久沒洗、有霉味建議',W_DEEP,O_DEEP],['請師傅建議','到現場看了再決定',0]];
+const METHOD=[['掛洗','不拆機，直接清洗內部'],['拆洗','拆開洗得最徹底，很久沒洗、有霉味建議'],['請師傅建議','到現場看了再決定',0]];
 const ACCESS=['可以（陽台、地面、頂樓）','不行（外牆要吊掛）','不確定'];
 
 const blank=()=>({mode:'',svc:[],kind:'',brand:'',units:'1',age:'',wash:'',d:{},code:'',ping:'',floor:'',wc:{split:1,window:0,method:'',access:''},name:'',phone:'',addr:'',times:[],urgent:'',note:''});
@@ -157,7 +161,7 @@ function render(){const S=steps(),s=S[st];let h='';
     <button type="button" class="mode" data-mode="fix"><div class="t"><span>🛠️</span>冷氣有問題・安裝估價</div><p>不冷、漏水、有怪聲、跳電、閃燈，或要安裝、移機</p><span class="tag b">拍照給師傅看，師傅回覆報價和時間</span></button>`;
   if(s==='wclean'){const w=D.wc;h=`<h2>要洗幾台？</h2><p class="hint">價格會直接算給你看。${PROMO?`<br><b style="color:#D7263D">🎉 現在是${PROMO_TXT}</b>`:''}</p>
     <div class="q">${counter('split','分離式','掛在牆上，外面有室外機')}${counter('window','窗型','裝在窗戶或牆洞')}</div>
-    ${w.split>0?`<div class="q"><b>分離式要怎麼洗？</b><div class="opts one">${METHOD.map(([v,sub,p,o])=>{const dis=v==='拆洗'&&deepBlocked();const on=w.method===v&&!dis;return`<button type="button" class="opt${on?' on':''}" data-w="method" data-v="${v}" ${dis?'disabled':''}><span style="flex:1">${v}<small>${sub}</small></span>${p&&HASWP?`<b>${OLD(o,p)}$${p.toLocaleString()}</b>`:''}</button>`}).join('')}</div></div>
+    ${w.split>0?`<div class="q"><b>分離式要怎麼洗？</b><div class="opts one">${METHOD.map(([v,sub])=>{const p=v==='掛洗'?W_STD:v==='拆洗'?W_DEEP:0,o=v==='掛洗'?O_STD:O_DEEP;const dis=v==='拆洗'&&deepBlocked();const on=w.method===v&&!dis;return`<button type="button" class="opt${on?' on':''}" data-w="method" data-v="${v}" ${dis?'disabled':''}><span style="flex:1">${v}<small>${sub}</small></span>${p&&HASWP?`<b>${OLD(o,p)}$${p.toLocaleString()}</b>`:''}</button>`}).join('')}</div></div>
      <div class="q"><b>師傅到得了室外機嗎？<small>（拆洗要先在室外機回收冷媒）</small></b><div class="opts one">${ACCESS.map(v=>`<button type="button" class="opt${w.access===v?' on':''}" data-w="access" data-v="${v}">${v}</button>`).join('')}</div>${deepBlocked()?'<div class="warn" style="margin-bottom:0">室外機到不了就沒辦法拆洗，只能掛洗。</div>':''}</div>`:''}
     <div class="q"><b>上次清洗是多久前？</b>${chips('wash',WASH)}</div>${priceBox()}<div class="err" id="err"></div>`}
   if(s==='svc')h=`<h2>冷氣怎麼了？</h2><p class="hint">可以選好幾個。</p><div class="q">${opts('svc',SVC,1)}</div><div class="err" id="err"></div>`;
@@ -181,7 +185,7 @@ function render(){const S=steps(),s=S[st];let h='';
    ${D.mode==='fix'||!API?`<div class="q"><b>什麼時間方便師傅過去？<small>（可複選）</small></b>${opts('times',TIMES,1)}</div>`:''}
    ${D.mode==='fix'?`<div class="q"><b>急不急？</b>${opts('urgent',URG,0,1)}</div>`:''}
    <div class="q"><b>還有要補充的嗎？<small>（選填）</small></b><textarea id="fnote" placeholder="例如 需要先打電話、停車位置">${esc(D.note)}</textarea></div><div class="err" id="err"></div>`;
-  if(s==='time'){h=`<h2>選師傅到府的時間</h2><p class="hint">下面都是師傅還空著的時段，選好送出就預約成功。</p>`;
+  if(s==='time'){h=`<h2>選師傅到府的時間</h2><p class="hint">下面都是師傅還空著的時段，選好送出就預約成功。</p>${PROMO_OK?`<p class="hint" style="color:#D7263D;font-weight:700">🎉 ${PROMO_RANGE} 到府享活動價${PROMO_OUT?'；你選的日期不在活動期間，以原價計算':''}</p>`:''}`;
     if(SLOTS===null){h+=`<div class="q">正在查詢師傅的空檔…</div>`;loadSlots()}
     else if(SLOTERR)h+=`<div class="warn">${esc(SLOTERR)}</div>`;
     else{const byDay={};SLOTS.forEach(x=>(byDay[x.date]=byDay[x.date]||[]).push(x));const W='日一二三四五六';
@@ -189,7 +193,7 @@ function render(){const S=steps(),s=S[st];let h='';
     const none=SLOT&&SLOT.none;h+=`<div class="q"><button type="button" class="opt slot${none?' on':''}" data-none="1" style="width:100%">都不方便，請師傅跟我約時間</button>${none?`<b style="margin-top:12px">什麼時間比較方便？<small>（可複選）</small></b>${opts('times',TIMES,1)}`:''}</div><div class="err" id="err"></div>`}
   if(s==='send'){const t=buildText(true);const wash=D.mode==='wash';
     h=`<h2>${wash?'確認預約內容':'確認後送給師傅'}</h2><p class="hint">${API?(wash?'按「確認預約」就完成了。':'按「送出」，照片會一起傳給師傅，師傅看完會回覆報價。'):'按下面綠色按鈕，選師傅的 LINE 聊天室就送出了。'}</p>
-     ${wash?priceBox():''}<div class="sum">${esc(t)}</div>
+     ${wash?priceBox():''}${wash&&PROMO?`<p class="hint" style="color:#D7263D;font-weight:700">🎉 已套用${PROMO_TXT}</p>`:''}<div class="sum">${esc(t)}</div>
      <input name="website" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
      <div class="sendbox">${API?`<button class="btn ${wash?'or':''}" id="submitApi">${sending?'送出中…':wash?'確認預約':'送出給師傅報價'}</button>`:`<button class="btn line" id="sendLine">用 LINE 傳給師傅</button>${PH.length?`<div class="warn">LINE 的文字分享帶不了照片。傳完文字後，請再到聊天室把剛剛拍的 ${PH.length} 張照片傳給師傅。</div>`:''}`}
      <div class="err" id="err"></div>
@@ -212,7 +216,7 @@ function bind(){
   for(const id in map){const el=document.getElementById(id);if(el)el.oninput=()=>{D[map[id]]=el.value;keep()}}
   const fo=document.getElementById('fother');if(fo)fo.oninput=()=>{D.d.other=fo.value;keep()};
   const ap=document.getElementById('addph');if(ap){const f=$('#phf');ap.onclick=()=>f.click();f.onchange=async()=>{for(const file of f.files){if(PH.length>=9)break;const d=await shrink(file);if(d)PH.push(d)}f.value='';drawPh()};drawPh()}
-  document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{SLOT=b.dataset.none?{none:true}:{date:b.dataset.d,time:b.dataset.t};rerender()});
+  document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{SLOT=b.dataset.none?{none:true}:{date:b.dataset.d,time:b.dataset.t};applyPromo(SLOT.date||null);rerender()});
   const sl=document.getElementById('sendLine');if(sl)sl.onclick=sendLine;
   const sa=document.getElementById('submitApi');if(sa)sa.onclick=submitApi;
 }
@@ -254,7 +258,7 @@ async function submitApi(){if(sending)return;sending=true;rerender();
     const hp=document.getElementById('hp');
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({data:payload(),photos,slot:D.mode==='wash'&&SLOT&&!SLOT.none?SLOT:null,website:hp?hp.value:''})});
     const j=await r.json();sending=false;
-    if(!j.ok){if(j.taken){SLOTS=null;SLOT=null;st=steps().indexOf('time');render();const w=document.createElement('div');w.className='warn';w.textContent=j.error;$('#main').prepend(w);return}throw new Error(j.error||'送出失敗')}
+    if(!j.ok){if(j.taken){SLOTS=null;SLOT=null;applyPromo(null);st=steps().indexOf('time');render();const w=document.createElement('div');w.className='warn';w.textContent=j.error;$('#main').prepend(w);return}throw new Error(j.error||'送出失敗')}
     finish(j)}
   catch(e){sending=false;rerender();const er=document.getElementById('err');if(er)er.textContent='送出失敗：'+e.message+'。請再按一次，或直接打電話。'}}
 function sendLine(){const text=buildText(false);
