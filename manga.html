@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漫畫翻譯機｜日漫、韓漫、美漫自動翻成台灣繁體中文（免 root、可離線）教學與下載</title>
+<meta name="description" content="選漫畫圖片，自動擦掉原文、嵌上台灣繁體中文。手機上離線翻譯，免費不限次數，也可以用 Gemini。">
+<style>
+  *{box-sizing:border-box}
+  :root{--bg:#fbf7f4;--ink:#2a1c17;--brand:#3a1d16;--brand2:#b8321b;--accent:#ffcfc2;--line:#ead9d0;--soft:#f6ece6;--warn:#8a5a00;--warnbg:#fff6e2;--blue:#1c4e8a;--bluebg:#e8f0fb;--red:#9a2b2b;--redbg:#fbecec}
+  body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.75 "Noto Sans TC",system-ui,-apple-system,sans-serif}
+  a{color:var(--brand2)}
+  header{background:var(--brand);color:#fff;border-bottom:6px solid #e8472b}
+  .wrap{max-width:820px;margin:auto;padding:26px 22px}
+  header .wrap{padding:44px 22px}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.08em;color:#ffd9cf;border:1px solid #6d3a2d;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:clamp(30px,6.5vw,48px);line-height:1.12;margin:.1em 0 .3em}
+  header p{color:#f3e2db;margin:.4em 0 1.4em}
+  .cta{display:inline-block;background:var(--accent);color:#3a1d16;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:10px;font-size:18px}
+  .cta:hover{background:#ffb9a8}
+  .cta small{display:block;font-weight:400;font-size:12px;color:#7a3a2b}
+  section{border-bottom:1px solid var(--line);padding:10px 0 26px}
+  h2{font-size:22px;margin:1.3em 0 .4em;display:flex;align-items:center;gap:10px}
+  h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#e8472b;color:#fff;font-size:15px;display:grid;place-items:center}
+  ol,ul{padding-left:1.4em}
+  li{margin:.5em 0}
+  code{background:var(--soft);padding:2px 7px;border-radius:5px;font-size:13.5px;border:1px solid var(--line);word-break:break-all}
+  .note{background:var(--warnbg);border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .note b{color:var(--warn)}
+  .tip{background:var(--bluebg);border:1px solid #bcd4f2;border-left:4px solid #3a7bd5;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .tip b{color:var(--blue)}
+  .danger{background:var(--redbg);border:1px solid #e9b8b8;border-left:4px solid #c0504d;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .danger b{color:var(--red)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  details{border-top:1px solid var(--line);padding:4px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:600;padding:10px 0}
+  footer{color:#7a6a63;font-size:14px;text-align:center;padding:30px 22px 50px}
+  .back{display:inline-block;margin-bottom:10px;color:#ffd9cf;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="back" href="index.html">← 回首頁</a>
+    <span class="tag">Android · 免 root · 手機上離線 AI 翻譯</span>
+    <h1>漫畫翻譯機</h1>
+    <p>選漫畫圖片，自動<b>擦掉日文／韓文／英文</b>，換成<b>台灣繁體中文</b>，另存成新圖。翻譯在手機上離線完成，<b>免費、不限次數、不用帳號</b>；也可以改用 Gemini 拿到更好的品質。</p>
+    <a class="cta" href="https://github.com/steve19860004/manga-translator-app/releases/latest/download/MangaTranslator.apk" download>下載 APK ↓<small>MangaTranslator.apk（永遠指向最新版）</small></a>
+    <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/manga-translator-app/releases/latest" style="color:var(--accent)">版本說明與歷史版本 →</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="tip"><b>🧭 一句話說明：</b>跟漢化組的流程一樣——<b>找對話框 → 讀原文 → 翻譯 → 把原文擦掉 → 嵌上中文</b>，只是全部由手機上的 AI 自動完成。翻完的圖存在相簿，可以直接用相簿或任何漫畫 App 看。</div>
+
+  <div class="note"><b>⚠️ 從測試版升級的人：</b>v0.2.2 起改用正式簽章，之前裝過 v0.1／v0.2.0／v0.2.1 的話，請先<b>移除舊版</b>再安裝一次。之後的版本都可以直接覆蓋更新，下載好的模型也會保留。</div>
+
+  <section>
+    <h2><span class="n">★</span>功能總覽</h2>
+    <table>
+      <tr><th>功能</th><th>說明</th></tr>
+      <tr><td>支援語言</td><td>日文（含直書、振假名）、韓文、英文、簡體中文 → 台灣繁體中文（台灣用語，例如「视频」會變「影片」）</td></tr>
+      <tr><td>選圖方式</td><td>一次選多張、選整個資料夾（依頁碼自然排序），或在相簿選圖後按「分享 → 漫畫翻譯機」</td></tr>
+      <tr><td>長條漫畫</td><td>條漫（韓漫常見的超長圖）會自動切段處理，不用自己裁</td></tr>
+      <tr><td>自動排版</td><td>依原文自動直書或橫書，字體大小跟著對話框縮放，直書會換成直式標點</td></tr>
+      <tr><td>AI 修圖</td><td>白底對話框直接擦乾淨；字壓在網點、圖案上的，用 AI 把背景補回來</td></tr>
+      <tr><td>名稱對照</td><td>自己設定「原文＝譯名」，整本的角色名、招式名都翻得一樣</td></tr>
+      <tr><td>對照看圖</td><td>翻好的圖左右滑換頁，<b>點一下切換原文／中文</b>對照；可以直接分享單頁</td></tr>
+      <tr><td>背景翻譯</td><td>整批翻譯時切去別的 App 也會繼續，通知列顯示進度，可隨時停止</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">1</span>下載安裝</h2>
+    <ol>
+      <li>用<b>手機瀏覽器</b>按上面的「下載 APK」。</li>
+      <li>下載完點開安裝，如果跳出「禁止安裝未知來源應用」，按「設定」→ 允許這個瀏覽器（或檔案管理）安裝，再回去按安裝。</li>
+      <li>第一次打開會詢問<b>通知權限</b>，請按「允許」，才看得到翻譯進度。</li>
+    </ol>
+    <div class="tip"><b>小米／紅米沒插 SIM 卡：</b>沒辦法用電腦 USB 安裝沒關係，直接在手機上下載 APK 安裝就可以。<br><b>vivo／iQOO：</b>安裝時若出現「風險提示」，選「繼續安裝」或「已了解此應用無風險」即可。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>選翻譯引擎、下載離線模型</h2>
+    <p>打開 App →右上角「<b>設定</b>」→「翻譯引擎」選一個：</p>
+    <table>
+      <tr><th>引擎</th><th>特色</th></tr>
+      <tr><td>高品質離線（預設）</td><td>免費、不限次數、不用網路、圖片不會上傳。要先下載模型，一頁大約十幾秒，建議旗艦或次旗艦手機（記憶體 8GB 以上）。</td></tr>
+      <tr><td>Gemini</td><td>翻譯品質最好、語氣最自然，手機配備要求低；需要自己的免費 API Key 和網路，免費額度有上限（見第 5 節）。</td></tr>
+    </table>
+    <p>選「高品質離線」的話，在同一頁下載模型（<b>建議連 Wi-Fi</b>，切出 App 也會繼續下載，斷線可以續傳）：</p>
+    <table>
+      <tr><th>模型包</th><th>大小</th><th>什麼時候需要</th></tr>
+      <tr><td>① 基本包</td><td>約 210 MB</td><td><b>必裝</b>：找對話框、日文辨識、AI 修圖</td></tr>
+      <tr><td>② 日文翻譯 Sakura</td><td>1.26 GB</td><td>翻日漫</td></tr>
+      <tr><td>③ 韓英中翻譯 Qwen</td><td>1.12 GB</td><td>翻韓漫、美漫、簡中漫畫</td></tr>
+    </table>
+    <div class="note"><b>空間提醒：</b>只看日漫裝 ①＋② 約 1.5 GB；三個都裝約 2.6 GB。不需要的模型可以在同一頁按「刪除」。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>開始翻譯</h2>
+    <ol>
+      <li>主畫面按「<b>🖼️ 選擇圖片</b>」（可多選）或「<b>📁 整個資料夾</b>」。也可以在相簿選好圖，按「分享」→「漫畫翻譯機」。</li>
+      <li>加入後會<b>自動開始翻譯</b>，清單上會顯示每一頁的進度。要中途停止，按「■ 停止」或通知列的「停止」。</li>
+      <li>翻好的頁面點一下就能看；在看圖畫面<b>點圖片切換原文／中文</b>，左右滑換頁，右下角可以分享。</li>
+      <li>翻好的圖存在：<code>相簿 / Pictures / 漫畫翻譯機 / 資料夾名稱</code>，檔名後面會加「_中文」。</li>
+    </ol>
+    <div class="tip"><b>翻失敗的頁面：</b>按「⋯」→「重翻失敗的頁面」。也可以切到另一個引擎再重翻。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>設定說明</h2>
+    <table>
+      <tr><th>設定</th><th>說明</th></tr>
+      <tr><td>原文語言</td><td>預設「自動偵測」。如果一直判斷錯（例如中文漫畫被當成日文），直接指定語言。</td></tr>
+      <tr><td>中文排版方向</td><td>自動（照原文）／一律直書／一律橫書。</td></tr>
+      <tr><td>翻譯狀聲詞</td><td>預設關閉：轟、咚這類框外的效果字保留原圖，畫面比較乾淨。打開就連狀聲詞一起翻。</td></tr>
+      <tr><td>粗體字</td><td>預設開啟，比較像漫畫嵌字。</td></tr>
+      <tr><td>名稱對照</td><td>一行一組「原文=譯名」，例如 <code>ルフィ=魯夫</code>。兩種引擎都會照著翻。</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>改用 Gemini（選用）</h2>
+    <ol>
+      <li>到 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> 用 Google 帳號登入，按「Create API key」，複製 <code>AIza</code> 開頭的金鑰（免費）。</li>
+      <li>App「設定」→ 翻譯引擎選「<b>Gemini</b>」→ 貼上 API Key →「儲存」。</li>
+      <li>模型用預設就好；想換可以按「讀取可用模型」，建議選名稱有 <b>flash</b> 的，不要選 pro。</li>
+    </ol>
+    <ul>
+      <li>金鑰只存在你的手機裡。用 Gemini 時圖片會傳給 Google 分析。</li>
+      <li>免費額度每分鐘、每天都有上限。出現「額度不足」會自動等待重試；一天的額度用完就明天再試，或打開「<b>省額度模式</b>」（改用 Lite 模型、圖片縮小）。</li>
+      <li>有下載離線「① 基本包」的話，Gemini 模式也會用 AI 修圖擦掉圖上的字。</li>
+      <li>Google AI Pro 訂閱<b>不包含</b> API 額度，兩者是分開的。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span>翻到一半停掉？設定電池</h2>
+    <p>手機系統為了省電，可能把背景翻譯或模型下載關掉。請把漫畫翻譯機設成不限制：</p>
+    <ul>
+      <li><b>vivo／iQOO（OriginOS）：</b>設定 → 電池 → 後台耗電管理 → 漫畫翻譯機 →「允許後台高耗電」。</li>
+      <li><b>小米／紅米（HyperOS）：</b>設定 → 應用程式 → 應用程式管理 → 漫畫翻譯機 → 省電策略 →「無限制」；也可以在最近任務把 App 往下拉「鎖定」。</li>
+      <li>其他品牌：在 App 資訊的「電池」裡改成「不限制」或「不最佳化」。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">?</span>常見問題</h2>
+    <details><summary>一頁要翻多久？手機會很燙嗎？</summary>
+      <p>離線模式在旗艦手機上大約十幾秒一頁，中低階手機會比較慢；連續翻很多頁手機會變熱，屬於正常現象。想要快，可以改用 Gemini。</p></details>
+    <details><summary>顯示「無法載入離線翻譯模組」</summary>
+      <p>離線翻譯只支援 64 位元 ARM 手機（近幾年的手機幾乎都是）。如果還是出現，請改用 Gemini 引擎。</p></details>
+    <details><summary>顯示「模型載入失敗」或翻到一半閃退</summary>
+      <p>可能是手機記憶體不夠，或模型檔下載不完整。先關掉其他 App 再試；還是不行就到「設定」刪除那個模型包再重新下載。</p></details>
+    <details><summary>有些字沒被翻到、或擦得不乾淨</summary>
+      <p>手寫字、很花俏的效果字比較難辨識。可以換 Gemini 重翻那一頁，或在「設定」把原文語言指定清楚。也歡迎把截圖回報給我，我會持續調整。</p></details>
+    <details><summary>翻譯翻錯人名、前後不一樣</summary>
+      <p>在「設定 → 角色名稱／專有名詞對照」加上「原文=譯名」，整本就會統一。</p></details>
+    <details><summary>翻好的圖可以分享出去嗎？</summary>
+      <p>自己看沒問題。漫畫有著作權，請不要拿翻好的圖去公開散布或營利。機器翻譯難免有錯，分享時也建議註明是機翻。</p></details>
+  </section>
+
+  <section>
+    <h2><span class="n">©</span>致謝與授權</h2>
+    <p>漫畫翻譯機免費提供，原始碼不公開。離線模型由使用者自行從 Hugging Face 下載，不包在 APK 裡，各依其授權使用：</p>
+    <ul style="font-size:15px">
+      <li>對話框偵測：comic-text-and-bubble-detector（ogkalu，Apache-2.0）</li>
+      <li>日文辨識：manga-ocr（kha-white，Apache-2.0；ONNX 版 l0wgear）</li>
+      <li>AI 修圖：AOT inpainting（manga-image-translator／lemon-manga-translator，GPL-3.0）</li>
+      <li>日文翻譯：SakuraLLM Sakura-1.5B（CC BY-NC-SA 4.0，僅限非商業使用）</li>
+      <li>韓英中翻譯：Qwen2.5-1.5B-Instruct（Alibaba，Apache-2.0）</li>
+      <li>韓／英／中文字辨識：Google ML Kit</li>
+      <li>簡繁轉換：OpenCC（Apache-2.0）；執行環境：ONNX Runtime、llama.cpp（MIT）</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">◷</span>更新紀錄</h2>
+    <ul>
+      <li><b>v0.2.2（build-4）</b>（2026-12-02）：第一個公開版 — 改用正式簽章，之後可以直接覆蓋更新；從公開下載頁發佈。</li>
+      <li><b>v0.2.0～0.2.1（build-2～3）</b>（2026-12-02，測試版）：新增<b>高品質離線引擎</b> — 漫畫對話框偵測、manga-ocr 日文辨識（直書、振假名）、ML Kit 韓英中辨識、手機上 Sakura（日文）／Qwen（韓英中）翻譯、OpenCC 轉台灣用語、AI 修圖；模型在設定頁下載、可續傳；保留 Gemini 引擎可切換。</li>
+      <li><b>v0.1.0（build-1）</b>（2026-12-02，測試版）：首版 — Gemini 一次完成找字＋翻譯、擦字嵌字、自動直書／橫書、長條漫畫切段、多選／資料夾／分享匯入、背景翻譯、原文中文對照看圖、名稱對照。</li>
+    </ul>
+  </section>
+
+</main>
+
+<div style="max-width:780px;margin:10px auto 0;padding:0 22px">
+  <a href="support.html?app=manga" style="display:block;padding:16px 18px;background:#fff6e2;border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:10px;text-decoration:none;color:#2a1c17">
+    <b>☕ 支持開發・回報問題</b><br><span style="font-size:14.5px">工具永久免費、不鎖功能。覺得好用歡迎請我喝杯咖啡；遇到問題或想要新功能，也可以從這裡回報 →</span>
+  </a>
+</div>
+
+<footer>
+  漫畫翻譯機 · 免 root · 翻譯僅供個人閱讀，請尊重漫畫著作權<br>
+  <a href="https://github.com/steve19860004/manga-translator-app/releases/latest">下載最新版</a>
+</footer>
+
+</body>
+</html>
