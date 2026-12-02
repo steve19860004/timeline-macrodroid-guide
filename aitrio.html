@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>三 AI 協同｜問一次，Gemini／ChatGPT／Claude 自動分工 教學與下載</title>
+<title>三 AI 協同｜問一次，Gemini／ChatGPT／Claude 自動分工（手機＋電腦版）教學與下載</title>
 <meta property="og:image" content="https://steve19860004.github.io/timeline-macrodroid-guide/aitrio-img/cover.jpg">
 <meta property="og:title" content="三 AI 協同｜問一次，Gemini／ChatGPT／Claude 自動分工">
-<meta name="description" content="免 Root Android App：問一個問題，指揮官自動拆工作，交給 Gemini、ChatGPT、Claude 各做擅長的部分，再整合成一份答案。用你已訂閱的 App，不用另付 API 費。">
+<meta name="description" content="免 Root Android App＋Chrome 電腦版：問一個問題，指揮官自動拆工作，交給 Gemini、ChatGPT、Claude 各做擅長的部分，再整合成一份答案。圓桌討論、總管模式、技能、匯入檔案。用你已訂閱的帳號，不用另付 API 費。">
 <style>
   *{box-sizing:border-box}
   :root{--bg:#f5f6fa;--ink:#1d2433;--brand:#1e2a47;--brand2:#3b5bdb;--mint:#ffd36b;--line:#dfe3ec;--soft:#eef0f6;--warn:#8a5a00;--warnbg:#fff6e2;--blue:#1c4e8a;--bluebg:#e8f0fb;--red:#9a2b2b;--redbg:#fbecec;--gemini:#3b7bff;--chatgpt:#10a37f;--claude:#e07a3a}
@@ -62,10 +62,13 @@
 <header>
   <div class="wrap">
     <a class="back" href="index.html">← 回首頁</a>
-    <span class="tag">Android · 免 root · AI 分工</span>
+    <span class="tag">Android ＋ Chrome 電腦版 · 免 root · AI 分工</span>
     <h1>三 AI 協同</h1>
-    <p>問一次，指揮官自動把工作拆給 Gemini、ChatGPT、Claude，各做最擅長的部分，最後整合成一份答案。<b>用你已經訂閱的三個 App 回答，不用另外付 API 費。</b></p>
-    <a class="cta" href="https://github.com/steve19860004/ai-trio/releases/latest/download/AiTrio.apk" download>下載 APK ↓<small>AiTrio.apk（永遠指向最新版）</small></a>
+    <p>問一次，指揮官自動把工作拆給 Gemini、ChatGPT、Claude，各做最擅長的部分，最後整合成一份答案。<b>用你已經訂閱的三個 App 回答，不用另外付 API 費。</b><br>電腦版更自動：會自己把問題送進三家網頁、把回答抓回來。</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+    <a class="cta" href="https://github.com/steve19860004/ai-trio/releases/latest/download/AiTrio.apk" download>📱 手機版 APK ↓<small>AiTrio.apk（永遠指向最新版）</small></a>
+    <a class="cta" href="https://github.com/steve19860004/ai-trio/releases/latest/download/ai-trio-chrome.zip" download>💻 電腦版 Chrome ↓<small>ai-trio-chrome.zip（安裝方法見下方）</small></a>
+    </div>
     <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/ai-trio/releases/latest" style="color:var(--mint)">版本說明與歷史版本 →</a></p>
   </div>
 </header>
@@ -74,18 +77,20 @@
 
   <img class="cover" src="aitrio-img/cover.jpg" alt="三 AI 協同：問一次，三家 AI 自動分工合作">
 
-  <div class="note"><b>⚠️ 重要公告（2026/11/30）：v1.0.3 起 App 簽章已更新（資安強化）。</b>裝過 v1.0.2 以前版本的人<b>無法直接覆蓋更新</b>，請先<b>移除舊版</b>再安裝新版。重裝會清掉 API Key、「關於我」和歷史紀錄，請先把「關於我」的內容複製起來。</div>
+  <div class="tip"><b>🆕 最新 v1.6.0：</b>新增「<b>總管模式</b>」（AI 自己檢查成果、派人修正，解決了才回報）、「<b>全自動設定精靈</b>」、「<b>常駐資料</b>」。之前還有：<b>電腦版 Chrome 擴充功能</b>、匯入 Word／Excel／PPT 檔案、YouTube 影片交給 Gemini 看、圓桌討論、技能、備份還原。<a href="#log">看更新紀錄 →</a></div>
+
+  <div class="note"><b>⚠️ 舊版用戶注意（2026/11/30）：v1.0.3 起 App 簽章已更新（資安強化）。</b>裝過 v1.0.2 以前版本的人<b>無法直接覆蓋更新</b>，請先<b>移除舊版</b>再安裝新版。重裝會清掉 API Key、「關於我」和歷史紀錄，請先把「關於我」的內容複製起來。</div>
 
   <section>
     <h2><span class="n">★</span>為什麼要做這個</h2>
     <p>我自己 Gemini、ChatGPT、Claude 三家的 Pro 都有買，但實際用起來常常要在三個 App 之間切來切去：先想這題該問誰，問完再複製到另一家，最後自己比對、整理答案，有點麻煩。有一天突然想到，既然三家各有擅長，乾脆做一個 App 幫我<b>分工</b>，於是就有了這個工具。</p>
     <p>三家各自的強項：</p>
     <div class="roles">
-      <div class="role r-g"><b>🔍 Gemini</b><span>上網查最新資訊（價格、法規、補助、新聞）、Google 地圖／YouTube 相關、彙整資料並附來源</span></div>
+      <div class="role r-g"><b>🔍 Gemini</b><span>上網查最新資訊（價格、法規、補助、新聞）、看 YouTube 影片、彙整資料並附來源；也負責當「指揮官」和「總管」</span></div>
       <div class="role r-c"><b>💡 ChatGPT</b><span>創意發想、文案、FB 貼文、口語化說明、給客人看的文字、第二意見</span></div>
-      <div class="role r-a"><b>🛠 Claude</b><span>寫程式、除錯、技術步驟、長篇嚴謹文件、規劃與推理</span></div>
+      <div class="role r-a"><b>🛠 Claude</b><span>寫程式、除錯、技術步驟、長篇嚴謹文件、規劃與推理；預設負責最後整合</span></div>
     </div>
-    <p>這支 App 就是那個幫你派工的「指揮官」。</p>
+    <p>這支 App 就是那個幫你派工的「指揮官」。強項只是大致傾向，三家改版很快；每張工作卡都能改派給別家，用起來覺得哪家好就交給哪家。</p>
   </section>
 
   <section>
@@ -106,6 +111,7 @@
       <div>有前後關係的工作（例如先查資料、再寫貼文），第 2 步送出時會<b>自動附上第 1 步查到的內容</b>。</div>
       <div>全部回來後按「<b>交給 Claude 整合</b>」，整理成一份完整的最終答案，可複製或分享。</div>
     </div>
+    <div class="tip"><b>💻 電腦版：</b>上面「送出、複製、放入」這幾步全部自動，按一下「🤖 自動送到」就會自己送進網頁、等回答、抓回來，還能一路接力到整合完成。</div>
     <div class="tip"><b>Gemini 的工作會自動跑完：</b>填了 Gemini 免費 API Key 後，查資料類工作直接用免費 API 完成並附來源，不用切 App。</div>
   </section>
 
@@ -114,7 +120,7 @@
     <ol>
       <li>下載並安裝上方 <b>APK</b>。只需要網路，<b>不用開無障礙、通知或任何特殊權限</b>。</li>
       <li>手機上裝好 <b>ChatGPT、Gemini、Claude</b> 的 App 並登入（沒裝的那家會自動改開網頁版）。</li>
-      <li><b>Gemini 免費 API Key（建議）</b>：到 <a href="https://aistudio.google.com/apikey">aistudio.google.com</a> 建立 Key → 按 Key 旁的複製鈕 → 回 App 按右上 ⚙ 貼上 → 按「測試」。出現 ✅ 就按「儲存」。
+      <li><b>Gemini 免費 API Key（建議）</b>：最簡單是按 ⚙ 最上面的「<b>🪄 全自動設定精靈</b>」，一步一步帶你填。也可以自己來：到 <a href="https://aistudio.google.com/apikey">aistudio.google.com</a> 建立 Key → 按 Key 旁的複製鈕 → 回 App 按右上 ⚙ 貼上 → 按「測試」。出現 ✅ 就按「儲存」。
         <ul>
           <li>現在 Google 發的 Key 是 <code>AQ.</code> 開頭（舊的是 <code>AIza</code>），兩種都能用。</li>
           <li>測試時 App 會自動抓你帳號能用的模型並換上，不用自己填模型名稱。</li>
@@ -126,12 +132,14 @@
   </section>
 
   <section>
-    <h2><span class="n">2</span>五種模式</h2>
+    <h2><span class="n">2</span>七種模式</h2>
     <table>
       <tr><th>模式</th><th>用途</th></tr>
       <tr><td>自動分工</td><td>預設。指揮官判斷怎麼拆、交給誰。</td></tr>
       <tr><td>三家會診</td><td>同一題三家都答，最後比較：共同結論、哪裡說法不同、哪個較可信。適合重要決定、怕 AI 亂講的時候。</td></tr>
-      <tr><td>只問 Gemini／ChatGPT／Claude</td><td>已經知道要問誰，直接送，一樣會附「關於我」。</td></tr>
+      <tr><td>圓桌討論</td><td>三家各選一個立場（提案者／審查者／反方／查證者），一輪一輪互相回應、反駁，最後整理出共識與爭議。</td></tr>
+      <tr><td>總管模式</td><td>放手給 AI：總管每輪檢查成果，有錯就派人修正或查證，解決了才回報。需要 Gemini 免費 Key。</td></tr>
+      <tr><td>只問 Gemini／ChatGPT／Claude</td><td>已經知道要問誰，直接送，一樣會附「關於我」和常駐資料。</td></tr>
     </table>
     <div class="tip"><b>小技巧：</b>每張工作卡左上可以<b>改派給別家</b>，提示詞也能自己修改再送。</div>
   </section>
@@ -264,8 +272,8 @@
     <h2><span class="n">$</span>要花錢嗎？</h2>
     <ul>
       <li><b>App 免費</b>，開源、無廣告。</li>
-      <li>回答用你<b>已經訂閱（或免費版）的三個 App</b>，不會多花錢。</li>
-      <li>指揮官和 Gemini 自動查資料用 <b>Gemini 免費 API 額度</b>。額度用完會提示你改按「送到 Gemini」。</li>
+      <li>回答用你<b>已經訂閱（或免費版）的三個 App</b>，不會多花錢。<b>電腦版</b>自動送進三家網頁，一樣用你登入的帳號，也不用付 API 費。</li>
+      <li>指揮官、總管和 Gemini 自動查資料用 <b>Gemini 免費 API 額度</b>。額度用完會提示你改按「送到 Gemini」；⚙ 設定裡可以看今天用了幾次。</li>
       <li><b>全自動模式（選配）</b>：在 ⚙ 填 OpenAI／Anthropic／OpenRouter 的 API Key，對應角色會多一顆「API 自動」，開「全自動」後全部跑完並自動整合，不用切 App。這部分是<b>按量付費</b>，不填完全不影響一般用法。</li>
     </ul>
     <div class="note"><b>提醒：</b>ChatGPT Plus、Google AI Pro、Claude Pro 這些訂閱<b>都不包含 API 額度</b>，API 要另外儲值。所以一般建議用半自動（送到 App）就好。</div>
@@ -293,22 +301,24 @@
       <p>沒裝的 App 會自動改開網頁版（gemini.google.com），提示詞已複製，貼上即可。或乾脆在 ⚙ 填 Gemini 免費 Key，讓 Gemini 的工作直接用 API 跑完，就不用開 App。</p>
     </details>
     <details>
-      <summary>為什麼不做成全自動按送出、自動抓答案？</summary>
-      <p>要自動操作別家 App 得用無障礙服務去按按鈕、讀畫面，那幾個 App 一改版就會壞，而且違反它們的使用條款，帳號有被限制的風險。半自動多按兩下，換來穩定和安全。真的要全自動，請用上面的「全自動模式（API）」。</p>
+      <summary>手機版為什麼不像電腦版一樣自動送出、自動抓答案？</summary>
+      <p>手機上要自動操作別家 App，得用無障礙服務去按按鈕、讀畫面，那幾個 App 一改版就會壞，所以手機版維持「送到 App、複製回來」的半自動。手機想全自動，可以填 API Key 用「全自動模式」。<br>
+      <b>電腦版</b>是在你自己的 Chrome 裡操作三家網頁，比較穩定，但一樣要注意：AI 公司的規則通常不鼓勵自動化操作，正常問問題就好，不要短時間大量批次跑，以免被要求驗證或限制用量。網站改版導致抓不到時，我會盡快更新。</p>
     </details>
   </section>
 
   <section>
     <h2><span class="n">♥</span>隱私與授權</h2>
     <ul>
-      <li>API Key、「關於我」、歷史紀錄都<b>只存在你的手機</b>。</li>
+      <li>API Key、「關於我」、技能、常駐資料、歷史紀錄都<b>只存在你的手機（電腦版是你的 Chrome）</b>，不會上傳到我這裡。</li>
+      <li>問題內容會送到 Gemini／ChatGPT／Claude，跟你自己直接用它們一樣；身分證、密碼這類個資不要貼。</li>
       <li>用 API 時，內容會直接送到你自己設定的 AI 官方伺服器（Google／OpenAI／Anthropic／OpenRouter），不經過其他地方。</li>
       <li>開源 <b>GPLv3</b>、免費、無廣告。<a href="https://github.com/steve19860004/ai-trio">GitHub 原始碼</a></li>
     </ul>
   </section>
 
   <section>
-    <h2><span class="n">◷</span>更新紀錄</h2>
+    <h2 id="log"><span class="n">◷</span>更新紀錄</h2>
     <ul>
       <li><b>v1.6.0（build 15）</b>（2026-12-02）：新增<b>總管模式</b>（AI 自己檢查成果、派人修正，解決了才回報）、<b>全自動設定精靈</b>（一步一步帶你填免費 Gemini Key）、<b>常駐資料</b>（價目表等匯入一次，之後每題自動附上）。手機版和電腦版同步更新。</li>
       <li><b>v1.5.4（build 14）</b>（2026-12-01）：電腦版再修「ChatGPT 有回答卻顯示沒有文字」：改用不靠網頁結構的抓法（在頁面上找到送出的提示詞，抓它後面新出現的回答），ChatGPT 改版也抓得到；萬一還是抓不到，會附上診斷資訊方便回報。</li>
