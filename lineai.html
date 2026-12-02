@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LINE AI 回覆｜讀到訊息自動用 AI 擬稿回覆 教學與下載</title>
+<title>LINE AI 回覆｜讀到訊息自動用 AI 擬稿回覆（可離線本機 AI）教學與下載</title>
 <style>
   *{box-sizing:border-box}
   :root{--bg:#f6f8f6;--ink:#15332e;--brand:#143e39;--brand2:#1c5a4f;--mint:#bff0ce;--line:#d4ded6;--soft:#eef3ee;--warn:#8a5a00;--warnbg:#fff6e2;--blue:#1c4e8a;--bluebg:#e8f0fb;--red:#9a2b2b;--redbg:#fbecec}
@@ -48,7 +48,7 @@
     <a class="back" href="index.html">← 回首頁</a>
     <span class="tag">Android · 免 root · AI 自動回覆</span>
     <h1>LINE AI 回覆</h1>
-    <p>讀到 LINE 新訊息，交給 AI 用你的口氣擬一句回覆，用通知的「回覆」直接送出，不用打開 LINE。可選「擬稿待你按送出」或「全自動」。免 root。</p>
+    <p>讀到 LINE 新訊息，交給 AI 用你的口氣擬一句回覆，用通知的「回覆」直接送出，不用打開 LINE。可選「擬稿待你按送出」或「全自動」。可下載<b>本機 AI（Gemma 4）</b>離線回覆、不吃額度。免 root。</p>
     <a class="cta" href="https://github.com/steve19860004/line-ai-reply/releases/latest/download/LineAiReply.apk" download>下載 APK ↓<small>LineAiReply.apk（永遠指向最新版）</small></a>
     <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/line-ai-reply/releases/latest" style="color:var(--mint)">版本說明與歷史版本 →</a></p>
   </div>
@@ -175,7 +175,19 @@
     </details>
     <details>
       <summary>測試 AI 失敗？</summary>
-      <p>HTTP 404＝模型名稱過期，改用 <code>gemini-3.5-flash-lite</code>。HTTP 503＝伺服器忙碌，稍後再試或用輕量版（App 會自動重試幾次）。金鑰錯誤請重新產生並只在 App 內輸入。</p>
+      <p>出現「免費額度暫時用完（HTTP 429）」＝Gemini 免費額度今天用完了，下載本機模型並把回覆來源設成「雲端優先」，之後就會自動改用本機回。HTTP 404＝模型名稱過期，改用 <code>gemini-3.5-flash-lite</code>。HTTP 503＝伺服器忙碌，稍後再試或用輕量版（App 會自動重試幾次）。金鑰錯誤請重新產生並只在 App 內輸入。</p>
+    </details>
+    <details>
+      <summary>本機模型下載不了、或下載很久？</summary>
+      <p>檔案約 2.6 GB，選「只用 Wi-Fi」時沒連 Wi-Fi 會暫停等待，進度看通知列或 App 裡「重新整理進度」。失敗的話先確認手機空間還有 4 GB 以上再重下；一直失敗可到「模型下載網址（進階）」換成作者提供的鏡像網址。</p>
+    </details>
+    <details>
+      <summary>本機模型很慢、測試失敗或 App 被關掉？</summary>
+      <p>第一次載入約 10～30 秒，之後每句幾秒內。手機記憶體建議 6 GB 以上，太舊或記憶體小的手機可能跑不動，請改用「只用雲端」。測試前先關掉其他大型 App（遊戲）。陸版 vivo／小米請把本 App 設成「允許背景執行」，避免載入到一半被系統關掉。</p>
+    </details>
+    <details>
+      <summary>為什麼有些訊息沒回？（智慧過濾）</summary>
+      <p>③的「智慧過濾」會略過「好」「謝謝」「收到」、純表情等不用回的訊息，以及本機模型判斷是廣告／客套的訊息。到⑧最近事件會看到「判斷不需回覆，略過」與分類。不想過濾就到③關掉「智慧過濾」。</p>
     </details>
     <details>
       <summary>白名單怎麼設？</summary>
@@ -191,7 +203,7 @@
     <h2><span class="n">♥</span>隱私與授權</h2>
     <ul>
       <li>App 只在本機運行；<b>API 金鑰只存你手機本機</b>，不會上傳到其他地方。</li>
-      <li>要產生回覆時，訊息內容會送到你自己設定的 AI 供應商（如 Google Gemini）。</li>
+      <li>用雲端 AI 時，訊息內容會送到你自己設定的 AI 供應商（如 Google Gemini）；選「<b>只用本機</b>」時訊息完全不離開手機。</li>
       <li>開源 <b>GPLv3</b>、免費、無廣告。<a href="https://github.com/steve19860004/line-ai-reply">GitHub 原始碼</a></li>
     </ul>
   </section>
