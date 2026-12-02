@@ -283,6 +283,10 @@
       <p>電腦版不用安裝，先對 LiveSubtitlePC.zip 按右鍵「全部解壓縮」，再執行資料夾裡的 LiveSubtitle.exe（不要在 zip 裡直接點）。exe 不見通常是 Windows 防毒誤判刪掉（個人開源程式沒有付費簽章）：開「Windows 安全性 → 病毒與威脅防護 → 保護歷程記錄」，找到它按「還原／允許」。跳出「Windows 已保護您的電腦」時按「其他資訊 → 仍要執行」。</p>
     </details>
     <details>
+      <summary>電腦版：下載模型失敗，出現「CERTIFICATE_VERIFY_FAILED」？</summary>
+      <p>這是電腦的網站憑證清單沒更新，不是 Windows 10 不支援。請先更新到電腦版 v1.6.1 以上（已改由 Windows 自己驗證憑證）。還是不行的話：用 Edge 打開 huggingface.co 和 github.com 各一次，再回程式按「下載模型」；或執行 Windows Update。會掃描網路的防毒軟體也可能造成這個錯誤，可以先暫停網路掃描再試。</p>
+    </details>
+    <details>
       <summary>電腦版：擷取聲音失敗、會開麥克風、用藍牙耳機沒反應？</summary>
       <p>v1.3.1 已修正：藍牙耳機會被誤抓成麥克風、部分筆電內建喇叭（44100 Hz）出現「invalid argument」。請下載最新版。藍牙耳機請在 Windows 音效設定選「立體聲／Stereo」那個輸出，不要選「免持／Hands-Free」。</p>
     </details>
@@ -308,6 +312,7 @@
   <section>
     <h2><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>電腦版 v1.6.1</b>（2026-12-02）：修正部分 Windows 10 下載模型時出現「CERTIFICATE_VERIFY_FAILED」（改由 Windows 自己驗證網站憑證）（感謝 Noreg Chen 回報）。</li>
       <li><b>電腦版 v1.6.0</b>（2026-12-02）：新增<b>台語辨識</b> — 語言選「台語」，用聯發科 Breeze-ASR-26 模型直接把台語寫成中文字幕（約 1.6GB，選到才下載）。</li>
       <li><b>v1.10.1</b>／電腦版 <b>v1.5.1</b>（2026-12-02）：「只聽某個 App／程式」加上搜尋，打幾個字就能找到。</li>
       <li><b>v1.10.0</b>／電腦版 <b>v1.5.0</b>（2026-12-02）：新增「只聽指定 App／程式的聲音」，例如邊聽音樂邊看影集時只翻其中一個（感謝社團網友建議）。</li>
