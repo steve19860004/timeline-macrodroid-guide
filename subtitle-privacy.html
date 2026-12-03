@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>即時繁中字幕 隱私權政策</title>
+<meta name="description" content="即時繁中字幕（Android App）隱私權政策：辨識在手機上進行，不收集個人資料、無廣告、無追蹤。">
+<style>
+  body{margin:0;color:#15332e;background:#f6f8f6;font:16px/1.8 "Noto Sans TC",system-ui,-apple-system,sans-serif}
+  .wrap{max-width:780px;margin:auto;padding:28px 22px 60px}
+  h1{font-size:28px;margin:.2em 0}
+  h2{font-size:20px;margin:1.6em 0 .4em;color:#143e39}
+  .meta{color:#5a6f69;font-size:14px}
+  li{margin:.3em 0}
+  a{color:#1c5a4f}
+  .box{background:#fff;border:1px solid #d4ded6;border-radius:12px;padding:6px 20px;margin:16px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>即時繁中字幕 隱私權政策</h1>
+  <p class="meta">適用：Android App「即時繁中字幕」（套件名稱 tw.local.subtitle）<br>最後更新：2026 年 12 月 3 日<br>開發者：steve19860004（個人開發者）</p>
+
+  <div class="box">
+    <p><b>重點：</b>語音辨識和字幕都在你的手機上處理。本 App 沒有帳號、沒有廣告、沒有分析或追蹤工具，開發者不會收到你的任何聲音、畫面、字幕或個人資料。</p>
+  </div>
+
+  <h2>1. App 會用到哪些資料、怎麼用</h2>
+  <ul>
+    <li><b>其他 App 播放的聲音：</b>開字幕時，透過 Android 的「螢幕錄製／投放」授權擷取影片播放的聲音，在手機上即時辨識成文字。聲音不會被儲存成檔案，也不會上傳（除非你自己開啟下方的 Gemini 選項）。</li>
+    <li><b>螢幕畫面（只有「讀畫面字幕」模式）：</b>讀取畫面上字幕區域的文字，在手機上辨識。畫面影像只在記憶體裡處理，不會儲存或上傳。</li>
+    <li><b>字幕紀錄：</b>如果你開啟「字幕紀錄」，辨識出的字幕文字會存在手機本機，只有你按「匯出／分享」時才會離開手機。你可以隨時在 App 裡刪除。</li>
+    <li><b>設定與 API 金鑰：</b>你的偏好設定，以及你自己填寫的 Gemini API 金鑰，只存在手機本機。</li>
+    <li><b>已安裝的 App 清單：</b>只有在你使用「只聽某個 App 的聲音」時，才會在手機上列出 App 讓你選擇，不會傳送到任何地方。</li>
+  </ul>
+
+  <h2>2. 會連到網路的情況</h2>
+  <ul>
+    <li><b>下載模型：</b>第一次使用時，從 Hugging Face、ModelScope、GitHub 下載辨識與文字辨識模型；翻譯模型由 Google ML Kit 下載。下載時這些網站會看到一般的網路連線資訊（例如 IP 位址），不包含你的聲音或字幕。</li>
+    <li><b>手機上翻譯（Google ML Kit）：</b>翻譯在手機上進行，文字不會送到 Google。ML Kit 的使用依 <a href="https://developers.google.com/ml-kit/terms">ML Kit 服務條款</a>。</li>
+    <li><b>Gemini 輔助翻譯／Gemini 模式（選用，預設關閉）：</b>只有你自己開啟並填入自己的 Gemini API 金鑰時，App 才會把辨識好的字幕文字（Gemini 模式則是聲音片段）送到 Google Gemini API 翻譯。這些資料直接從你的手機傳到 Google，依 <a href="https://ai.google.dev/gemini-api/terms">Gemini API 服務條款</a>與 <a href="https://policies.google.com/privacy">Google 隱私權政策</a>處理，開發者收不到。</li>
+  </ul>
+
+  <h2>3. 權限說明</h2>
+  <ul>
+    <li><b>螢幕錄製／投放（MediaProjection）：</b>用來擷取影片播放的聲音，以及在「讀畫面字幕」模式讀取字幕文字。</li>
+    <li><b>錄音（RECORD_AUDIO）：</b>Android 規定擷取其他 App 播放的聲音必須取得此權限；本 App 不會使用麥克風錄你的聲音。</li>
+    <li><b>顯示在其他應用程式上層：</b>把字幕和「字」懸浮按鈕顯示在影片上面。</li>
+    <li><b>通知、前景服務：</b>顯示「字幕執行中」通知和停止按鈕，讓字幕在背景持續運作。</li>
+    <li><b>網路：</b>下載模型，以及你開啟 Gemini 選項時連線到 Gemini API。</li>
+  </ul>
+
+  <h2>4. 資料分享與保存</h2>
+  <ul>
+    <li>開發者不收集、不出售、不分享任何使用者資料。</li>
+    <li>所有資料都存在你的手機上；解除安裝 App 就會一併刪除。</li>
+  </ul>
+
+  <h2>5. 兒童</h2>
+  <p>本 App 不是專為兒童設計，也不會刻意收集兒童的任何資料。</p>
+
+  <h2>6. 開放原始碼</h2>
+  <p>本 App 以 GPLv3 開放原始碼，任何人都可以檢查程式內容：<a href="https://github.com/steve19860004/live-subtitle">github.com/steve19860004/live-subtitle</a></p>
+
+  <h2>7. 聯絡與政策變更</h2>
+  <p>有任何問題，請到 <a href="https://github.com/steve19860004/live-subtitle/issues">GitHub Issues</a> 留言。本政策如有變更，會更新本頁並修改上方的「最後更新」日期。</p>
+
+  <p><a href="subtitle.html">← 回到即時繁中字幕介紹頁</a></p>
+</div>
+</body>
+</html>
