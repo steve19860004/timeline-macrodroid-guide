@@ -65,7 +65,7 @@
     <table>
       <tr><th>分頁</th><th>功能</th><th>需要</th></tr>
       <tr><td>切換器</td><td>懸浮球／側邊欄手勢／桌面捷徑／快捷磁貼，扇形展開最近 App</td><td>懸浮窗、無障礙</td></tr>
-      <tr><td>通訊</td><td>來電暫停音樂、救回收回訊息＋訊息紀錄、通知歷史、<b>通知保活中心</b>（修 FCM／國際 App 通知延遲）</td><td>通知讀取／Shizuku</td></tr>
+      <tr><td>通訊</td><td><b><a href="#line-notify">LINE 通知延遲修復</a></b>（陸版一步一步引導）、來電暫停音樂、救回收回訊息＋訊息紀錄、通知歷史、<b>通知保活中心</b>（修 FCM／國際 App 通知延遲）</td><td>通知讀取／Shizuku（選配）</td></tr>
       <tr><td>系統</td><td>App 管理（凍結／移除／斷網／背景）、靜默安裝 APK、APK 匯出備份、私人 DNS 擋廣告、動畫速度</td><td>Shizuku／寫入安全設定</td></tr>
       <tr><td>螢幕</td><td>強制全 App 分割畫面／小窗、全域強制深色、音量增大器（最高 +15dB，音量鍵自動增大）</td><td>Shizuku／無障礙</td></tr>
       <tr><td>互動</td><td>陸版語音助理攔截改叫 Gemini、<b>Google 地圖麥克風修復（一鍵引導）</b>、穿透式捲動翻譯、畫圈搜尋、輸入法管理、雙擊電源鍵開相機</td><td>無障礙／Shizuku</td></tr>
@@ -80,6 +80,7 @@
     <p style="font-size:14px;color:#5a6b63">每次改版都會記在這裡。版本號對應 GitHub Release 的 build 編號，<a href="https://github.com/steve19860004/android-enhancer-tw/releases">完整歷史在 Releases</a>。</p>
     <table>
       <tr><th>日期</th><th>版本</th><th>更新內容</th></tr>
+      <tr><td>2026-12-04</td><td>build-26</td><td>「通訊」新增<b><a href="#line-notify">LINE 通知延遲修復</a></b>（v1.2.0）：自動檢查 Google 服務／通知權限／白名單、Shizuku 一鍵修、直達各廠牌自啟動與耗電設定頁、FCM 推播測試、一鍵分享修法；沒有 Shizuku 也能照步驟做</td></tr>
       <tr><td>2026-12-01</td><td>build-25</td><td>「⚙ 設定」新增<b>支持開發・回報問題</b>：一鍵贊助、回報 bug、提功能建議（GitHub 回報表單已附機型／版本欄位）</td></tr>
       <tr><td>2026-11-27</td><td>build-24</td><td><b>資安強化</b>：簽署金鑰改用私有新金鑰、移出公開儲存庫。<b>因簽章變更，請先移除舊版再重裝</b>（設定會重置）</td></tr>
       <tr><td>2026-11-27</td><td>build-23</td><td>重建<b>「Google 地圖麥克風修復」</b>為完整一鍵引導：偵測缺件、一鍵給麥克風權限、切回 Google 辨識、帶你去下載語言包／設語音輸入，附失敗排查清單（互動分頁）</td></tr>
@@ -113,6 +114,25 @@
       <li>配對成功後按「<b>啟動</b>」。開「開機自動啟動」後，之後重開機不用再手動。</li>
     </ol>
     <p class="note"><b>「未找到無線偵錯」、無法啟動？</b>最常見是沒連 Wi-Fi，或沒給 Shizuku-next 通知權限（配對碼靠通知輸入）。vivo／OriginOS 的無線偵錯有時會自己關，關掉再開一次重新配對即可。</p>
+  </section>
+
+  <section id="line-notify">
+    <h2><span class="n">♪</span>LINE 通知延遲修復（陸版）</h2>
+    <p>症狀：LINE 通知很慢，或要<b>打開 LINE 訊息才一次跳出來</b>。原因是 LINE 的通知走 Google 推播（FCM），陸版系統的省電管理會把「Google Play 服務」和 LINE 一起凍結，推播連線一斷就收不到。</p>
+    <p>打開 App →「<span class="btn">通訊</span>」→ 最上面的「<b>LINE 通知延遲修復</b>」，會先自動檢查狀態（有 ✗ 的先處理），再照 ①→⑦ 做：</p>
+    <ol>
+      <li><b>Google 基礎服務要開</b>：Google Play 服務被停用就完全收不到推播。小米在「帳號與同步」最下面；vivo／iQOO 到設定搜尋「Google」。</li>
+      <li><b>一鍵修（需 Shizuku）</b>：LINE、Google Play 服務、Google 服務框架加電池白名單、允許背景執行、開通知權限，重開機自動重套。</li>
+      <li><b>LINE 通知全部打開</b>：允許通知、訊息類別、橫幅、鎖定畫面都開。</li>
+      <li><b>自啟動允許</b>：按鈕直接跳到小米／vivo／OPPO 的自啟動管理，把 LINE 打開（vivo 有「關聯啟動」也一起開）。</li>
+      <li><b>耗電設「無限制」</b>：LINE 和 Google Play 服務都要設。小米是「省電策略 → 無限制」，vivo 是「允許後台高耗電」。</li>
+      <li><b>多工畫面鎖定 LINE</b>：最近使用畫面把 LINE 卡片往下拉或長按 →「鎖定」。</li>
+      <li><b>測試推播</b>：按鈕會帶出撥號畫面並填好 <code>*#*#426#*#*</code>，看到 <b>Connected</b> 就是推播連上了（沒跳出來就把最後一個 # 刪掉重打）。</li>
+    </ol>
+    <div class="tip"><b>沒有 Shizuku 也能用：</b>②以外每一步都是「帶你直達設定頁」，手動點一點就好。有 Shizuku 的話②會順便把手動很難找的電池白名單一起處理。</div>
+    <p><b>不想裝 App、只想手動設？</b>照上面 ①③④⑤⑥⑦ 自己到設定裡找即可；會用 ADB 的可以再加白名單（一樣免 Root）：</p>
+    <p><code>adb shell dumpsys deviceidle whitelist +jp.naver.line.android</code><br><code>adb shell dumpsys deviceidle whitelist +com.google.android.gms</code></p>
+    <div class="note"><b>老實說：</b>陸版的後台管理是系統層級的，做完能大幅改善，但沒辦法保證 100% 即時。FB、WhatsApp 等其他 App 也慢，用同一頁下面的「通知保活中心」。</div>
   </section>
 
   <section>
