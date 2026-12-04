@@ -51,7 +51,8 @@
     <h1>漫畫翻譯機</h1>
     <p>選漫畫圖片，自動<b>擦掉日文／韓文／英文</b>，換成<b>台灣繁體中文</b>，另存成新圖；也能在<b>漫畫 App 上按懸浮的「譯」直接翻目前畫面</b>。翻譯在手機上離線完成，<b>免費、不限次數、不用帳號</b>；也可以改用 Gemini 拿到更好的品質。</p>
     <a class="cta" href="https://github.com/steve19860004/manga-translator-app/releases/latest/download/MangaTranslator.apk" download>下載 APK ↓<small>MangaTranslator.apk（永遠指向最新版）</small></a>
-    <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/manga-translator-app/releases/latest" style="color:var(--accent)">版本說明與歷史版本 →</a></p>
+    <p style="margin-top:14px;font-size:14px">💻 用電腦模擬器（雷電、BlueStacks、MuMu）？請改下載 <a href="https://github.com/steve19860004/manga-translator-app/releases/latest/download/MangaTranslator-x86_64.apk" style="color:var(--accent)">模擬器版 MangaTranslator-x86_64.apk</a></p>
+    <p style="margin-top:6px;font-size:14px"><a href="https://github.com/steve19860004/manga-translator-app/releases/latest" style="color:var(--accent)">版本說明與歷史版本 →</a></p>
   </div>
 </header>
 
@@ -207,8 +208,12 @@
     <h2><span class="n">?</span>常見問題</h2>
     <details><summary>一頁要翻多久？手機會很燙嗎？</summary>
       <p>離線模式在旗艦手機上大約十幾秒一頁，中低階手機會比較慢；連續翻很多頁手機會變熱，屬於正常現象。想要快，可以改用 Gemini。</p></details>
+    <details><summary>用雷電等電腦模擬器，一直停在「尋找對話框…」</summary>
+      <p>模擬器要裝<b>模擬器版</b>（MangaTranslator-x86_64.apk），手機版的 AI 模組在模擬器上會慢到像卡住。先移除原本的版本，再從上面的連結下載模擬器版。App 偵測到裝錯版本時也會跳出提醒。</p></details>
+    <details><summary>日漫被當成韓漫、翻出亂碼</summary>
+      <p>翻完的清單會顯示「完成（日文）」這類偵測到的語言。判斷錯的話，到「設定 → 原文語言」直接指定語言再翻一次。</p></details>
     <details><summary>顯示「無法載入離線翻譯模組」</summary>
-      <p>離線翻譯只支援 64 位元 ARM 手機（近幾年的手機幾乎都是）。如果還是出現，請改用 Gemini 引擎。</p></details>
+      <p>手機請裝手機版、電腦模擬器請裝模擬器版。如果還是出現，請改用 Gemini 引擎。</p></details>
     <details><summary>顯示「模型載入失敗」或翻到一半閃退</summary>
       <p>可能是手機記憶體不夠，或模型檔下載不完整。先關掉其他 App 再試；還是不行就到「設定」刪除那個模型包再重新下載。</p></details>
     <details><summary>有些字沒被翻到、或擦得不乾淨</summary>
@@ -236,6 +241,8 @@
   <section>
     <h2><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>v0.5.4（build-11）</b>（2026-12-04）：自動偵測語言改良：直書對話框占多數就判斷為日漫，不再把日文誤認成韓文；翻完在清單顯示偵測到的語言，例如「完成（日文）」。</li>
+      <li><b>v0.5.3（build-10）</b>（2026-12-04）：新增<b>模擬器版</b>（MangaTranslator-x86_64.apk），雷電、BlueStacks 等電腦模擬器可以正常離線翻譯；裝錯版本會跳出提醒；某一步卡超過 3 分鐘會在清單上提示原因。</li>
       <li><b>v0.5.2（build-9）</b>（2026-12-02）：自動收集<b>翻完後自動合併成長圖</b>存到相簿（取代分段圖，看圖時一樣可以點一下看原文）；接圖比對更耐干擾，Chrome 網址列滑動時縮放也能接上。</li>
       <li><b>v0.5.1（build-8）</b>（2026-12-02）：自動收集改成「<b>截圖 → 裁切確認 → 合併 → 翻譯</b>」：新增可拖曳的裁切確認畫面（記住上次設定），先把全部截圖接成長圖再翻譯，被畫面邊緣切到的對話框也能完整翻到；介面偵測不再被狀態列的時間、通知圖示干擾；離線翻譯只翻原文語言的字（不再翻到瀏覽器網址列、中文介面），並過濾 AI 回覆「好的，請提供…」這類客套話。</li>
       <li><b>v0.5.0（build-7）</b>（2026-12-02）：新增<b>📚 自動收集整話</b> — 長按「譯」選翻頁方式（左右滑、往下捲、點左右邊），App 自動翻頁並在畫面停住時截圖，翻到底自動停止，整理成漫畫頁（裁介面、去重複、條漫接圖）後背景翻譯；支援無障礙手勢與 Shizuku。效果不理想的「錄影轉漫畫」移除。</li>
