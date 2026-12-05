@@ -129,6 +129,7 @@
           <li>到 <a href="https://aistudio.google.com/api-keys">aistudio.google.com</a> 免費取得 API 金鑰，貼進「API 金鑰」。</li>
           <li><b>模型欄位留空</b>（預設 <code>gemini-3.8-flash</code>）。不要填 Pro／Argon 等高階模型，免費額度可能是 0，會一直出現 429。</li>
           <li>按「測試 AI」，跳出一句中文回答就成功。「省額度模式」建議保持開啟。</li>
+          <li><b>Gemini 額度不夠時，可改用 Groq（也免費）</b>：AI 設定選「Groq（免費）」→ 到 <a href="https://console.groq.com/keys">console.groq.com</a> 用 Google 帳號登入 →「Create API Key」→ 複製 <code>gsk_</code> 開頭的金鑰貼進「Groq 金鑰」→ 按「測試 AI」。Gemini 的金鑰會另外保留，切回 Gemini 就能繼續用。<br>※ Groq 免費版也有每日上限；不能上網搜尋，中文摘要品質可能比 Gemini 稍弱。</li>
         </ul>
       </li>
       <li><b>設定 → ③ 背景穩定</b>：按「排除電池最佳化」。vivo／iQOO 再到 <b>i 管家 → 應用管理 → 台股 AI 雷達</b> 開「允許自啟動」「背景高耗電」；小米到手機管家把自啟動打開、省電策略設「無限制」。</li>
@@ -297,7 +298,7 @@
     <h2><span class="n">?</span>疑難排解</h2>
     <details>
       <summary>出現「AI 額度用完了（429）」？</summary>
-      <p>Gemini 免費額度<b>每天重置</b>。請確認模型欄位<b>留空</b>（用預設 Flash），並開著「省額度模式」。額度用完時，個股頁仍可用「⚡ 免 AI 快速評估」。AI 選股每次只用 1 次 AI，額度用完會自動改用規則排序。需要更多額度，到 AI Studio 為這把金鑰所屬的專案開啟 <b>Billing（付費）</b>。</p>
+      <p>Gemini 免費額度<b>每天重置</b>。請確認模型欄位<b>留空</b>（用預設 Flash），並開著「省額度模式」。額度用完時，個股頁仍可用「⚡ 免 AI 快速評估」。AI 選股每次只用 1 次 AI，額度用完會自動改用規則排序。也可以在 AI 設定改用 <b>Groq（免費）</b>，兩邊額度分開算。需要更多額度，到 AI Studio 為這把金鑰所屬的專案開啟 <b>Billing（付費）</b>。</p>
     </details>
     <details>
       <summary>我有訂閱 Google AI Pro，為什麼還是額度不足？</summary>
@@ -361,6 +362,7 @@
   <section>
     <h2><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>build-55</b>（2026-12-05）：① <b>K 線多一個備援來源 FinMind</b>：Yahoo 抓不到時，日K、回測（完整 5 年）、週K、月K 都改用 FinMind 補抓，不再只剩 8 個月（為了保留財報、籌碼的 FinMind 額度，K 線備援每小時最多用 40 次）。② <b>AI 設定新增「Groq（免費）」</b>：Gemini 額度不夠時的備案，設定頁附申請步驟，Groq 和 Gemini 的金鑰分開保存。③ 修正日K 合成週K 時跨年那一週被併錯。</li>
       <li><b>build-52</b>（2026-12-04）：<b>改用固定簽名</b> — 這次從舊版更新<b>要先移除舊版再安裝</b>（先備份再還原，資料不會掉），之後的新版都可以直接覆蓋安裝。功能和 build-51 相同。</li>
       <li><b>build-51</b>（2026-12-04）：準備上架 Google Play — 升級到 Android 16（API 36）規範；每個 AI 結果（情報分析、每日簡報、AI 選股、買賣評估、財報解讀、個股對話）下面新增「<b>🚩 回報這段 AI 內容</b>」，發現 AI 講錯或內容不當可以直接在 App 裡回報；設定頁也有「回報不當的 AI 內容」。GitHub 版其他功能不變。</li>
       <li><b>build-50</b>（2026-12-04）：雲端健康檢查後的修正 — 股票清單排除權證、可轉債等非股票代號（原本上櫃清單混入上萬筆，搜尋與更新變慢）；Yahoo 抓不到時，<b>上櫃股票</b>改由櫃買中心補抓 K 線，週K／月K／回測也會改用日K 合成，不再直接失敗；修正「投信連買，但 20 日其實是賣超」卻顯示「作帳跡象」的矛盾文字；集保大戶資料改成每次一起記錄所有自選股，週變化更快可以比較。</li>
