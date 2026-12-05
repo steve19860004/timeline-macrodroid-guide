@@ -130,10 +130,8 @@ const SUPPORT = {
   bank: { name: "", code: "", number: "" },   // 不公開銀行帳號；改用下方贊助平台
   // 收款 QR Code（街口支付，TWQR：街口、各家銀行 App、電支都能掃）。不想用就把 img 改成 ""
   qr: { img: "jko-qr.png", title: "街口支付／銀行 App 掃碼", desc: "TWQR 通用碼：街口、各家銀行 App、全支付等都能掃，免手續費" },
-  channels: [
-    { icon: "💖", title: "GitHub Sponsors", desc: "可每月或單次，GitHub 不抽成", url: "" },
-    { icon: "☕", title: "Buy Me a Coffee", desc: "信用卡、PayPal，海外朋友適用", url: "" }
-  ],
+  // 其他贊助平台（GitHub Sponsors、Buy Me a Coffee 台灣個人都不能用）；有新的再加，例如 { icon: "💖", title: "名稱", desc: "說明", url: "網址" }
+  channels: [],
   // 感謝名單：一行一個名字，例如 "小明"、"匿名網友"
   thanks: []
 };
