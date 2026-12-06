@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>峽谷戰術浮窗｜激鬥峽谷對局提醒浮窗（免 root、無網路、純本機）教學與下載</title>
+<meta name="description" content="台服《激鬥峽谷》對局中的戰術浮窗：大型物件倒數、小地圖紅點警示、突襲快報、打野追蹤、對線提示與賽後復盤。免 root、沒有網路權限，全部在手機本機運作。">
+<style>
+  *{box-sizing:border-box}
+  :root{--bg:#f4f6fa;--ink:#18223a;--brand:#121c33;--brand2:#2a55a8;--gold:#e9c46a;--line:#d6dce8;--soft:#eaeef6;--warn:#8a5a00;--warnbg:#fff6e2;--blue:#1c4e8a;--bluebg:#e8f0fb;--red:#9a2b2b;--redbg:#fbecec}
+  body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.75 "Noto Sans TC",system-ui,-apple-system,sans-serif}
+  a{color:var(--brand2)}
+  header{background:var(--brand);color:#fff;border-bottom:6px solid var(--gold)}
+  .wrap{max-width:820px;margin:auto;padding:26px 22px}
+  header .wrap{padding:44px 22px}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.08em;color:#f5e3b0;border:1px solid #3a4a72;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:clamp(30px,6.5vw,48px);line-height:1.12;margin:.1em 0 .3em}
+  header p{color:#dde3f0;margin:.4em 0 1.4em}
+  .cta{display:inline-block;background:var(--gold);color:#1d1a10;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:10px;font-size:18px}
+  .cta:hover{background:#f0d58a}
+  .cta small{display:block;font-weight:400;font-size:12px;color:#5a4a1c}
+  section{border-bottom:1px solid var(--line);padding:10px 0 26px}
+  h2{font-size:22px;margin:1.3em 0 .4em;display:flex;align-items:center;gap:10px}
+  h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--brand2);color:#fff;font-size:15px;display:grid;place-items:center}
+  h3{font-size:17px;margin:1.2em 0 .2em}
+  ol,ul{padding-left:1.4em}
+  li{margin:.5em 0}
+  code{background:var(--soft);padding:2px 7px;border-radius:5px;font-size:13.5px;border:1px solid var(--line);word-break:break-all}
+  .btn{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:1px 9px;font-size:14px;font-weight:600}
+  .note{background:var(--warnbg);border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .note b{color:var(--warn)}
+  .tip{background:var(--bluebg);border:1px solid #bcd4f2;border-left:4px solid #3a7bd5;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .tip b{color:var(--blue)}
+  .danger{background:var(--redbg);border:1px solid #e9b8b8;border-left:4px solid #c0504d;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .danger b{color:var(--red)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 20px;margin:14px 0}
+  details{border-top:1px solid var(--line);padding:4px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:600;padding:10px 0}
+  footer{color:#5d6780;font-size:14px;text-align:center;padding:30px 22px 50px}
+  .back{display:inline-block;margin-bottom:10px;color:#f5e3b0;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="back" href="index.html">← 回首頁</a>
+    <span class="tag">Android 11 以上 · 免 root · 無網路權限 · 台服激鬥峽谷</span>
+    <h1>峽谷戰術浮窗</h1>
+    <p>打<b>台服《激鬥峽谷》</b>時，在遊戲畫面上放一個小浮窗：提醒<b>龍和巴龍還有幾秒</b>、小地圖<b>冒出敵方紅點</b>時用中文語音喊你、追蹤敵方打野可能在哪，賽後再幫你整理<b>本局復盤</b>。App <b>沒有網路權限</b>，所有辨識都在手機上完成，不會上傳任何畫面。</p>
+    <a class="cta" href="https://github.com/steve19860004/RiftCoach-Android/releases/latest/download/RiftCoach.apk" download>下載 APK ↓<small>RiftCoach.apk（永遠指向最新版，約 54 MB）</small></a>
+    <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/RiftCoach-Android/releases/latest" style="color:var(--gold)">版本說明與歷史版本 →</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="tip"><b>🧭 一句話說明：</b>浮窗看的是<b>你自己螢幕上已經看得到的東西</b>（遊戲時鐘、記分板、小地圖），整理成倒數和語音提醒，讓你少分心去數秒、盯小地圖。它<b>看不穿戰爭迷霧</b>，也不會幫你操作遊戲。</div>
+
+  <div class="danger"><b>⚠️ 使用前請先看：</b>本工具是個人開發的輔助程式，<b>未經 Riot Games 認證或授權</b>，與 Riot、激鬥峽谷官方無關。第三方輔助工具可能不符合遊戲使用規範，請先自行確認規範，<b>是否使用、承擔什麼風險由你自己決定</b>。建議先在<b>練習模式</b>試用。</div>
+
+  <div class="note"><b>📱 支援哪些手機畫面？</b>v3.2 起不再只限 iQOO 15：小地圖、記分板、遊戲時鐘的位置會依你的螢幕自動換算，支援<b>橫向 4:3 到 3:1</b>、解析度至少 640 × 360 的畫面。這些比例都有用程式測過，但<b>不是每一台實機都試過</b>；如果遊戲畫面有黑邊、左右留白、摺疊機展開，或你自訂過遊戲介面（HUD）位置，自動辨識仍可能偏掉。讀錯的話歡迎截圖回報。</div>
+
+  <section>
+    <h2><span class="n">★</span>功能總覽</h2>
+    <table>
+      <tr><th>功能</th><th>說明</th></tr>
+      <tr><td>大型物件倒數</td><td>浮窗顯示<b>龍坑、巴龍坑</b>還剩幾秒。首龍依 6:00 估算，之後打開記分板就會同步更新；倒數 60 秒內會給出集合建議（先推兵線、布河道視野、別單人進坑…）。</td></tr>
+      <tr><td>小地圖警示</td><td>小地圖出現<b>新的敵方紅點</b>、兩個紅點<b>正在靠攏</b>、或敵人<b>消失一段時間</b>時提醒你，並標出在上路、中路、下路、哪一側河道或野區。</td></tr>
+      <tr><td>突襲快報</td><td>新紅點優先用語音播報（例如「上半河道」），河道提醒插眼、野區提醒掃眼；每次至少間隔 6 秒，同一區 20 秒，避免一直吵。可能誤報。</td></tr>
+      <tr><td>龍團風險</td><td>龍倒數 60 秒內，比較龍坑附近連續出現的敵我標記，判斷人數接近、敵方人多、支援轉弱等狀況。</td></tr>
+      <tr><td>打野追蹤</td><td>打開記分板時找出帶<b>重擊</b>的敵方打野，再對照小地圖頭像，顯示「打野上次在哪、幾秒前、可能往哪走」，打野相關語音優先播。</td></tr>
+      <tr><td>對線提示</td><td>從記分板辨識<b>你的英雄</b>和同列的對線對手，給出該英雄常見的注意事項；也可以手動指定本局實際對線的英雄。</td></tr>
+      <tr><td>本局復盤</td><td>對局後整理「復盤三問」：龍前集結、打野露面、視野、疑似低血量時的站位等，並保留最近 10 局摘要。</td></tr>
+      <tr><td>個人戰例</td><td>把某一段標記成「有利」或「失利」，App 會比較前後 6～12 秒的小地圖站位；同英雄、同階段累積 3 場相似對局後顯示比較。最多保留 100 段。</td></tr>
+      <tr><td>🔒 隱私模式</td><td><b>「完全不擷取遊戲畫面」預設開啟</b>：只讀系統提供的時鐘文字，或由你點浮窗手動同步時間，完全不截圖。想用小地圖、記分板功能時再自己關掉。</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">1</span>下載安裝</h2>
+    <ol>
+      <li>用<b>手機瀏覽器</b>按上面的「下載 APK」（約 54 MB，因為內建離線中文文字辨識，建議連 Wi-Fi）。</li>
+      <li>下載完點開安裝。跳出「禁止安裝未知來源應用」的話，按「設定」→ 允許這個瀏覽器（或檔案管理）安裝，再回去按安裝。</li>
+      <li>桌面會出現「<b>峽谷戰術浮窗</b>」，打開後標題顯示「峽谷教練 3.2」就是裝好了。</li>
+    </ol>
+    <div class="tip"><b>vivo／iQOO：</b>安裝時若出現「風險提示」，選「繼續安裝」或「已了解此應用無風險」即可。<br><b>小米／紅米沒插 SIM 卡：</b>沒辦法用電腦 USB 安裝沒關係，直接在手機上下載 APK 安裝就可以。</div>
+    <div class="note"><b>⚠️ 關於更新：</b>裝過 v3.1 的人，<b>v3.2 可以直接覆蓋安裝</b>，設定和紀錄都會保留。<br>v3.1、v3.2 是<b>測試簽章</b>。下一版起會改用正式簽章，<b>換版那一次需要先移除舊版再安裝</b>（設定、復盤紀錄和戰例會清掉）；之後的版本就都能直接覆蓋安裝。到時會在下方「更新紀錄」寫清楚。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>開啟無障礙服務</h2>
+    <p>浮窗和讀取遊戲時鐘都要靠「無障礙服務」。它只會在<b>台服激鬥峽谷在前景</b>時運作。</p>
+    <ol>
+      <li>打開 App，按 <span class="btn">開啟無障礙設定</span>。</li>
+      <li>在無障礙頁面找到「<b>峽谷戰術浮窗</b>」（vivo 在「已下載的應用」、小米在「已下載的服務」），打開它並按「允許」。</li>
+      <li>回到 App，按 <span class="btn">檢查服務與辨識速度</span>，看到「<b>服務有回應</b>」就代表成功（要先開一下遊戲，服務才會開始回報）。</li>
+    </ol>
+    <div class="note"><b>無障礙一開就被關掉／顯示「受限制的設定」？</b>到 App 的<b>應用程式資訊 → 右上角「⋮」→ 允許受限制的設定</b>，再回無障礙頁開啟。</div>
+    <div class="tip"><b>vivo／OPPO 重開機後無障礙被系統關掉：</b>這是系統的省電機制，重開機後回到無障礙頁再打開一次即可。也可以到「i 管家／手機管家 → 應用管理 → 自啟動」允許本 App，並在電池設定把它設成「不限制背景耗電」，比較不容易被關。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>選一種模式：不擷取 or 自動擷取</h2>
+    <table>
+      <tr><th>模式</th><th>能用的功能</th><th>適合誰</th></tr>
+      <tr><td>完全不擷取（預設）</td><td>大型物件倒數（讀系統時鐘文字，讀不到就點浮窗手動同步）、手動計時、語音試聽</td><td>想要最安心、最省電，或自動辨識在你的手機上讀不準的人</td></tr>
+      <tr><td>自動擷取</td><td>以上全部，加上記分板辨識、小地圖紅點警示、突襲快報、龍團風險、打野追蹤、對線提示、復盤與戰例</td><td>想要完整功能的人（畫面比例見上方說明）</td></tr>
+    </table>
+    <p>要切到自動擷取：在 App 裡<b>關掉</b> <span class="btn">完全不擷取遊戲畫面</span>，再打開 <span class="btn">上中下路紅點、站位與集結提醒（自動擷取時）</span> 和 <span class="btn">中文語音提醒（離線）</span>。</p>
+    <div class="tip"><b>自動擷取時畫面會傳到哪？</b>哪裡都不會傳。App 沒有網路權限，截到的畫面只在手機上縮小比對完就丟掉；只有你開啟「戰例保留小地圖縮圖」時，會在手機裡留下最多 30 秒的小地圖縮圖，可以隨時清除。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>對局中怎麼用</h2>
+    <ol>
+      <li><b>同步時間</b>：開局後浮窗顯示「大型物件倒數｜點此同步對局時間」時，點一下，<b>照右上角遊戲時間輸入分／秒</b>。不擷取模式每局都要同步一次；自動擷取模式會自己讀時鐘。</li>
+      <li><b>開一下記分板</b>（自動擷取時）：打開完整記分板<b>停留幾秒再關掉</b>，App 會讀出雙方英雄、找出敵方打野、更新兩坑倒數。建議開局、每條龍前各開一次。</li>
+      <li><b>指定龍坑方向</b>：自動擷取時，<b>輕點浮窗</b>就能在「上坑／下坑／未指定」之間切換；未指定會兩側並列。也可以在 App 裡按 <span class="btn">設定龍坑位於哪側河道</span>，依本局小地圖方向選。</li>
+      <li><b>移動浮窗</b>：按住浮窗文字拖曳，放開就會記住位置。</li>
+      <li><b>開新的一局</b>：在浮窗的同步視窗選「新局歸零」，倒數和本局紀錄會重新開始。</li>
+    </ol>
+    <h3>浮窗外觀與效能（App 設定頁）</h3>
+    <table>
+      <tr><th>設定</th><th>說明</th></tr>
+      <tr><td>顯示模式</td><td><b>戰術</b>（完整文字）／<b>極簡</b>（只留重點）／<b>純語音</b>（不顯示浮窗，只播語音；需開語音和自動擷取）</td></tr>
+      <tr><td>平時淡出</td><td>沒事時浮窗變透明，風險升高時才恢復顯示，比較不擋畫面。</td></tr>
+      <tr><td>鎖定浮窗</td><td>鎖定後浮窗不會被誤觸，手指可以直接點到底下的遊戲。鎖定後請在 App 裡指定龍坑方向。</td></tr>
+      <tr><td>字體大小／浮窗寬度</td><td>字體 10～22、寬度 140～400，依你的習慣拉。</td></tr>
+      <tr><td>效能</td><td><b>省電／平衡（預設）／高效能</b>。手機過熱或省電模式時，取樣會自動變慢。</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>語音提醒</h2>
+    <ul>
+      <li>語音是 App 內建的預錄中文，<b>不用網路</b>，也不會用到手機的語音合成。</li>
+      <li>在 App 裡按 <span class="btn">試聽附近警報</span>、<span class="btn">試聽上半河道提醒</span>、<span class="btn">試聽龍團風險</span>，確認聽得到。</li>
+      <li>聽不到的話，檢查<b>媒體音量</b>（不是鈴聲音量），以及遊戲是否把其他 App 的聲音壓低。</li>
+      <li>不想被新紅點打擾，可以關掉 <span class="btn">突襲快報</span>。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span>賽後：本局復盤與個人戰例</h2>
+    <ol>
+      <li>對局結束後回到 App，按 <span class="btn">本局復盤與歷史紀錄</span>：會列出殺／死／助攻（依記分板取樣，不是結算數字）、龍前有沒有集結、打野露面位置，以及「復盤三問」給你回想。</li>
+      <li>按 <span class="btn">個人戰例｜前後小地圖與相似對局</span>：看某段時間前後的小地圖，標記「<b>有利</b>」或「<b>失利</b>」。同英雄、同階段累積滿 3 場相似對局，就會告訴你過去類似情況的勝敗比。</li>
+      <li>想指定這局實際對線的英雄：按 <span class="btn">指定本局對線對手</span>（要先在本局開過記分板）。</li>
+      <li>沒有自動擷取也可以：按 <span class="btn">從記分板截圖讀名</span>，選一張你自己截的記分板圖，App 會在手機上辨識英雄名。</li>
+    </ol>
+    <div class="note"><b>復盤是「推估」，不是官方數據：</b>血量、兵線、復活時間、裝備格都是依取樣規則估算，請當作回想的提示，不要當成準確戰績。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">7</span>隱私：所有東西都留在你的手機</h2>
+    <ul>
+      <li><b>沒有網路權限</b>：App 安裝時就拿掉了網路權限，<b>技術上無法把任何資料傳出去</b>。英雄名的中文辨識也是在手機上離線完成。</li>
+      <li><b>預設完全不擷取畫面</b>，要你自己關掉才會開始截圖分析；截圖只在遊戲在前景時進行。</li>
+      <li>可以關掉 <span class="btn">本機紀錄：最近 10 局摘要與戰例</span> 和 <span class="btn">戰例保留小地圖縮圖</span>，或在復盤、戰例頁面分別按「清除」。</li>
+      <li>App 不保存完整對戰截圖、不需要帳號、不需要任何金鑰。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">?</span>疑難排解</h2>
+    <div class="card">
+      <details>
+        <summary>浮窗沒有出現？</summary>
+        <p>① 確認無障礙服務是開著的（第 2 節）；② 確認開的是<b>台服</b>激鬥峽谷（其他版本的遊戲不會啟動）；③ 進到對局畫面後等幾秒。還是沒有的話，按 App 的「檢查服務與辨識速度」截圖回報。</p>
+      </details>
+      <details>
+        <summary>倒數跟遊戲對不上？</summary>
+        <p>首龍是用 6:00 估算的，之後要<b>打開記分板</b>才會同步。不擷取模式下，每局開始要點浮窗手動對一次時間；中途斷線重連也要再對一次。</p>
+      </details>
+      <details>
+        <summary>小地圖一直誤報、或該報沒報？</summary>
+        <p>突襲快報本來就可能誤報、延遲或漏報，而且<b>看不到迷霧裡的敵人</b>。畫面有黑邊、留白或自訂過介面位置時，誤判也會變多。手機過熱或開省電時取樣會變慢，可以把「效能」調成「高效能」試試。</p>
+      </details>
+      <details>
+        <summary>記分板讀不到英雄名，顯示「讀名失敗」？</summary>
+        <p>把記分板打開<b>多停留幾秒</b>再關；畫面上有其他浮窗擋住記分板也會讀不到。也可以自己截記分板的圖，用「從記分板截圖讀名」辨識。</p>
+      </details>
+      <details>
+        <summary>會不會很耗電、讓遊戲變卡？</summary>
+        <p>不擷取模式幾乎不耗電。自動擷取會定時截圖分析，建議用「平衡」；覺得手機燙或掉幀，改成「省電」。</p>
+      </details>
+      <details>
+        <summary>會被封號嗎？</summary>
+        <p>沒辦法保證。本工具不修改遊戲、不注入程式、不操作遊戲，只讀你螢幕上看得到的畫面，但仍<b>未經 Riot 認證</b>。請自行評估遊戲規範，擔心的話只用「完全不擷取」模式，或不要使用。</p>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">◷</span>更新紀錄</h2>
+    <ul>
+      <li><b>v3.2（build 19）</b>（2026-12-07）：第一個公開發行版。<b>畫面適配</b>：小地圖、記分板、遊戲時鐘改成依螢幕高度與寬度自動換算位置，不再只限 iQOO 15，支援橫向 4:3～3:1（至少 640 × 360）；遊戲時鐘改為對齊畫面右側；匯入的記分板截圖也用同一套換算。新增自動測試（座標、突襲提醒、龍團、兵線、低血量）。沿用 v3.1 簽章，可直接覆蓋安裝。</li>
+      <li><b>v3.1（build 18）</b>（2026-12-06）：教學頁上線。目前功能：大型物件倒數（首龍估算＋記分板同步）、小地圖新紅點／靠攏／消失警示、突襲快報、龍團風險、打野追蹤、對線提示、本局復盤、個人戰例比較、「完全不擷取」隱私模式（預設開）、離線中文語音。針對 iQOO 15 畫面比例。</li>
+    </ul>
+  </section>
+
+</main>
+
+<div style="max-width:780px;margin:10px auto 0;padding:0 22px">
+  <a href="support.html?app=riftcoach" style="display:block;padding:16px 18px;background:#fff6e2;border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:10px;text-decoration:none;color:#18223a">
+    <b>☕ 支持開發・回報問題</b><br><span style="font-size:14.5px">工具永久免費、不鎖功能。覺得好用歡迎請我喝杯咖啡；遇到問題或想要新功能，也可以從這裡回報 →</span>
+  </a>
+</div>
+
+<footer>
+  峽谷戰術浮窗 · 免 root · 無網路權限 · 本工具未經 Riot Games 認證，與 Riot Games 及激鬥峽谷官方無關<br>
+  <a href="https://github.com/steve19860004/RiftCoach-Android">GitHub 原始碼</a> · <a href="https://github.com/steve19860004/RiftCoach-Android/releases/latest">下載最新版</a>
+</footer>
+
+</body>
+</html>
