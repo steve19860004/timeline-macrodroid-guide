@@ -1,0 +1,132 @@
+{
+  "owner": "steve19860004",
+  "updated_at": "2026-12-08T15:43:00Z",
+  "apps": [
+    {
+      "repo": "live-subtitle-pc",
+      "title": "即時繁中字幕（Windows）",
+      "page": "subtitle.html",
+      "url": "https://github.com/steve19860004/live-subtitle-pc",
+      "stars": 42,
+      "forks": 8,
+      "language": "Python",
+      "pushed_at": "2026-12-05T23:25:09Z",
+      "latest_release": null
+    },
+    {
+      "repo": "live-subtitle",
+      "title": "即時繁中字幕（Android）",
+      "page": "subtitle.html",
+      "url": "https://github.com/steve19860004/live-subtitle",
+      "stars": 11,
+      "forks": 3,
+      "language": "Kotlin",
+      "pushed_at": "2026-12-08T07:55:44Z",
+      "latest_release": null
+    },
+    {
+      "repo": "line-ai-reply",
+      "title": "LINE AI 回覆",
+      "page": "lineai.html",
+      "url": "https://github.com/steve19860004/line-ai-reply",
+      "stars": 7,
+      "forks": 3,
+      "language": "Kotlin",
+      "pushed_at": "2026-12-06T02:08:17Z",
+      "latest_release": null
+    },
+    {
+      "repo": "timeline-helper-app",
+      "title": "時間軸助手",
+      "page": "index.html",
+      "url": "https://github.com/steve19860004/timeline-helper-app",
+      "stars": 4,
+      "forks": 0,
+      "language": "Kotlin",
+      "pushed_at": "2026-12-08T15:38:50Z",
+      "latest_release": {
+        "tag": "build-11",
+        "name": "第 11 版自動編譯",
+        "published_at": "2026-12-08T15:40:01Z",
+        "url": "https://github.com/steve19860004/timeline-helper-app/releases/tag/build-11"
+      }
+    },
+    {
+      "repo": "linecallreecorder-apk",
+      "title": "LINE 通話錄音",
+      "page": "line.html",
+      "url": "https://github.com/steve19860004/linecallreecorder-apk",
+      "stars": 1,
+      "forks": 0,
+      "language": "Kotlin",
+      "pushed_at": "2026-12-01T06:19:42Z",
+      "latest_release": null
+    },
+    {
+      "repo": "RiftCoach-Android",
+      "title": "激鬥峽谷戰術輔助",
+      "page": "riftcoach.html",
+      "url": "https://github.com/steve19860004/RiftCoach-Android",
+      "stars": 0,
+      "forks": 0,
+      "language": "Java",
+      "pushed_at": "2026-12-08T13:57:58Z",
+      "latest_release": null
+    },
+    {
+      "repo": "android-enhancer-tw",
+      "title": "免Root百寶箱",
+      "page": "toolbox.html",
+      "url": "https://github.com/steve19860004/android-enhancer-tw",
+      "stars": 0,
+      "forks": 0,
+      "language": "Kotlin",
+      "pushed_at": "2026-12-05T23:25:06Z",
+      "latest_release": null
+    },
+    {
+      "repo": "manga-translator-app",
+      "title": "漫畫翻譯機",
+      "page": "manga.html",
+      "url": "https://github.com/steve19860004/manga-translator-app",
+      "stars": 0,
+      "forks": 0,
+      "language": "Kotlin",
+      "pushed_at": "2026-12-05T23:24:59Z",
+      "latest_release": null
+    },
+    {
+      "repo": "aircon-pro",
+      "title": "冷氣師傅助手",
+      "page": "aircon.html",
+      "url": "https://github.com/steve19860004/aircon-pro",
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "pushed_at": "2026-12-05T23:24:56Z",
+      "latest_release": null
+    },
+    {
+      "repo": "stock-radar-app",
+      "title": "台股 AI 雷達",
+      "page": "stockradar.html",
+      "url": "https://github.com/steve19860004/stock-radar-app",
+      "stars": 0,
+      "forks": 0,
+      "language": "Kotlin",
+      "pushed_at": "2026-12-05T23:24:51Z",
+      "latest_release": null
+    },
+    {
+      "repo": "ai-trio",
+      "title": "三 AI 協同",
+      "page": "aitrio.html",
+      "url": "https://github.com/steve19860004/ai-trio",
+      "stars": 0,
+      "forks": 1,
+      "language": "JavaScript",
+      "pushed_at": "2026-12-02T07:49:17Z",
+      "latest_release": null
+    }
+  ]
+}
