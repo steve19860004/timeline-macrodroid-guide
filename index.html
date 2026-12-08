@@ -247,38 +247,103 @@
 (function(){
   const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const dFmt = iso => iso ? iso.slice(0, 10) : "";
+  const CATALOG = {
+    "live-subtitle-pc": { title: "即時繁中字幕（Windows）", page: "subtitle.html" },
+    "live-subtitle": { title: "即時繁中字幕（Android）", page: "subtitle.html" },
+    "line-ai-reply": { title: "LINE AI 回覆", page: "lineai.html" },
+    "timeline-helper-app": { title: "時間軸助手", page: "index.html" },
+    "linecallreecorder-apk": { title: "LINE 通話錄音", page: "line.html" },
+    "ai-trio": { title: "三 AI 協同", page: "aitrio.html" },
+    "android-enhancer-tw": { title: "免Root百寶箱", page: "toolbox.html" },
+    "stock-radar-app": { title: "台股 AI 雷達", page: "stockradar.html" },
+    "manga-translator-app": { title: "漫畫翻譯機", page: "manga.html" },
+    "aircon-pro": { title: "冷氣師傅助手", page: "aircon.html" },
+    "RiftCoach-Android": { title: "激鬥峽谷戰術輔助", page: "riftcoach.html" }
+  };
+
+  function render(data) {
+    if (!data || !Array.isArray(data.apps)) return;
+    const tl = data.apps.find(a => a.repo === "timeline-helper-app");
+    if (tl && tl.latest_release && tl.latest_release.tag) {
+      const el = document.getElementById("heroLatest");
+      if (el) el.textContent = "TimelineHelper.apk（最新：" + tl.latest_release.tag + " · " + dFmt(tl.latest_release.published_at) + "）";
+    }
+    const box = document.getElementById("appsRadar");
+    const list = document.getElementById("radarList");
+    const upd = document.getElementById("radarUpdated");
+    if (!box || !list) return;
+    if (upd && data.updated_at) upd.textContent = "最後同步：" + dFmt(data.updated_at);
+    list.innerHTML = data.apps.map(a => {
+      const href = a.page ? esc(a.page) : esc(a.url);
+      const rel = a.latest_release && a.latest_release.tag
+        ? `<a class="badge" href="${esc(a.latest_release.url || a.url + "/releases/latest")}" target="_blank" rel="noopener">${esc(a.latest_release.tag)}</a>`
+        : "";
+      const dt = dFmt((a.latest_release && a.latest_release.published_at) || a.pushed_at);
+      return `<div class="radar-row">
+        <a class="radar-name" href="${href}">${esc(a.title || a.repo)}</a>
+        <div class="radar-meta">
+          <span>⭐ ${Number(a.stars) || 0}</span>
+          ${rel}
+          ${dt ? `<span>更新 ${esc(dt)}</span>` : ""}
+        </div>
+      </div>`;
+    }).join("");
+    box.style.display = "block";
+  }
+
+  let baseData = null;
   fetch("apps-status.json?t=" + Math.floor(Date.now() / 60000))
     .then(r => r.ok ? r.json() : null)
     .then(data => {
-      if (!data || !Array.isArray(data.apps)) return;
-      const tl = data.apps.find(a => a.repo === "timeline-helper-app");
-      if (tl && tl.latest_release && tl.latest_release.tag) {
-        const el = document.getElementById("heroLatest");
-        if (el) el.textContent = "TimelineHelper.apk（最新：" + tl.latest_release.tag + " · " + dFmt(tl.latest_release.published_at) + "）";
-      }
-      const box = document.getElementById("appsRadar");
-      const list = document.getElementById("radarList");
-      const upd = document.getElementById("radarUpdated");
-      if (!box || !list) return;
-      if (upd && data.updated_at) upd.textContent = "最後同步：" + dFmt(data.updated_at);
-      list.innerHTML = data.apps.map(a => {
-        const href = a.page ? esc(a.page) : esc(a.url);
-        const rel = a.latest_release && a.latest_release.tag
-          ? `<a class="badge" href="${esc(a.latest_release.url || a.url + "/releases/latest")}" target="_blank" rel="noopener">${esc(a.latest_release.tag)}</a>`
-          : "";
-        const dt = dFmt((a.latest_release && a.latest_release.published_at) || a.pushed_at);
-        return `<div class="radar-row">
-          <a class="radar-name" href="${href}">${esc(a.title || a.repo)}</a>
-          <div class="radar-meta">
-            <span>⭐ ${Number(a.stars) || 0}</span>
-            ${rel}
-            ${dt ? `<span>更新 ${esc(dt)}</span>` : ""}
-          </div>
-        </div>`;
-      }).join("");
-      box.style.display = "block";
+      if (data) { baseData = data; render(data); }
     })
-    .catch(() => {});
+    .catch(() => {})
+    .finally(() => {
+      try {
+        const cached = JSON.parse(localStorage.getItem("gh_apps_live_v1") || "null");
+        if (cached && Date.now() - cached.ts < 1800000 && cached.data) {
+          render(cached.data);
+          return;
+        }
+      } catch (_) {}
+      Promise.all([
+        fetch("https://api.github.com/users/steve19860004/repos?per_page=100&type=owner").then(r => r.ok ? r.json() : null),
+        fetch("https://api.github.com/repos/steve19860004/timeline-helper-app/releases/latest").then(r => r.ok ? r.json() : null)
+      ]).then(([repos, tlRel]) => {
+        if (!Array.isArray(repos)) return;
+        const prevMap = {};
+        if (baseData && Array.isArray(baseData.apps)) baseData.apps.forEach(a => { prevMap[a.repo] = a; });
+        const apps = repos
+          .filter(r => !r.private && !r.fork && (CATALOG[r.name] || r.name.endsWith("-app") || r.name.endsWith("-apk")))
+          .map(r => {
+            const meta = CATALOG[r.name] || { title: r.name, page: "" };
+            let latest = (prevMap[r.name] && prevMap[r.name].latest_release) || null;
+            if (r.name === "timeline-helper-app" && tlRel && tlRel.tag_name) {
+              latest = {
+                tag: tlRel.tag_name,
+                name: tlRel.name || "",
+                published_at: tlRel.published_at || "",
+                url: tlRel.html_url || ""
+              };
+            }
+            return {
+              repo: r.name,
+              title: meta.title,
+              page: meta.page,
+              url: r.html_url,
+              stars: r.stargazers_count || 0,
+              forks: r.forks_count || 0,
+              language: r.language || "",
+              pushed_at: r.pushed_at || "",
+              latest_release: latest
+            };
+          })
+          .sort((a, b) => (b.stars - a.stars) || String(b.pushed_at).localeCompare(String(a.pushed_at)));
+        const live = { owner: "steve19860004", updated_at: new Date().toISOString(), apps };
+        render(live);
+        try { localStorage.setItem("gh_apps_live_v1", JSON.stringify({ ts: Date.now(), data: live })); } catch (_) {}
+      }).catch(() => {});
+    });
 })();
 </script>
 
