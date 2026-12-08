@@ -37,6 +37,15 @@
   footer{color:#5a6b63;font-size:14px;text-align:center;padding:30px 22px 50px}
   .alt{display:block;margin-top:18px;padding:14px 18px;background:var(--soft);border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600}
   .pill{display:inline-block;background:#2d6a5d;color:#eafff2;border-radius:6px;font-size:12px;padding:1px 8px;margin-left:6px}
+  .radar{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:20px 0 6px}
+  .radar-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .radar-head b{font-size:16px}
+  .radar-head small{color:#5a6b63;font-size:12.5px}
+  .radar-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px;flex-wrap:wrap}
+  .radar-row:first-of-type{border-top:0}
+  .radar-name{font-weight:600;text-decoration:none}
+  .radar-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:#4c6159}
+  .badge{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-weight:600;color:var(--ink);text-decoration:none}
 </style>
 </head>
 <body>
@@ -46,7 +55,7 @@
     <span class="tag">Android · 免 root · 繁體中文</span>
     <h1>時間軸助手</h1>
     <p>手機的 Google 地圖顯示「無法在這類裝置上開啟時間軸」？這支小工具會暫時把螢幕調成平板尺寸（640 dp）、強制停止地圖與 Google Play 服務，讓地圖重新判定為「支援」，再把畫面還原回原本大小。免電腦、免 root，一支 App 支援各家手機。</p>
-    <a class="cta" href="https://github.com/steve19860004/timeline-helper-app/releases/latest/download/TimelineHelper.apk" download>下載 Android APK ↓<small>TimelineHelper.apk（永遠指向最新版）</small></a>
+    <a class="cta" href="https://github.com/steve19860004/timeline-helper-app/releases/latest/download/TimelineHelper.apk" download>下載 Android APK ↓<small id="heroLatest">TimelineHelper.apk（v1.2.0 · 永遠指向最新版）</small></a>
     <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/timeline-helper-app/releases/latest" style="color:var(--mint)">版本說明與歷史版本 →</a></p>
   </div>
 </header>
@@ -55,7 +64,9 @@
 
   <div class="note"><b>⚠️ 重要公告（2026/11/27）：App 簽章已更新（資安強化）。</b>因簽章變更，<b>無法直接覆蓋更新</b>，請先<b>移除舊版</b>再安裝新版（設定會重置）。</div>
 
-  <div class="tip"><b>🆕 v1.1.1（2026/12/01）小米 HyperOS 無障礙模式修正：</b>修正小米讀不到設定頁（卡在「尋找最小寬度」）與卡在「停止 地圖」（小米的停止頁由安全中心負責、按鈕叫「結束運行」）的問題。小米用無障礙模式的朋友請更新，更新後到「設定 → 無障礙」把時間軸助手<b>關掉再打開一次</b>；若裝過舊的「時間軸助手 0.25 小米」，請先把它的無障礙關掉，避免兩個互相干擾。</div>
+  <div class="tip"><b>🆕 v1.2.0（2026/12/08）多時段排程與一鍵診斷：</b>依網友建議新增<b>自訂多個每日自動執行時段</b>（最多 6 組，Shizuku 與無障礙模式皆支援）、顯示「上次成功執行時間」，並在支持卡片加入「<b>📋 複製裝置與診斷資訊</b>」方便回報機型與系統相容問題。</div>
+
+  <div class="tip"><b>v1.1.1（2026/12/01）小米 HyperOS 無障礙模式修正：</b>修正小米讀不到設定頁（卡在「尋找最小寬度」）與卡在「停止 地圖」（小米的停止頁由安全中心負責、按鈕叫「結束運行」）的問題。小米用無障礙模式的朋友更新後，請到「設定 → 無障礙」把時間軸助手<b>關掉再打開一次</b>；若裝過舊的「時間軸助手 0.25 小米」，請先把它的無障礙關掉，避免兩個互相干擾。</div>
 
   <div class="tip">
     <b>這版把所有機型合成一支 App，並提供兩種執行方式：</b><br>
@@ -75,7 +86,7 @@
       <li>安裝 <b><a href="https://github.com/rushiranpise/Shizuku-Next/releases">Shizuku-Next</a></b>（Shizuku 的強化分支），依說明用「無線偵錯」啟動一次，並開啟它的 <b>開機自動啟動</b>。這樣<b>重開機後會自動啟動、被系統關掉也會自動重啟</b>，不用每次手動開。<br><small>（用官方 Shizuku 也可以，只是重開機要自己再啟動一次；Shizuku-Next 與官方簽章不同，已裝官方版要先解除安裝。本 App 兩者都相容。）</small></li>
       <li>安裝並打開「時間軸助手」，執行方式選 <span class="btn">Shizuku</span>，點 <span class="btn">授權 Shizuku</span>。</li>
       <li>按 <span class="btn">開始執行</span>，約 15 秒跑完，畫面會自動還原。接著打開 <b>Google 地圖 → 右上角頭像 → 你的時間軸</b>。</li>
-      <li>要每天自動跑：開 <span class="btn">每日自動執行</span> 選一個時段（Shizuku 模式熄屏也會跑）；或開 <span class="btn">每次開機後自動執行</span>（需 Shizuku 已啟動）。</li>
+      <li>要每天自動跑：開 <span class="btn">每日自動執行</span>，可自由新增與調整 1～6 組執行時段（Shizuku 模式熄屏也會跑）；或開 <span class="btn">每次開機後自動執行</span>（需 Shizuku 已啟動）。</li>
     </ol>
     <div class="note"><b>小米／紅米沒插 SIM 卡？</b>HyperOS 要開「USB 偵錯（安全設定）」才能用 Shizuku 改顯示大小，而這需要插卡。沒插卡就改用下面的<b>無障礙模式</b>。</div>
   </section>
@@ -102,7 +113,7 @@
     <h2><span class="n">C</span>讓它每天自動重做</h2>
     <p>時間軸大約每天會被 Google 重新關掉，與其每天手動按，不如讓助手自己跑：</p>
     <ul>
-      <li>點 <span class="btn">每日執行時間</span> 選一個不會在導航的時段（例如半夜）。</li>
+      <li>點時段按鈕調整時間，或點 <span class="btn">＋ 新增執行時段</span> 設定多個時段（最多 6 組，請避開常導航的時段）。</li>
       <li>勾 <span class="btn">每日自動執行</span>。Shizuku 模式熄屏也會跑；無障礙模式會等亮屏解鎖後補跑。</li>
       <li>想連重開機後也自動跑：先成功執行一次，再勾 <span class="btn">每次開機後自動執行</span>。</li>
     </ul>
@@ -198,6 +209,13 @@
         <p>各品牌設定頁與背景限制不同，建議先手動測一次。助手無法補回先前沒有記錄到的行程。</p>
       </details>
     </div>
+    <div class="radar" id="appsRadar" style="display:none">
+      <div class="radar-head">
+        <b>🔥 GitHub 全部開源工具即時動態（自動同步）</b>
+        <small id="radarUpdated"></small>
+      </div>
+      <div id="radarList"></div>
+    </div>
     <a class="alt" href="Timeline-MacroDroid-Guide.html">另一種做法：MacroDroid 與 Shizuku 教學 →</a>
     <a class="alt" href="line.html">陸版 vivo／iQOO 專用：LINE 通話自動錄音 教學與下載 →</a>
     <a class="alt" href="toolbox.html">免Root百寶箱：陸版手機多合一工具 教學與下載 →</a>
@@ -224,6 +242,45 @@
   時間軸助手 · 免 root · 開源 GPLv3 · 本工具僅協助在自己的裝置上存取自己的 Google 地圖時間軸<br>
   <a href="https://github.com/steve19860004/timeline-helper-app">GitHub 原始碼</a>
 </footer>
+
+<script>
+(function(){
+  const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const dFmt = iso => iso ? iso.slice(0, 10) : "";
+  fetch("apps-status.json?t=" + Math.floor(Date.now() / 60000))
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      if (!data || !Array.isArray(data.apps)) return;
+      const tl = data.apps.find(a => a.repo === "timeline-helper-app");
+      if (tl && tl.latest_release && tl.latest_release.tag) {
+        const el = document.getElementById("heroLatest");
+        if (el) el.textContent = "TimelineHelper.apk（最新：" + tl.latest_release.tag + " · " + dFmt(tl.latest_release.published_at) + "）";
+      }
+      const box = document.getElementById("appsRadar");
+      const list = document.getElementById("radarList");
+      const upd = document.getElementById("radarUpdated");
+      if (!box || !list) return;
+      if (upd && data.updated_at) upd.textContent = "最後同步：" + dFmt(data.updated_at);
+      list.innerHTML = data.apps.map(a => {
+        const href = a.page ? esc(a.page) : esc(a.url);
+        const rel = a.latest_release && a.latest_release.tag
+          ? `<a class="badge" href="${esc(a.latest_release.url || a.url + "/releases/latest")}" target="_blank" rel="noopener">${esc(a.latest_release.tag)}</a>`
+          : "";
+        const dt = dFmt((a.latest_release && a.latest_release.published_at) || a.pushed_at);
+        return `<div class="radar-row">
+          <a class="radar-name" href="${href}">${esc(a.title || a.repo)}</a>
+          <div class="radar-meta">
+            <span>⭐ ${Number(a.stars) || 0}</span>
+            ${rel}
+            ${dt ? `<span>更新 ${esc(dt)}</span>` : ""}
+          </div>
+        </div>`;
+      }).join("");
+      box.style.display = "block";
+    })
+    .catch(() => {});
+})();
+</script>
 
 </body>
 </html>
