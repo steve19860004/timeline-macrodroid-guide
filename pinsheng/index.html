@@ -293,7 +293,7 @@ const BOOK_URL='https://calendar.app.google/zxkZeX9JvKLJAUeE7';
 const API='https://script.google.com/macros/s/AKfycbzCpyPQhnYv-keNliq1OXGFjodUJoTi2jACBbiRDkXbE5LdAFRgJQA4BZYsG0mJrOvw/exec';
 const WP='1500,2500,2000';   /* 分離式掛洗、拆洗、窗型清洗（每台） */
 /* 活動價：PROMO_PP=分離式掛洗、拆洗、窗型 活動價；期間內網站與預約頁自動顯示，過了 PROMO_END 自動恢復原價。不辦活動就把 PROMO_PP 清成 '' */
-const PROMO_PP='1000,2000,1500',PROMO_START='2026-12-02',PROMO_END='2026-12-31',PROMO_TITLE='冷氣清洗限時現折 $500';
+const PROMO_PP='1000,2000,1500',PROMO_START='2026-12-15',PROMO_END='2027-01-15',PROMO_TITLE='冷氣清洗限時現折 $500';
 const PQ=PROMO_PP?{pp:PROMO_PP,pf:PROMO_START,pe:PROMO_END}:{};
 const FORM_URL='../acform.html?'+new URLSearchParams(Object.assign({},SHOP,{wp:WP},PQ,API?{api:API}:{})).toString()+'&mode=fix';
 const WASH_URL='../acform.html?'+new URLSearchParams(Object.assign({},SHOP,{wp:WP},PQ,API?{api:API}:{})).toString()+'&mode=wash';
