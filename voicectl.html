@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>語音操控助手｜用說的操控 Android 手機（免 root）教學與下載</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--bg:#f6f8f6;--ink:#15332e;--brand:#143e39;--brand2:#1c5a4f;--mint:#bff0ce;--line:#d4ded6;--soft:#eef3ee;--warn:#8a5a00;--warnbg:#fff6e2;--blue:#1c4e8a;--bluebg:#e8f0fb;--red:#9a2b2b;--redbg:#fbecec}
+  body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.75 "Noto Sans TC",system-ui,-apple-system,sans-serif}
+  a{color:var(--brand2)}
+  header{background:var(--brand);color:#fff;border-bottom:6px solid var(--mint)}
+  .wrap{max-width:820px;margin:auto;padding:26px 22px}
+  header .wrap{padding:44px 22px}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.08em;color:#bdeccc;border:1px solid #2d6a5d;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:clamp(30px,6.5vw,48px);line-height:1.12;margin:.1em 0 .3em}
+  header p{color:#dcebe0;margin:.4em 0 1.4em}
+  .cta{display:inline-block;background:var(--mint);color:#0f2f29;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:10px;font-size:18px}
+  .cta:hover{background:#a6e6ba}
+  .cta small{display:block;font-weight:400;font-size:12px;color:#2b5a4f}
+  section{border-bottom:1px solid var(--line);padding:10px 0 26px}
+  h2{font-size:22px;margin:1.3em 0 .4em;display:flex;align-items:center;gap:10px}
+  h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:15px;display:grid;place-items:center}
+  ol,ul{padding-left:1.4em}
+  li{margin:.5em 0}
+  code{background:var(--soft);padding:2px 7px;border-radius:5px;font-size:13.5px;border:1px solid var(--line);word-break:break-all}
+  .note{background:var(--warnbg);border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .note b{color:var(--warn)}
+  .tip{background:var(--bluebg);border:1px solid #bcd4f2;border-left:4px solid #3a7bd5;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .tip b{color:var(--blue)}
+  .danger{background:var(--redbg);border:1px solid #e9b8b8;border-left:4px solid #c0504d;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .danger b{color:var(--red)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  details{border-top:1px solid var(--line);padding:4px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:600;padding:10px 0}
+  footer{color:#5a6b63;font-size:14px;text-align:center;padding:30px 22px 50px}
+  .back{display:inline-block;margin-bottom:10px;color:#bdeccc;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="back" href="index.html">← 回首頁</a>
+    <span class="tag">Android · 免 root · 語音 AI 助手</span>
+    <h1>語音操控助手</h1>
+    <p>用說的操控手機：「把亮度調暗一點」「開藍牙」「明天七點叫我起床」「打電話給媽媽」。AI 會<b>直接幫你做完</b>，不只是教你步驟；設定頁裡的開關也能用無障礙服務自動代點。支援 <b>Gemini（免費額度）</b>與 <b>Claude</b>。免 root。</p>
+    <a class="cta" href="https://github.com/steve19860004/voice-phone-control/releases/latest/download/VoiceControl.apk" download>下載 APK ↓<small>VoiceControl.apk（永遠指向最新版）</small></a>
+    <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/voice-phone-control/releases/latest" style="color:var(--mint)">版本說明與歷史版本 →</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="n">★</span>運作方式</h2>
+    <ol>
+      <li>點「開始說話」、懸浮麥克風，或下拉選單的「語音操控」按鈕，說出你要做的事。</li>
+      <li>手機內建的語音辨識把話轉成文字（陸版手機沒有 Google 語音服務時，可改用「Gemini 聽寫」，錄音直接交給 Gemini 聽）。</li>
+      <li>AI 從 App 內建的 30 種動作裡挑出要做的事，App 直接執行；需要點設定頁的開關時，由無障礙服務幫你點。</li>
+      <li>完成後用一句話（可語音唸出）告訴你結果。</li>
+    </ol>
+    <div class="tip"><b>安全設計：</b>撥電話前會先跳確認；簡訊只幫你填好內容，由你自己按傳送；畫面上「付款、購買、刪除、送出」這類按鈕，AI 要點之前一定先問你。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">1</span>安裝與設定</h2>
+    <ol>
+      <li>下載並安裝上方 <b>APK</b>（手機上直接點下載的檔案安裝即可，不需要電腦）。</li>
+      <li><b>設定 AI</b>：主畫面 →「⚙️ AI 與語音設定」。
+        <ul>
+          <li><b>Gemini（建議）</b>：到 <a href="https://aistudio.google.com/api-keys">aistudio.google.com</a> 免費取得 API 金鑰，貼進「Gemini API Key」。模型欄留空即可（預設 <code>gemini-3.5-flash-lite</code>，省額度）。</li>
+          <li><b>Claude（選用）</b>：到 <a href="https://platform.claude.com/">platform.claude.com</a> 儲值後建立 API Key 貼上，並把「使用哪個 AI」切到 Claude。預設模型 <code>claude-opus-5-5</code>；想更省錢可填 <code>claude-haiku-5-5</code>。</li>
+          <li>按「測試目前選的 AI」，看到「✅ 連線成功」就好了。</li>
+        </ul>
+      </li>
+      <li><b>開權限</b>：回主畫面的「權限檢查」，把 ❌ 的項目按「去開啟」。最重要的是<b>無障礙服務</b>（Wi‑Fi、藍牙、飛航等開關都靠它代點）。</li>
+      <li><b>試試看</b>：按「🎤 開始說話」，說「把亮度調到一半」。</li>
+    </ol>
+    <table>
+      <tr><th>權限</th><th>用途</th></tr>
+      <tr><td>無障礙服務</td><td>代點 Wi‑Fi／藍牙／飛航／定位等開關、讀畫面、多步驟操作</td></tr>
+      <tr><td>麥克風</td><td>聽你說話</td></tr>
+      <tr><td>修改系統設定</td><td>調亮度、自動亮度、自動旋轉</td></tr>
+      <tr><td>勿擾存取</td><td>靜音、勿擾模式</td></tr>
+      <tr><td>懸浮窗</td><td>懸浮麥克風按鈕</td></tr>
+      <tr><td>聯絡人</td><td>說名字就能打電話、傳簡訊</td></tr>
+      <tr><td>撥打電話</td><td>直接撥出（沒開會改成打開撥號畫面）</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>可以這樣說</h2>
+    <ul>
+      <li><b>螢幕與聲音</b>：把亮度調到三成／開自動亮度／媒體音量開到最大／切成震動／開勿擾／打開手電筒</li>
+      <li><b>系統開關</b>：開藍牙、關 Wi‑Fi、開飛航模式、關定位、開熱點、開深色模式、關自動旋轉</li>
+      <li><b>時間</b>：明天早上七點叫我起床／每週一到五六點半的鬧鐘／倒數十分鐘</li>
+      <li><b>通訊</b>：打電話給媽媽／傳簡訊給小明說我晚點到</li>
+      <li><b>App 與媒體</b>：打開 LINE／下一首歌／導航到台北車站／搜尋今天天氣</li>
+      <li><b>多步驟代點</b>：幫我把開發者選項打開／把 LINE 的通知關掉／截圖</li>
+      <li><b>問狀態</b>：現在電量多少？藍牙有開嗎？</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>更快叫出語音</h2>
+    <ul>
+      <li><b>懸浮麥克風</b>：主畫面按「開啟懸浮麥克風」，在任何畫面點一下就能說話，可以拖曳到喜歡的位置。</li>
+      <li><b>快速設定按鈕</b>：下拉通知欄 → 編輯（鉛筆）→ 把「語音操控」拖進去。</li>
+      <li><b>預設助理</b>：部分手機可在「設定 → 應用程式 → 預設 App → 數位助理」選本 App，長按電源鍵或首頁鍵就會叫出來。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>vivo／小米 注意事項</h2>
+    <div class="note"><b>vivo／iQOO（OriginOS）：</b>設定 → 電池 → 背景耗電管理 → 語音操控助手 → 允許背景高耗電；並在最近任務把 App 往下拉「鎖定」。重開機後無障礙服務常被關掉，回 App 主畫面按「去開啟」即可。</div>
+    <div class="note"><b>小米（HyperOS）：</b>長按 App 圖示 → App 資訊 → 省電策略選「無限制」、開啟「自啟動」；在最近任務鎖定 App。無障礙路徑：設定 → 更多設定 → 無障礙 → 已下載的應用。</div>
+    <div class="tip"><b>陸版沒有 Google 語音服務？</b>到「AI 與語音設定」把語音輸入改成「Gemini 聽寫」（需選用 Gemini）。錄音會直接交給 Gemini，講完約 1.5 秒自動停止。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">?</span>常見問題</h2>
+    <details>
+      <summary>為什麼 Wi‑Fi／藍牙不能「直接」切換，要打開設定頁？</summary>
+      <p>Android 10 以後，一般 App 不能直接開關 Wi‑Fi、藍牙（Android 13 起）、飛航模式。所以 App 會打開對應的設定頁，再用無障礙服務幫你點開關，點完自動返回。沒開無障礙時，就只會幫你打開設定頁，由你自己點。</p>
+    </details>
+    <details>
+      <summary>出現「額度用完了」？</summary>
+      <p>Gemini 免費額度每天會重置，隔天再用即可；也可以到設定改用 Claude。</p>
+    </details>
+    <details>
+      <summary>說話後一直顯示「語音辨識失敗」？</summary>
+      <p>代表手機的語音辨識服務沒有回應。選用 Gemini 時 App 會自動改用 Gemini 聽寫；選用 Claude 時請安裝 Google 語音服務，或先用面板上的輸入框打字。</p>
+    </details>
+    <details>
+      <summary>亮度調到 100% 卻沒有最亮？</summary>
+      <p>少數手機的亮度刻度跟一般不同。請回報手機型號，下一版會針對機型調整。</p>
+    </details>
+  </section>
+
+  <section>
+    <h2><span class="n">♥</span>隱私與授權</h2>
+    <ul>
+      <li>你說的指令文字（用 Gemini 聽寫時是錄音）會送到<b>你自己選的 AI 服務</b>（Google Gemini 或 Anthropic Claude）處理。</li>
+      <li><b>API 金鑰只存在你手機本機</b>；App 沒有自己的伺服器、不收集任何資料。</li>
+      <li>無障礙服務只在你下指令時動作，不會在背景讀取或上傳畫面。</li>
+      <li>開源 <b>GPLv3</b>、免費、無廣告。<a href="https://github.com/steve19860004/voice-phone-control">GitHub 原始碼</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">◷</span>更新紀錄</h2>
+    <ul>
+      <li><b>build-2</b>（2026-12-11，v1.0.0）：第一版。語音或打字下指令，AI（Gemini／Claude）直接執行 30 種手機操作：亮度、音量、勿擾、手電筒、鬧鐘、計時、打電話、簡訊、開 App、媒體控制、導航；Wi‑Fi／藍牙／飛航等開關由無障礙服務代點；可多步驟讀畫面、點按鈕。懸浮麥克風、快速設定按鈕、Gemini 聽寫（陸版手機用）。加入「☕ 支持開發・回報問題」。</li>
+    </ul>
+  </section>
+
+</main>
+
+<div style="max-width:780px;margin:10px auto 0;padding:0 22px">
+  <a href="support.html?app=voicectl" style="display:block;padding:16px 18px;background:#fff6e2;border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:10px;text-decoration:none;color:#15332e">
+    <b>☕ 支持開發・回報問題</b><br><span style="font-size:14.5px">工具永久免費、不鎖功能。覺得好用歡迎請我喝杯咖啡；遇到問題或想要新功能，也可以從這裡回報 →</span>
+  </a>
+</div>
+
+<footer>
+  語音操控助手 · 免 root · 開源 GPLv3<br>
+  <a href="https://github.com/steve19860004/voice-phone-control">GitHub 原始碼</a>
+</footer>
+
+</body>
+</html>
