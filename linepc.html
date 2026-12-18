@@ -98,13 +98,14 @@
   </section>
 
   <section>
-    <h2><span class="n">3</span>與手機同步、Google 雲端備份</h2>
+    <h2><span class="n">3</span>用 Google 帳號和手機同步</h2>
     <ol>
-      <li>電腦安裝 <a href="https://www.google.com/intl/zh-TW/drive/download/">Google 雲端硬碟電腦版</a> 並登入。</li>
-      <li>電腦版 ⑨ 按「<b>☁️ 備份到 Google 雲端</b>」，會存到雲端硬碟的「LINE AI 回覆 / LINE-AI-設定.json」。</li>
-      <li>手機版「LINE AI 回覆」（v1.9.0 以上）⑨ 按「<b>☁️ 從檔案匯入</b>」，選 Google 雲端硬碟裡的同一個檔案。</li>
-      <li>反過來也可以：手機 ⑨「存成檔案」存到雲端硬碟的「LINE AI 回覆」資料夾、檔名 LINE-AI-設定.json，電腦版按「從 Google 雲端還原」。</li>
+      <li>電腦版 ⑨ 按「<b>🔑 用 Google 帳號登入</b>」，會打開瀏覽器。</li>
+      <li>選你的 Google 帳號，<b>勾選「查看、建立及刪除此應用程式本身在您 Google 雲端硬碟中的設定資料」</b>那一格，再按「繼續」。看到「登入完成」就可以關掉分頁。</li>
+      <li>手機版「LINE AI 回覆」（v1.12.0 以上）⑨ 也用<b>同一個 Google 帳號</b>登入。</li>
+      <li>之後兩邊會自動同步：電腦版開啟時、監看中每 5 分鐘檢查一次雲端；按「儲存」就上傳。手機版打開 App 時下載、離開 App 時上傳。</li>
     </ol>
+    <p>不需要安裝 Google 雲端硬碟。只會存取本工具自己的設定檔（雲端硬碟的「應用程式資料」區），看不到你雲端硬碟裡的其他檔案；Gemini Key 不會上傳。舊的「備份到 Google 雲端硬碟資料夾」、「匯出成檔案」還在，放在 ⑨ 下方的「手動備份」。</p>
     <div class="danger"><b>注意：</b>手機版和電腦版<b>不要同時開著自動回覆</b>，同一則訊息可能被回兩次。例如在電腦前用電腦版，出門再開手機版。</div>
   </section>
 
@@ -119,6 +120,7 @@
   <section>
     <h2><span class="n">♥</span>隱私與授權</h2>
     <ul>
+      <li>用 Google 帳號同步時，只有設定（人設、關鍵字回覆、名單等）會存到你自己的 Google 雲端硬碟，不含聊天內容與金鑰。詳見<a href="privacy-lineai.html">隱私權政策</a>。</li>
       <li>用本地模型時，訊息只在你的電腦處理，不會傳到網路上；用 Gemini 時，訊息會送到 Google 處理。</li>
       <li>Key 與設定只存在你電腦的「設定.json」。</li>
       <li>開源 GPLv3：<a href="https://github.com/steve19860004/line-pc-reply">GitHub 原始碼</a>。</li>
@@ -128,6 +130,7 @@
   <section>
     <h2><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>build-6</b>（2026-12-18，v1.4.0）：<b>用 Google 帳號登入，和手機自動同步設定</b>。⑨ 新增「🔑 用 Google 帳號登入」，登入後開啟時下載、儲存時上傳、監看中每 5 分鐘檢查一次；不需要裝 Google 雲端硬碟。手機版要更新到 v1.12.0。</li>
       <li><b>build-5</b>（2026-12-18，v1.3.0）：<b>各行各業通用</b>。③ 新增「行業範本」，一鍵帶入 AI 人設、要收集的資料、轉真人回覆，和手機版同一套；預設改成不分行業的說法。</li>
       <li><b>build-4</b>（2026-12-18，v1.2.0）：⑨ 新增<b>☁️ 備份到 Google 雲端／從 Google 雲端還原</b>（自動找到 Google 雲端硬碟資料夾），可勾選儲存時自動備份；設定檔<b>與手機版共用</b>，手機版 v1.9.0 起在 ⑨ 選同一個檔案就能同步。備份不含 Gemini Key。</li>
       <li><b>build-3</b>（2026-12-18，v1.1.0）：新增<b>設定視窗</b>，版面比照手機版（①～⑨ 卡片、深色主題）；「測試 AI」改在背景執行不會卡住；Ollama 沒開會自動打開；監看程式只會開一個。</li>
