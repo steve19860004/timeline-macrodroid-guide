@@ -55,7 +55,7 @@
     <span class="tag">Android · 免 root · 繁體中文</span>
     <h1>時間軸助手</h1>
     <p>手機的 Google 地圖顯示「無法在這類裝置上開啟時間軸」？這支小工具會暫時把螢幕調成平板尺寸（640 dp）、強制停止地圖與 Google Play 服務，讓地圖重新判定為「支援」，再把畫面還原回原本大小。免電腦、免 root，一支 App 支援各家手機。</p>
-    <a class="cta" href="https://github.com/steve19860004/timeline-helper-app/releases/latest/download/TimelineHelper.apk" download>下載 Android APK ↓<small id="heroLatest">TimelineHelper.apk（v1.2.0 · 永遠指向最新版）</small></a>
+    <a class="cta" href="https://github.com/steve19860004/timeline-helper-app/releases/latest/download/TimelineHelper.apk" download>下載 Android APK ↓<small id="heroLatest">TimelineHelper.apk（v1.3.0 · 永遠指向最新版）</small></a>
     <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/timeline-helper-app/releases/latest" style="color:var(--mint)">版本說明與歷史版本 →</a></p>
   </div>
 </header>
@@ -64,7 +64,9 @@
 
   <div class="note"><b>⚠️ 重要公告（2026/11/27）：App 簽章已更新（資安強化）。</b>因簽章變更，<b>無法直接覆蓋更新</b>，請先<b>移除舊版</b>再安裝新版（設定會重置）。</div>
 
-  <div class="tip"><b>🆕 v1.2.0（2026/12/08）多時段排程與一鍵診斷：</b>依網友建議新增<b>自訂多個每日自動執行時段</b>（最多 6 組，Shizuku 與無障礙模式皆支援）、顯示「上次成功執行時間」，並在支持卡片加入「<b>📋 複製裝置與診斷資訊</b>」方便回報機型與系統相容問題。</div>
+  <div class="tip"><b>🆕 v1.3.0（2026/12/18，build 12）時間軸回顧：</b>主畫面新增「🌍 時間軸回顧」。匯入手機匯出的 Timeline.json 後，可以<b>用 Google 地球 3D 看路線與停留點</b>（電腦版 Earth Pro 還能「沿途飛覽」、用時間滑桿播放一整天的移動）、<b>用街景重走某一天</b>（通知列按「下一點 ▶」往前走）、匯出 GPX、<b>那年今日</b>、<b>最常去的地方 Top 10</b>。資料只在手機本機處理，不上傳。用法見下方 <a href="#review" style="color:var(--mint)">E 段</a>。可直接覆蓋更新。</div>
+
+  <div class="tip"><b>v1.2.0（2026/12/08）多時段排程與一鍵診斷：</b>依網友建議新增<b>自訂多個每日自動執行時段</b>（最多 6 組，Shizuku 與無障礙模式皆支援）、顯示「上次成功執行時間」，並在支持卡片加入「<b>📋 複製裝置與診斷資訊</b>」方便回報機型與系統相容問題。</div>
 
   <div class="tip"><b>v1.1.1（2026/12/01）小米 HyperOS 無障礙模式修正：</b>修正小米讀不到設定頁（卡在「尋找最小寬度」）與卡在「停止 地圖」（小米的停止頁由安全中心負責、按鈕叫「結束運行」）的問題。小米用無障礙模式的朋友更新後，請到「設定 → 無障礙」把時間軸助手<b>關掉再打開一次</b>；若裝過舊的「時間軸助手 0.25 小米」，請先把它的無障礙關掉，避免兩個互相干擾。</div>
 
@@ -127,6 +129,19 @@
       <li><span class="btn">3 開啟 Google Play 服務資訊</span>：點「強制停止」並確認。</li>
       <li>打開 Google 地圖 →「你的時間軸」。</li>
       <li><span class="btn">4 開啟設定，還原我的寬度</span>：把最小寬度改回原值。</li>
+    </ol>
+  </section>
+
+  <section id="review">
+    <h2><span class="n">E</span>時間軸回顧：用 Google 地球、街景重走 <span class="pill">v1.3.0 新功能</span></h2>
+    <ol>
+      <li>先匯出時間軸：手機「設定」→ 位置 → 定位服務 → 時間軸 →「匯出時間軸資料」→ 存成 Timeline.json（vivo／小米可在設定裡搜尋「時間軸」；iPhone 匯出的 location-history.json 也可以）。</li>
+      <li>時間軸助手主畫面按 <span class="btn">打開時間軸回顧</span> → <span class="btn">選擇 Timeline.json 匯入</span>。檔案只在手機本機解析，不會上傳。</li>
+      <li>選一天（只會跳到有資料的日子），會列出移動公里數和每個停留地點，點地點可在 Google 地圖看店名。</li>
+      <li><b>Google 地球：</b>按 <span class="btn">🌍 這一天 → Google 地球</span> →「用 Google 地球開啟」。手機版打不開時，改按「存到手機」，再到 Google 地球 ☰ → 專案 → 開啟 → 匯入 KML 檔案。</li>
+      <li><b>電腦版 Google Earth Pro（效果最好）：</b>用「分享」把 KML 傳到電腦打開 → 左側雙擊「✈ 沿途飛覽」鏡頭會沿路 3D 飛一遍；勾選「▶ 時間動畫軌跡」上方會出現時間滑桿，可以播放一整天的移動。</li>
+      <li><b>街景散步：</b>選取點間距（走路 50～100 公尺、開車 300 公尺以上）→ <span class="btn">🚶 開始街景散步</span>。Google 地圖會打開街景，鏡頭朝你下一步的方向；把通知列拉下來按「下一點 ▶／◀ 上一點」切換。第一次會詢問通知權限，請允許。用的是 Google 地圖本身的街景，不需 API、不花錢；某些點附近沒有街景照片時直接按下一點即可。</li>
+      <li>其他：匯出 GPX（Strava、OsmAnd、Garmin 用）、用 Google 地圖重現當天路線（最多 10 個點，路線由地圖重新規劃）、那年今日、最常去的地方 Top 10。</li>
     </ol>
   </section>
 
