@@ -98,6 +98,17 @@
   </section>
 
   <section>
+    <h2><span class="n">3</span>與手機同步、Google 雲端備份</h2>
+    <ol>
+      <li>電腦安裝 <a href="https://www.google.com/intl/zh-TW/drive/download/">Google 雲端硬碟電腦版</a> 並登入。</li>
+      <li>電腦版 ⑨ 按「<b>☁️ 備份到 Google 雲端</b>」，會存到雲端硬碟的「LINE AI 回覆 / LINE-AI-設定.json」。</li>
+      <li>手機版「LINE AI 回覆」（v1.9.0 以上）⑨ 按「<b>☁️ 從檔案匯入</b>」，選 Google 雲端硬碟裡的同一個檔案。</li>
+      <li>反過來也可以：手機 ⑨「存成檔案」存到雲端硬碟的「LINE AI 回覆」資料夾、檔名 LINE-AI-設定.json，電腦版按「從 Google 雲端還原」。</li>
+    </ol>
+    <div class="danger"><b>注意：</b>手機版和電腦版<b>不要同時開著自動回覆</b>，同一則訊息可能被回兩次。例如在電腦前用電腦版，出門再開手機版。</div>
+  </section>
+
+  <section>
     <h2><span class="n">?</span>疑難排解</h2>
     <details><summary>顯示「沒有偵測到 LINE 電腦版」</summary><p>先打開並登入 LINE 電腦版。主視窗可以放在其他視窗後面；縮到右下角小圖示也沒關係，程式會在背景打開。</p></details>
     <details><summary>測試 AI 失敗、本地模型連不到</summary><p>程式會自動打開 Ollama；如果還是不行，請手動打開 Ollama，並確認 ② 的模型名稱有下載過（點「下載本地模型」）。第一次載入模型可能要 1～2 分鐘。</p></details>
@@ -117,6 +128,7 @@
   <section>
     <h2><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>build-4</b>（2026-12-18，v1.2.0）：⑨ 新增<b>☁️ 備份到 Google 雲端／從 Google 雲端還原</b>（自動找到 Google 雲端硬碟資料夾），可勾選儲存時自動備份；設定檔<b>與手機版共用</b>，手機版 v1.9.0 起在 ⑨ 選同一個檔案就能同步。備份不含 Gemini Key。</li>
       <li><b>build-3</b>（2026-12-18，v1.1.0）：新增<b>設定視窗</b>，版面比照手機版（①～⑨ 卡片、深色主題）；「測試 AI」改在背景執行不會卡住；Ollama 沒開會自動打開；監看程式只會開一個。</li>
       <li><b>build-2</b>（2026-12-18）：新增<b>關鍵字自動回</b>（免 AI）、<b>等客人打完再回</b>（停 10 秒才回）、<b>缺資料提醒</b>（叫修／詢價缺地區、台數、問題、時間時請客人補）；本地模型啟動先載入，每則約 1～2 秒；回覆一律轉繁體；LINE 收在小圖示時自動在背景打開。</li>
       <li><b>build-1</b>（2026-12-18）：第一版。讀 LINE 電腦版聊天列表與對話、擬稿／全自動送出、送完切回原視窗、本地模型或 Gemini、轉真人＋安靜期、回覆安全檢查、每人次數上限。</li>
