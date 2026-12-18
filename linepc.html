@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINE AI 回覆 電腦版｜Windows 讀 LINE 電腦版訊息，用本地 AI 擬稿回覆 教學與下載</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--bg:#f6f8f6;--ink:#15332e;--brand:#143e39;--brand2:#1c5a4f;--mint:#bff0ce;--line:#d4ded6;--soft:#eef3ee;--warn:#8a5a00;--warnbg:#fff6e2;--blue:#1c4e8a;--bluebg:#e8f0fb;--red:#9a2b2b;--redbg:#fbecec}
+  body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.75 "Noto Sans TC",system-ui,-apple-system,sans-serif}
+  a{color:var(--brand2)}
+  header{background:var(--brand);color:#fff;border-bottom:6px solid var(--mint)}
+  .wrap{max-width:820px;margin:auto;padding:26px 22px}
+  header .wrap{padding:44px 22px}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.08em;color:#bdeccc;border:1px solid #2d6a5d;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:clamp(30px,6.5vw,48px);line-height:1.12;margin:.1em 0 .3em}
+  header p{color:#dcebe0;margin:.4em 0 1.4em}
+  .cta{display:inline-block;background:var(--mint);color:#0f2f29;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:10px;font-size:18px}
+  .cta:hover{background:#a6e6ba}
+  .cta small{display:block;font-weight:400;font-size:12px;color:#2b5a4f}
+  section{border-bottom:1px solid var(--line);padding:10px 0 26px}
+  h2{font-size:22px;margin:1.3em 0 .4em;display:flex;align-items:center;gap:10px}
+  h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:15px;display:grid;place-items:center}
+  ol,ul{padding-left:1.4em}
+  li{margin:.5em 0}
+  code{background:var(--soft);padding:2px 7px;border-radius:5px;font-size:13.5px;border:1px solid var(--line);word-break:break-all}
+  .note{background:var(--warnbg);border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .note b{color:var(--warn)}
+  .tip{background:var(--bluebg);border:1px solid #bcd4f2;border-left:4px solid #3a7bd5;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .tip b{color:var(--blue)}
+  .danger{background:var(--redbg);border:1px solid #e9b8b8;border-left:4px solid #c0504d;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .danger b{color:var(--red)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  details{border-top:1px solid var(--line);padding:4px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:600;padding:10px 0}
+  footer{color:#5a6b63;font-size:14px;text-align:center;padding:30px 22px 50px}
+  .back{display:inline-block;margin-bottom:10px;color:#bdeccc;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="back" href="index.html">← 回首頁</a>
+    <span class="tag">Windows · 免安裝 · 本地 AI · 不分安卓／iPhone</span>
+    <h1>LINE AI 回覆 電腦版</h1>
+    <p>開著 LINE 電腦版，有人傳訊息來，AI 幾秒內幫你擬好回覆、放進那個聊天室的輸入框，你看過按 Enter 就送出。預設用<b>電腦上的本地模型</b>：免費、不用 Key、訊息不會傳出電腦。手機是 iPhone 也能用。</p>
+    <a class="cta" href="https://github.com/steve19860004/line-pc-reply/releases/latest/download/LINE-AI-PC.zip" download>下載 ZIP ↓<small>LINE-AI-PC.zip（永遠指向最新版）</small></a>
+    <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/line-pc-reply/releases/latest" style="color:var(--mint)">版本說明與歷史版本 →</a>　<a href="lineai.html" style="color:var(--mint)">手機版（Android）→</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="n">★</span>運作方式</h2>
+    <ol>
+      <li>用 Windows 內建的「無障礙自動化」讀 LINE 電腦版的聊天列表，發現一對一聊天有新訊息。</li>
+      <li>等客人停止打字 10 秒，把連續幾句一起交給 AI（本地模型或 Gemini），照你設定的口氣擬一句回覆。</li>
+      <li><b>擬稿模式</b>（預設）：回覆放進輸入框、右下角跳通知，你看過按 Enter 才送出。<b>全自動模式</b>：直接送出。</li>
+    </ol>
+    <div class="tip"><b>不動滑鼠、不搶畫面：</b>程式在背景填字、送出，處理完會把你原本在用的視窗切回前面。你正在用 LINE 時它不插手。</div>
+    <div class="danger"><b>重要：</b>這是模擬人操作官方 LINE 電腦版，不破解 LINE、不需要你的帳號密碼。但個人帳號自動代回仍可能違反 LINE 服務條款，<b>建議用擬稿模式</b>。打開聊天室時 LINE 會把訊息標成已讀。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">1</span>安裝與設定</h2>
+    <ol>
+      <li>安裝並登入 <a href="https://line.me/">LINE 電腦版</a>（Windows）。</li>
+      <li>安裝 <a href="https://ollama.com/">Ollama</a>（本地 AI，免費）。不想用本地 AI 的話可以跳過，改用 Gemini。</li>
+      <li>下載上方 <b>LINE-AI-PC.zip</b>，解壓縮到桌面。</li>
+      <li>第一次使用：點兩下「<b>下載本地模型.bat</b>」（qwen2.5:7b，約 4.7 GB，下載一次就好）。</li>
+      <li>點兩下「<b>LINE AI 回覆.bat</b>」，會打開設定視窗（版面跟手機版一樣：①～⑨ 卡片）。</li>
+      <li>在 ⑥ 總開關按「<b>▶ 開始監看</b>」，就完成了。</li>
+    </ol>
+    <div class="note"><b>第一次執行</b>如果跳出藍色的「Windows 已保護您的電腦」，按「其他資訊」→「仍要執行」。</div>
+    <div class="tip"><b>建議顯卡：</b>本地模型用 NVIDIA 顯卡（例如 RTX 4060）每則回覆約 1～2 秒；沒有獨立顯卡也能跑，但會比較慢。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>設定視窗說明</h2>
+    <table>
+      <tr><th>卡片</th><th>做什麼</th></tr>
+      <tr><td>① LINE 連線</td><td>顯示有沒有偵測到 LINE；「自我測試」只會在你自己的 Keep 筆記放一句擬稿，不會送出</td></tr>
+      <tr><td>② AI 設定</td><td>本地模型或 Gemini、模型名稱、Key、「測試 AI」</td></tr>
+      <tr><td>③ 回覆範圍</td><td>擬稿／全自動、AI 人設、接案要收集的資料（地區、台數、問題、時間），只回誰、永遠不回誰</td></tr>
+      <tr><td>④ 關鍵字自動回</td><td>固定問題直接回、不用 AI，例如「地址 = 我們在內湖，服務雙北」</td></tr>
+      <tr><td>⑤ 進階</td><td>客人說「真人、殺價、退款…」就不讓 AI 回、通知你，並對他安靜 30 分鐘；回覆提到金額、匯款、連結時改成擬稿；每人次數上限</td></tr>
+      <tr><td>⑥ 總開關</td><td>開始／停止監看。關掉設定視窗不會停止監看</td></tr>
+      <tr><td>⑧ 最近事件</td><td>每則訊息怎麼處理的紀錄</td></tr>
+      <tr><td>⑨ 設定備份</td><td>匯出／匯入設定（不含 Key）</td></tr>
+    </table>
+    <div class="tip"><b>群組、社群一律不回。</b>銀行、商店官方帳號也算一對一聊天，不想被打開的請加到 ③「永遠不回」。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">?</span>疑難排解</h2>
+    <details><summary>顯示「沒有偵測到 LINE 電腦版」</summary><p>先打開並登入 LINE 電腦版。主視窗可以放在其他視窗後面；縮到右下角小圖示也沒關係，程式會在背景打開。</p></details>
+    <details><summary>測試 AI 失敗、本地模型連不到</summary><p>程式會自動打開 Ollama；如果還是不行，請手動打開 Ollama，並確認 ② 的模型名稱有下載過（點「下載本地模型」）。第一次載入模型可能要 1～2 分鐘。</p></details>
+    <details><summary>回覆出現簡體字</summary><p>新版會自動轉成繁體；請下載最新版。</p></details>
+    <details><summary>有訊息但沒有擬稿</summary><p>看 ⑧ 最近事件：可能是群組、在「永遠不回」名單、對方只說「好／謝謝」（AI 判斷不用回），或你當下正在使用 LINE。</p></details>
+  </section>
+
+  <section>
+    <h2><span class="n">♥</span>隱私與授權</h2>
+    <ul>
+      <li>用本地模型時，訊息只在你的電腦處理，不會傳到網路上；用 Gemini 時，訊息會送到 Google 處理。</li>
+      <li>Key 與設定只存在你電腦的「設定.json」。</li>
+      <li>開源 GPLv3：<a href="https://github.com/steve19860004/line-pc-reply">GitHub 原始碼</a>。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">◷</span>更新紀錄</h2>
+    <ul>
+      <li><b>build-3</b>（2026-12-18，v1.1.0）：新增<b>設定視窗</b>，版面比照手機版（①～⑨ 卡片、深色主題）；「測試 AI」改在背景執行不會卡住；Ollama 沒開會自動打開；監看程式只會開一個。</li>
+      <li><b>build-2</b>（2026-12-18）：新增<b>關鍵字自動回</b>（免 AI）、<b>等客人打完再回</b>（停 10 秒才回）、<b>缺資料提醒</b>（叫修／詢價缺地區、台數、問題、時間時請客人補）；本地模型啟動先載入，每則約 1～2 秒；回覆一律轉繁體；LINE 收在小圖示時自動在背景打開。</li>
+      <li><b>build-1</b>（2026-12-18）：第一版。讀 LINE 電腦版聊天列表與對話、擬稿／全自動送出、送完切回原視窗、本地模型或 Gemini、轉真人＋安靜期、回覆安全檢查、每人次數上限。</li>
+    </ul>
+  </section>
+
+</main>
+
+<div style="max-width:780px;margin:10px auto 0;padding:0 22px">
+  <a href="support.html?app=linepc" style="display:block;padding:16px 18px;background:#fff6e2;border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:10px;text-decoration:none;color:#15332e">
+    <b>☕ 支持開發・回報問題</b><br><span style="font-size:14.5px">工具永久免費、不鎖功能。覺得好用歡迎請我喝杯咖啡；遇到問題或想要新功能，也可以從這裡回報 →</span>
+  </a>
+</div>
+
+<footer>
+  LINE AI 回覆 電腦版 · Windows · 開源 GPLv3<br>
+  <a href="https://github.com/steve19860004/line-pc-reply">GitHub 原始碼</a>
+</footer>
+
+</body>
+</html>
