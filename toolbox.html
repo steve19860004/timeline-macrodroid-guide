@@ -65,7 +65,7 @@
     <table>
       <tr><th>分頁</th><th>功能</th><th>需要</th></tr>
       <tr><td>切換器</td><td>懸浮球／側邊欄手勢／桌面捷徑／快捷磁貼，扇形展開最近 App</td><td>懸浮窗、無障礙</td></tr>
-      <tr><td>通訊</td><td><b><a href="#line-notify">LINE 通知延遲修復</a></b>（陸版一步一步引導）、來電暫停音樂、救回收回訊息＋訊息紀錄、通知歷史、<b>通知保活中心</b>（修 FCM／國際 App 通知延遲）</td><td>通知讀取／Shizuku（選配）</td></tr>
+      <tr><td>通訊</td><td><b><a href="#line-notify">LINE 通知延遲修復</a></b>（陸版一步一步引導）、來電暫停音樂、救回收回訊息＋訊息紀錄、通知歷史、<b><a href="#fcm-guard">推播守護（FCM Guard）</a></b>、<b>通知保活中心</b>（修 FCM／國際 App 通知延遲）</td><td>通知讀取／Shizuku（選配）</td></tr>
       <tr><td>系統</td><td>App 管理（凍結／移除／斷網／背景）、靜默安裝 APK、APK 匯出備份、私人 DNS 擋廣告、動畫速度</td><td>Shizuku／寫入安全設定</td></tr>
       <tr><td>螢幕</td><td>強制全 App 分割畫面／小窗、全域強制深色、音量增大器（最高 +15dB，音量鍵自動增大）</td><td>Shizuku／無障礙</td></tr>
       <tr><td>互動</td><td>陸版語音助理攔截改叫 Gemini、<b>Google 地圖麥克風修復（一鍵引導）</b>、穿透式捲動翻譯、畫圈搜尋、輸入法管理、雙擊電源鍵開相機</td><td>無障礙／Shizuku</td></tr>
@@ -80,6 +80,7 @@
     <p style="font-size:14px;color:#5a6b63">每次改版都會記在這裡。版本號對應 GitHub Release 的 build 編號，<a href="https://github.com/steve19860004/android-enhancer-tw/releases">完整歷史在 Releases</a>。</p>
     <table>
       <tr><th>日期</th><th>版本</th><th>更新內容</th></tr>
+      <tr><td>2026-12-22</td><td>build-27</td><td>「通訊」新增<b><a href="#fcm-guard">推播守護（FCM Guard，測試中）</a></b>（v1.3.0，依網友 cychu 建議）：每 15／30／60 分鐘檢查 Google Play 服務並送推播心跳；有 Shizuku 時自動補回電池白名單與小米「不限制名單」、救回被系統停止的 Play 服務。預設關閉</td></tr>
       <tr><td>2026-12-04</td><td>build-26</td><td>「通訊」新增<b><a href="#line-notify">LINE 通知延遲修復</a></b>（v1.2.0）：自動檢查 Google 服務／通知權限／白名單、Shizuku 一鍵修、直達各廠牌自啟動與耗電設定頁、FCM 推播測試、一鍵分享修法；沒有 Shizuku 也能照步驟做</td></tr>
       <tr><td>2026-12-01</td><td>build-25</td><td>「⚙ 設定」新增<b>支持開發・回報問題</b>：一鍵贊助、回報 bug、提功能建議（GitHub 回報表單已附機型／版本欄位）</td></tr>
       <tr><td>2026-11-27</td><td>build-24</td><td><b>資安強化</b>：簽署金鑰改用私有新金鑰、移出公開儲存庫。<b>因簽章變更，請先移除舊版再重裝</b>（設定會重置）</td></tr>
@@ -133,6 +134,25 @@
     <p><b>不想裝 App、只想手動設？</b>照上面 ①③④⑤⑥⑦ 自己到設定裡找即可；會用 ADB 的可以再加白名單（一樣免 Root）：</p>
     <p><code>adb shell dumpsys deviceidle whitelist +jp.naver.line.android</code><br><code>adb shell dumpsys deviceidle whitelist +com.google.android.gms</code></p>
     <div class="note"><b>老實說：</b>陸版的後台管理是系統層級的，做完能大幅改善，但沒辦法保證 100% 即時。FB、WhatsApp 等其他 App 也慢，用同一頁下面的「通知保活中心」。</div>
+  </section>
+
+  <section id="fcm-guard">
+    <h2><span class="n">♥</span>推播守護（FCM Guard，測試中）</h2>
+    <p>陸版系統會把 Google Play 服務凍結或停掉，推播連線一斷，LINE、Gmail 等通知就會延遲。推播守護會定時檢查，並請 Play 服務送一次「心跳」重新連線。<b>預設關閉，不會重啟 Play 服務。</b></p>
+    <ol>
+      <li>打開 App →「<span class="btn">通訊</span>」→「<b>推播守護</b>」→ 打開開關，間隔建議 30 分鐘。</li>
+      <li>按「<b>百寶箱和 Play 服務：允許自啟動</b>」，把百寶箱和 Google Play 服務都打開。</li>
+      <li>按「<b>百寶箱：耗電設無限制</b>」，守護才不會自己先被系統關掉。</li>
+      <li>按「<b>推播診斷</b>」，看到 <b>Connected</b> 就是推播連上了。</li>
+    </ol>
+    <table>
+      <tr><th>功能</th><th>免 Shizuku</th><th>有 Shizuku</th></tr>
+      <tr><td>定時喚醒 Play 服務＋送心跳</td><td>✓</td><td>✓</td></tr>
+      <tr><td>補回電池白名單</td><td>—</td><td>✓</td></tr>
+      <tr><td>小米：補回「不限制名單」</td><td>—（可另外安裝 FCM Guard）</td><td>✓</td></tr>
+      <tr><td>救回被系統停止的 Play 服務</td><td>會嘗試，不保證</td><td>✓（視系統版本）</td></tr>
+    </table>
+    <div class="note"><b>老實說：</b>心跳不是 Google 公開的功能，效果會因手機和 Play 服務版本而不同；熄屏時檢查時間也可能延後。這是測試中的功能，歡迎回報機型和結果。</div>
   </section>
 
   <section>
