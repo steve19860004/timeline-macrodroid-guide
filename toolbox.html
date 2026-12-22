@@ -58,13 +58,14 @@
 
 <main class="wrap">
   <section id="smart-compat">
-    <h2>智慧相容模式 <small>v1.4.0 起</small></h2>
-    <p>玩遊戲或看影片時不想讓工具列擋住畫面？在第 4 頁開啟「自動管理百寶箱浮窗」，授予百寶箱無障礙權限，再選擇要套用的 App。這項功能不需要 Shizuku。</p>
-    <p>切換到指定 App 時，百寶箱會收起懸浮球、側欄與點擊面板，並停止點擊。離開後，仍在執行的服務會恢復面板。為避免誤觸，點擊腳本需手動重新啟動。</p>
-    <p>最近 8 筆切換紀錄只保留在手機上，可隨時清除。此功能不改動系統安全設定。</p>
+    <h2>智慧相容模式 <small>v1.5.0</small></h2>
+    <p>打字時浮球擋住按鍵？啟用百寶箱無障礙服務後，系統回報螢幕鍵盤或子母畫面出現時，百寶箱會自動收起懸浮球、側欄和點擊面板。兩者都消失後，仍在執行的服務會恢復面板。點擊腳本會停止，需手動重新啟動。</p>
+    <p>不用逐一挑選 App。百寶箱會在手機上掃描可啟動的 App，新安裝的 App 也會在使用時自動辨識。若先前關閉過「自動管理百寶箱浮窗」，請在第 4 頁重新開啟。</p>
+    <p>想在特定 App 保留浮窗，可加入「排除 App」。排除優先於自動偵測與「一律收起」。舊版指定清單會保留在「一律收起」，只想沿用舊規則可關閉「自動偵測鍵盤與子母畫面」。</p>
+    <p>最近 8 筆切換紀錄只保留在手機上，可隨時清除。此功能不需要 Shizuku，不改動系統安全設定。</p>
   </section>
 
-  <div class="note"><b>從 v1.3.0（build-27）更新</b>　下載 <a href="https://github.com/steve19860004/android-enhancer-tw/releases/download/build-28/AndroidEnhancerTW.apk">v1.4.0 正式版 APK</a> 後直接安裝，選擇「更新」即可保留設定。獨立的「百寶箱相容測試版」與正式版分開安裝，設定不會自動搬移。若使用 build-24 以前的舊簽章版本，請先備份設定。</div>
+  <div class="note"><b>從 v1.4.0（build-28）更新</b>　下載 <a href="https://github.com/steve19860004/android-enhancer-tw/releases/download/build-29/AndroidEnhancerTW.apk">v1.5.0 正式版 APK</a> 後直接安裝，選擇「更新」即可保留設定。獨立的「百寶箱相容測試版」與正式版分開安裝，設定不會自動搬移。若使用 build-24 以前的舊簽章版本，請先備份設定。</div>
 
   <section>
     <h2><span class="n">★</span>功能一覽</h2>
@@ -86,6 +87,7 @@
     <p style="font-size:14px;color:#5a6b63">每次改版都會記在這裡。版本號對應 GitHub Release 的 build 編號，<a href="https://github.com/steve19860004/android-enhancer-tw/releases">完整歷史在 Releases</a>。</p>
     <table>
       <tr><th>日期</th><th>版本</th><th>更新內容</th></tr>
+      <tr><td>2026-12-22</td><td>build-29</td><td>v1.5.0 <a href="#smart-compat">智慧相容模式</a>自動偵測螢幕鍵盤與子母畫面，新增排除清單，保留原有設定。</td></tr>
       <tr><td>2026-12-22</td><td>build-28</td><td>v1.4.0 新增<a href="#smart-compat">智慧相容模式</a>。切換到指定 App 時自動收起浮窗、停止點擊，離開後恢復面板。</td></tr>
       <tr><td>2026-12-22</td><td>build-27</td><td>「通訊」新增<b><a href="#fcm-guard">推播守護（FCM Guard，測試中）</a></b>（v1.3.0，依網友 cychu 建議）：每 15／30／60 分鐘檢查 Google Play 服務並送推播心跳；有 Shizuku 時自動補回電池白名單與小米「不限制名單」、救回被系統停止的 Play 服務。預設關閉</td></tr>
       <tr><td>2026-12-04</td><td>build-26</td><td>「通訊」新增<b><a href="#line-notify">LINE 通知延遲修復</a></b>（v1.2.0）：自動檢查 Google 服務／通知權限／白名單、Shizuku 一鍵修、直達各廠牌自啟動與耗電設定頁、FCM 推播測試、一鍵分享修法；沒有 Shizuku 也能照步驟做</td></tr>
