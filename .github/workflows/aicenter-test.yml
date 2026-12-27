@@ -30,6 +30,7 @@ jobs:
           def api(p,d=None): return json.loads(urllib.request.urlopen(urllib.request.Request(B+p,None if d is None else json.dumps(d).encode(),H),timeout=90).read())
           h=api('/api/home'); print(h['version'],h['settings']['use_muse'],h['settings']['open_apps'],h['sign'])
           c=api('/api/check'); print(c)
+          assert h['version']=='1.6.0' and h['settings']['check_update'] and not h['settings']['save_chatgpt'] and 'update' in h
           print(api('/api/settings',{'about':'國小老師'})['settings']['about'])
           j=api('/api/ask',{'q':'冷氣濾網多久洗一次？','mode':'auto','picks':[]})
           for _ in range(60):
