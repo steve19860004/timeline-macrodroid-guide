@@ -78,6 +78,18 @@
   </section>
 
   <section>
+    <h2><span class="n">★</span>最簡單的裝法：跟著設定精靈做</h2>
+    <p>0.4.1 起，第一次打開平板工作台會<b>一步一步帶你設定</b>，從安裝 Shizuku Next 到打開手勢，共 7 步。每做完一步回到 App，它會自動檢查，再帶你做下一步。</p>
+    <ol>
+      <li>用<b>平板的瀏覽器</b>打開這一頁，按最上面的「下載 APK」並安裝。</li>
+      <li>打開平板工作台，照畫面上的按鈕做。</li>
+    </ol>
+    <figure class="big"><img src="workbench-img/wizard.jpg" width="1600" height="1000" alt="設定精靈：啟動 Shizuku 的步驟" loading="lazy"><figcaption>最多人卡住的是配對碼：它是填在<b>通知</b>裡，不會跳出輸入框</figcaption></figure>
+    <div class="tip"><b>已經在用的人：</b>直接覆蓋安裝，設定會保留，不會再跑一次精靈。之後如果哪裡壞了，設定頁最上面會出現「一步一步帶你設定」。</div>
+    <p>下面第 1、2 節是同樣的步驟，寫得更詳細，卡住時再看。</p>
+  </section>
+
+  <section>
     <h2><span class="n">1</span>先裝 Shizuku Next（免電腦）</h2>
     <p>Shizuku 是讓 App 不用 root 也能做到「移動其他 App 視窗」的工具。建議用 <a href="https://github.com/rushiranpise/Shizuku-Next/releases/latest">Shizuku Next</a>，它可以開機自動啟動，下載時選檔名<b>沒有 debug</b> 的 APK。</p>
     <ol>
@@ -85,7 +97,8 @@
       <li>先連上 <b>Wi-Fi</b>。</li>
       <li>打開平板的「開發人員選項」：到「設定 → 關於平板電腦」，連點 7 下版本號。</li>
       <li>在開發人員選項裡，打開「<b>USB 偵錯</b>」和「<b>無線偵錯</b>」。</li>
-      <li>打開 Shizuku Next，選「<b>透過無線偵錯啟動</b>」→「配對」，照畫面說明輸入配對碼。它需要通知權限，請按允許。</li>
+      <li>打開 Shizuku Next，選「<b>透過無線偵錯啟動</b>」→「配對」。它需要通知權限，請按允許。</li>
+      <li>到「無線偵錯 → <b>使用配對碼配對裝置</b>」，讓 6 位數字留在畫面上，再從上面拉下<b>通知</b>，在 Shizuku 的通知按「輸入配對碼」填進去。</li>
       <li>配對好以後按「<b>啟動</b>」。</li>
       <li>到 Shizuku Next 的設定，打開「<b>開機時啟動</b>」。</li>
     </ol>
@@ -97,7 +110,7 @@
     <ol>
       <li>用<b>平板的瀏覽器</b>打開這一頁，按最上面的「下載 APK」。</li>
       <li>下載完點開安裝。跳出「不允許安裝未知應用程式」時，按「設定」允許這個瀏覽器，再回來安裝。</li>
-      <li>打開 App，從上到下把三項開好：<b>Shizuku 授權 → 懸浮窗權限 → 啟用工作台</b>。</li>
+      <li>打開 App，照精靈做完剩下的：<b>Shizuku 授權 → 懸浮窗權限 → 啟用工作台</b>。</li>
       <li>右下角出現一條小圓弧，就可以離開 App 開始用了。</li>
     </ol>
     <figure class="big"><img src="workbench-img/settings.jpg" width="1600" height="1000" alt="平板工作台設定頁" loading="lazy"><figcaption>前三項都開好就能用</figcaption></figure>
@@ -112,6 +125,7 @@
       <tr><td>換位</td><td>點一下小窗，它就變成主視窗</td></tr>
       <tr><td>加 App</td><td>點「＋」，可以打字搜尋</td></tr>
       <tr><td>調整大小</td><td>拖主視窗和小窗中間那條線，點兩下恢復</td></tr>
+      <tr><td>看放不下的小窗</td><td>小窗拉大後，順著那一排滑（在左邊就上下滑，在上面就左右滑）</td></tr>
       <tr><td>小窗播放、暫停</td><td>點小窗右下角的按鈕，不用換位</td></tr>
       <tr><td>放大操作</td><td>長按小窗 →「放大操作」，用完點外面就縮回去</td></tr>
       <tr><td>移除小窗</td><td>把小窗往左滑</td></tr>
@@ -119,6 +133,7 @@
       <tr><td>小窗改放上面</td><td>點主視窗上方的「•••」→「小窗改放上面」</td></tr>
       <tr><td>回到全螢幕</td><td>從主視窗右下角往外滑</td></tr>
     </table>
+    <figure class="big"><img src="workbench-img/resize.jpg" width="1600" height="1000" alt="小窗拉大後的樣子" loading="lazy"><figcaption>拖中間那條線，小窗就能拉大。0.4.1 起，開滿 4 個也可以拉大</figcaption></figure>
     <figure class="big"><img src="workbench-img/search.jpg" width="1600" height="1000" alt="加入 App 時打字搜尋" loading="lazy"><figcaption>點「＋」加 App，上面可以直接打字搜尋</figcaption></figure>
   </section>
 
@@ -170,8 +185,12 @@
       <p>銀行、Netflix 這類禁止截圖的 App 可能會這樣。這是 App 自己的保護，沒辦法處理，請用全螢幕開。</p></details>
     <details><summary>在「設定」或「檔案」裡滑不出來</summary>
       <p>這兩個 App 會藏起一般的懸浮窗。打開平板工作台，把「<b>「設定」「檔案」裡也能滑</b>」打開就可以。它是用無障礙服務放那個小圓弧，不會讀取畫面內容。有些銀行 App 看到無障礙服務會跳警告，遇到時把這個開關關掉就好。</p></details>
-    <details><summary>小窗拉不大</summary>
-      <p>小窗要全部放得下，所以越多就只能越小。開 4 個時幾乎就是預設大小；想放大，先移除一兩個小窗。</p></details>
+    <details><summary>小窗拉大後，有幾個不見了</summary>
+      <p>沒有不見，只是一排放不下。順著那一排滑就看得到；點兩下中間那條線，會恢復成全部看得到的大小。</p></details>
+    <details><summary>會不會很耗電、很燙？</summary>
+      <p>同時開著好幾個 App，一定比只開一個耗電。0.4.1 起，工作台開著時會先把螢幕降到 60Hz，離開就恢復。想要更順，點「•••」把「<b>省電（畫面 60Hz）</b>」關掉；平板螢幕本來就是 60Hz 的話，不會有這個選項。用不到的小窗左滑移除，也會省一些。</p></details>
+    <details><summary>跳出「平板工作台沒有回應」</summary>
+      <p>先按「等待」。之後打開平板工作台，點「<b>影片自己停掉，或跳出「沒有回應」？</b>」，它會複製當時卡在哪裡的紀錄，再用下面的回報貼給我。紀錄只留在你的平板，不會自己送出。</p></details>
     <details><summary>小窗沒有播放按鈕</summary>
       <p>要 App 有把播放狀態告訴系統才會出現。如果鎖定畫面或通知列也看不到它的播放控制，這裡就不會有按鈕。</p></details>
     <details><summary>換位之後鍵盤要等一下才出來</summary>
@@ -179,7 +198,7 @@
     <details><summary>可以在視窗之間拖拉圖片或文字嗎？</summary>
       <p>不能直接拖。請先複製，再把跳出來的黃色標籤拖過去，做法在上面第 5 節。</p></details>
     <details><summary>影片自己停掉</summary>
-      <p>先打開「可以同時播放」。還是會停的話，馬上打開平板工作台，點「<b>影片自己停掉？</b>」複製紀錄，再用下面的回報把它貼給我。</p></details>
+      <p>先打開「可以同時播放」。還是會停的話，馬上打開平板工作台，點「<b>影片自己停掉，或跳出「沒有回應」？</b>」複製紀錄，再用下面的回報把它貼給我。</p></details>
     <details><summary>手機可以用嗎？</summary>
       <p>這支是照平板的大螢幕設計的，手機上我沒有試過。</p></details>
     <details><summary>一定要用 Shizuku Next 嗎？</summary>
@@ -200,6 +219,7 @@
   <section>
     <h2 id="log"><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>v0.4.1（build-11）</b>（2026-12-27）：新增<b>第一次設定精靈</b>，一步一步帶你做；<b>開滿 4 個小窗也能拉大</b>；減少背景工作，新增<b>省電（60Hz）</b>；減少進出工作台時卡住的情況，並會記下卡在哪裡，方便回報。</li>
       <li><b>v0.4.0（build-10）</b>（2026-12-27）：可以<b>拖動調整大小</b>；小窗直接<b>播放／暫停</b>；小窗<b>放大操作</b>不用換位；「設定」「檔案」裡也能滑；<b>跨視窗貼上</b>；加上支持開發與回報入口。</li>
       <li><b>v0.3.0（build-8）</b>（2026-12-27）：新增<b>工作組</b>，可以放到桌面；重開機後手勢自動恢復，Shizuku 沒啟動會通知；改用 Shizuku Next；改成正式簽章，之後可以直接覆蓋更新。</li>
       <li><b>v0.2.2</b>（2026-12-26）：修正換位後點輸入框鍵盤常常不出來；新增「可以同時播放」；快速外滑也能退出。</li>
