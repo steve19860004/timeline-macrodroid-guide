@@ -6,7 +6,7 @@
 <title>即時繁中字幕｜任何影片自動上台灣繁體中文字幕・Android／Windows・免費</title>
 <meta property="og:image" content="https://steve19860004.github.io/timeline-macrodroid-guide/subtitle-img/cover.jpg">
 <meta property="og:title" content="即時繁中字幕｜任何影片自動上台灣繁體字幕">
-<meta name="description" content="Android 免 Root App＋Windows 電腦版：任何影片自動上台灣繁體中文字幕，支援 20 多種語言、可讀影片原字幕翻譯，免費不限次數、本機辨識不上傳。">
+<meta name="description" content="Android 免 Root App＋Windows 電腦版：任何影片自動上台灣繁體中文字幕，支援 20 多種語言、可讀影片原字幕翻譯，免費不限次數、本機辨識不上傳。電腦版還能用自己的顯示卡跑 AI，邊看邊整理重點、即時查證。">
 <style>
   *{box-sizing:border-box}
   :root{--bg:#f6f8f6;--ink:#15332e;--brand:#143e39;--brand2:#1c5a4f;--mint:#bff0ce;--line:#d4ded6;--soft:#eef3ee;--warn:#8a5a00;--warnbg:#fff6e2;--blue:#1c4e8a;--bluebg:#e8f0fb;--red:#9a2b2b;--redbg:#fbecec}
@@ -90,16 +90,17 @@
     </div>
     <div class="feat">
       <div><b>🇹🇼 台灣繁體＋台灣用語</b><span>不只把簡體字轉成繁體，用詞也會換成台灣習慣的說法。「视频」會變「影片」、「软件」會變「軟體」。</span></div>
-      <div><b>🆓 免費、不限次數</b><span>辨識和翻譯都在手機上跑，不用帳號、不用 API Key，看再久都不用錢。</span></div>
+      <div><b>🆓 免費、不限次數</b><span>辨識和翻譯都在自己的手機或電腦上跑，不用帳號、不用 API Key，看再久都不用錢。</span></div>
       <div><b>📱 任何 App 都能用</b><span>YouTube、Twitch、瀏覽器、FB、IG、抖音…只要有聲音就能上字幕。</span></div>
       <div><b>🌏 20 多種語言</b><span>中英日韓粵自動判斷；法、德、西、俄、越、泰、印尼…也能翻，還有「自動偵測（全部語言）」。短劇、抖音直接轉繁體字幕。</span></div>
       <div><b>🔍 讀畫面字幕</b><span>影片本身有字幕（YouTube CC、遊戲對話）時，直接讀字幕文字再翻成繁中，講話再快也不怕。</span></div>
       <div><b>✨ Gemini 輔助翻譯（選用）</b><span>辨識照樣在本機、只把一句文字送 Gemini 翻譯，直播口語也翻得通順；額度很省，用完自動改回本機翻譯。</span></div>
       <div><b>🎯 只聽指定 App</b><span>邊聽音樂邊看影集？可以選只翻某一個 App 的聲音，其他聲音不會混進來。</span></div>
-      <div><b>⚡ 邊講邊出字</b><span>講話中每 0.6 秒更新字幕，講完自動修正成更準的版本。</span></div>
+      <div><b>⚡ 邊講邊出字</b><span>不用等整句講完就先出字幕，講完再自動修正成更準的版本。</span></div>
       <div><b>👆 懸浮按鈕一鍵開關</b><span>畫面邊上的「字」按鈕，在任何 App 點一下就開／關，不用回 App。</span></div>
       <div><b>📄 字幕紀錄可匯出</b><span>自動記下每一句原文＋繁中，可存成 TXT 或 SRT 字幕檔，分享到 LINE、雲端；還能一鍵請 AI 整理成重點摘要。</span></div>
       <div><b>🔎 聽到就能查證</b><span>影片講了一個數字或說法，不確定真假？按「查證」挑那一句，直接用 Google 查。也能搜尋以前看過的影片講過什麼。</span></div>
+      <div><b>🤖 AI 整理重點（電腦版，選用）</b><span>有獨立顯示卡的電腦，可以邊看邊整理重點、自動查證，看完再給一份總結。AI 在自己電腦上跑，免費；只有查證會送出搜尋關鍵字。<a href="#pc-ai">看怎麼開 →</a></span></div>
     </div>
     <table>
       <tr><th></th><th>即時繁中字幕</th><th>手機內建 AI 字幕（一般情況）</th></tr>
@@ -134,7 +135,7 @@
       <li>模型放在 <code>%LOCALAPPDATA%\LiveSubtitlePC\models</code>，不用了可以在 ② 按「<b>刪除模型</b>」清乾淨。</li>
       <li>翻譯模型 NLLB-200 為 CC-BY-NC 授權，<b>限非商業使用</b>。<a href="https://github.com/steve19860004/live-subtitle-pc">原始碼</a></li>
     </ul>
-    <h3>🆕 AI 加強（選用，v1.9.0 起）</h3>
+    <h3 id="pc-ai">🆕 AI 加強（選用，v1.9.0 起）</h3>
     <p>電腦有 NVIDIA 或 AMD 獨立顯示卡（建議 8GB 以上）的話，可以在 ⑤ 打開。AI 在<b>自己的電腦</b>上跑，免費、不上傳。沒有顯示卡不用理它，一般字幕照常使用；電腦跑不動時會自動停用。</p>
     <ul>
       <li><b>AI 潤稿翻譯</b>：看前後文重翻整句，外語影片通順很多。</li>
@@ -142,6 +143,10 @@
       <li><b>即時查證</b>：自動上網查重點說的對不對並附來源，查不到就說查不到。只送出搜尋關鍵字。</li>
       <li><b>AI 整場總結</b>：看完後在 ⑥ 選一份紀錄，挑出最重要的幾件事，附時間和原話。</li>
     </ul>
+    <div class="shots" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start">
+      <figure><img src="subtitle-img/pc-box.jpg" alt="AI 重點小框：顯示重點、查證結果與來源、真誠度" loading="lazy"><figcaption>看影片時的重點小框，可以拖到旁邊（內容為示意）</figcaption></figure>
+      <figure><img src="subtitle-img/pc-ai.jpg" alt="電腦版設定 ⑤ AI 加強" loading="lazy"><figcaption>設定裡的 ⑤ AI 加強：勾選想要的功能，照畫面安裝</figcaption></figure>
+    </div>
     <ol>
       <li>在 ⑤ 勾選想要的功能，按「<b>安裝 Ollama</b>」到官網下載安裝（免費）。</li>
       <li>回到程式按「<b>重新檢查</b>」，選模型後按「<b>下載這個模型</b>」。推薦的約 6.2GB；顯示卡較小可選約 3.4GB 的，準確度較低。</li>
