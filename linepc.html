@@ -31,6 +31,7 @@
   .danger{background:var(--redbg);border:1px solid #e9b8b8;border-left:4px solid #c0504d;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
   .danger b{color:var(--red)}
   table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  .cmp table{table-layout:fixed}.cmp th:first-child,.cmp td:first-child{white-space:normal;width:26%}
   th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
   th{background:var(--soft)}
   td:first-child{white-space:nowrap;font-weight:600}
@@ -46,15 +47,35 @@
 <header>
   <div class="wrap">
     <a class="back" href="index.html">← 回首頁</a>
-    <span class="tag">Windows · 免安裝 · 本地 AI · 不分安卓／iPhone</span>
+    <span class="tag">建議主力 · Windows · 免安裝 · 本地 AI · 不分安卓／iPhone</span>
     <h1>LINE AI 回覆 電腦版</h1>
-    <p>開著 LINE 電腦版，有人傳訊息來，AI 幾秒內幫你擬好回覆、放進那個聊天室的輸入框，你看過按 Enter 就送出。預設用<b>電腦上的本地模型</b>：免費、不用 Key、訊息不會傳出電腦。手機是 iPhone 也能用。</p>
+    <p>開著 LINE 電腦版，有人傳訊息來，AI 幾秒內幫你擬好回覆、放進那個聊天室的輸入框，你看過按 Enter 就送出。預設用<b>電腦上的本地模型</b>：免費、不用 Key、訊息不會傳出電腦。手機是 iPhone 也能用。<b>有 Windows 電腦的話，建議以電腦版為主、手機版補位。</b></p>
     <a class="cta" href="https://github.com/steve19860004/line-pc-reply/releases/latest/download/LINE-AI-PC.zip" download>下載 ZIP ↓<small>LINE-AI-PC.zip（永遠指向最新版）</small></a>
     <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/line-pc-reply/releases/latest" style="color:var(--mint)">版本說明與歷史版本 →</a>　<a href="lineai.html" style="color:var(--mint)">手機版（Android）→</a></p>
   </div>
 </header>
 
 <main class="wrap">
+
+  <section>
+    <h2><span class="n">★</span>該裝哪一個？電腦版為主，手機版為輔</h2>
+    <ul>
+      <li><b>有常開的 Windows 電腦：</b>先裝電腦版。它讀得到完整對話，能照以前聊過的內容來回。</li>
+      <li><b>再加一支 Android 手機：</b>裝<a href="lineai.html">手機版</a>補位，電腦關機或沒回成時由手機接手。兩邊登入同一個 Google 帳號就會分工。</li>
+      <li><b>沒有電腦，或常在外面、電腦不開：</b>單獨用手機版也可以，要參考舊對話就匯入 LINE 聊天記錄。</li>
+    </ul>
+    <div class="cmp"><table>
+      <tr><th>功能</th><th>電腦版（主）</th><th>手機版（輔）</th></tr>
+      <tr><td>讀以前的對話</td><td><b>自動往回讀</b>，按一下就讀，每人最多約 300 則</td><td>不能自動讀，只能匯入 LINE 聊天記錄檔</td></tr>
+      <tr><td>你自己手打的回覆</td><td>看得到，AI 會一起參考</td><td>看不到（只讀得到通知）</td></tr>
+      <tr><td>送出前再確認</td><td>會再看一次對話，已經有人回就不送</td><td>看不到對話，靠電腦版留下的記號判斷</td></tr>
+      <tr><td>本地 AI</td><td>用顯示卡跑，快，可選的模型多</td><td>可以，但比較慢、吃記憶體</td></tr>
+      <tr><td>電腦關機時</td><td>不能回</td><td><b>由手機補位</b></td></tr>
+      <tr><td>已讀</td><td>打開對話就會變已讀</td><td>用通知回覆，不用打開對話</td></tr>
+      <tr><td>待回清單、每日早晨摘要</td><td>沒有</td><td><b>有</b></td></tr>
+      <tr><td>需要什麼</td><td>Windows 電腦開著、LINE 電腦版登入</td><td>Android 手機（iPhone 不行）</td></tr>
+    </table></div>
+  </section>
 
   <section>
     <h2><span class="n">★</span>運作方式</h2>
@@ -144,6 +165,7 @@
   <section>
     <h2><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>教學更新</b>（2026-12-28）：說明改成電腦版為主、手機版為輔，新增兩版比較表。</li>
       <li><b>build-12</b>（2026-12-28，v1.7.0）：<b>📚 記住每位聯絡人的對話</b>，擬稿時參考相關的舊對話；可一次讀取所有聯絡人，或匯入 LINE 存出的 .txt。</li>
       <li><b>build-11</b>（2026-12-28，v1.6.1）：修正回覆裡的「台」被改成「臺」；決策分流新增<b>「清洗保養」</b>類。</li>
       <li><b>build-10</b>（2026-12-28，v1.6.0）：<b>電腦先回，手機補位</b>；送出前再確認一次對話，已經有人回或視窗換到別人就不送；「全自動送出／擬稿」不再和手機同步；修正雲端同步蓋掉本地模型設定、空名單變成「null」；Gemini 預設改成 gemini-3.5-flash-lite。</li>
