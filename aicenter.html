@@ -69,7 +69,7 @@
     <span class="tag">Windows 電腦版 · 用自己的訂閱 · 免費開源</span>
     <h1>AI 指揮中心</h1>
     <p>問一次，幾家 AI 各自作答、互相挑錯，最後給你一份答案，<b>還會列出誰不同意、不同意什麼</b>，由你拍板。用你已經訂閱的帳號，不用另外付 API 費。</p>
-    <a class="cta" href="download/AI-Command-Center-v1.5.0.zip">下載 v1.5.0（Windows）<small>zip 檔約 100 KB，解壓縮後點「安裝.bat」</small></a>
+    <a class="cta" href="download/AI-Command-Center-v1.6.0.zip">下載 v1.6.0（Windows）<small>zip 檔約 100 KB，解壓縮後點「安裝.bat」</small></a>
     <p style="margin-top:14px"><a href="#install" style="color:#f3c9b1">先看安裝步驟 ↓</a></p>
   </div>
 </header>
@@ -78,7 +78,7 @@
 
   <img class="cover" src="aicenter-img/cover.jpg" alt="AI 指揮中心：問一次，幾家 AI 互相挑錯">
 
-  <div class="note"><b>剛開放下載：</b>第一個公開版。安裝流程在全新的 Windows 上測過，但各家帳號登入後的完整討論，只在我自己的電腦跑過。裝不起來或怪怪的，請截圖<a href="https://github.com/steve19860004/timeline-macrodroid-guide/issues/new">回報給我</a>（要有 GitHub 帳號）。只想用手機的話，可以試 <a href="aitrio.html">三 AI 協同</a>。</div>
+  <div class="note"><b>剛開放下載：</b>安裝流程在全新的 Windows 上測過，但各家帳號登入後的完整討論，只在我自己的電腦跑過。裝不起來或怪怪的，請截圖<a href="https://github.com/steve19860004/timeline-macrodroid-guide/issues/new">回報給我</a>（要有 GitHub 帳號）。只想用手機的話，可以試 <a href="aitrio.html">三 AI 協同</a>。</div>
 
   <section>
     <h2><span class="n">★</span>為什麼要做這個</h2>
@@ -90,7 +90,7 @@
     <h2 id="install"><span class="n">⬇</span>下載和安裝</h2>
     <p>需要 Windows 10 或 11，還有 Claude、ChatGPT、Gemini 其中至少一家的帳號，而且該帳號的方案要能用官方指令版。兩家以上才能互相挑錯。</p>
     <ol>
-      <li><b>下載</b> <a href="download/AI-Command-Center-v1.5.0.zip">AI-Command-Center-v1.5.0.zip</a>。在 zip 上按右鍵 →「內容」，有看到「解除封鎖」就勾起來再按確定。</li>
+      <li><b>下載</b> <a href="download/AI-Command-Center-v1.6.0.zip">AI-Command-Center-v1.6.0.zip</a>。在 zip 上按右鍵 →「內容」，有看到「解除封鎖」就勾起來再按確定。</li>
       <li><b>解壓縮</b>到固定的位置，例如「文件」。之後不要搬走，不然桌面圖示會找不到。</li>
       <li>點兩下<b>「安裝.bat」</b>。電腦沒有 Python 的話會打開下載頁，安裝時一定要勾 <code>Add python.exe to PATH</code>，裝好再點一次「安裝.bat」。</li>
       <li>指揮中心會自己打開。到<b>「成員與設定」</b>，按各家的「安裝」和「登入」。登入在你自己的瀏覽器完成，程式看不到密碼。ChatGPT 要先裝 <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a>。</li>
@@ -99,7 +99,19 @@
     <figure class="big" style="margin-inline:0"><img src="aicenter-img/setup.jpg" alt="第一次使用的設定畫面" loading="lazy"><figcaption>第一次打開的設定畫面，照著 1、2、3 做就好</figcaption></figure>
     <div class="tip"><b>選用：</b>裝 <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a> 和一個模型（約 6 GB），派工前才會先問你條件，也才能用 Muse。建議有 8GB 顯示記憶體的顯示卡；沒有也能用，只是少這兩項。</div>
     <div class="note"><b>Muse 預設是關的：</b>它沒有給程式用的入口，打開後會由本機 AI 動你的滑鼠鍵盤幾秒鐘，不是官方功能，要不要用請自己斟酌。</div>
-    <p><b>更新版本：</b>先在「成員與設定」按「關閉指揮中心」，再把新版解壓縮蓋過舊資料夾，紀錄和設定會留著。<b>移除：</b>關閉後刪掉資料夾和桌面圖示。</p>
+    <p><b>更新版本：</b>有新版時，「問問題」上方會提醒。更新時先在「成員與設定」按「關閉指揮中心」，再把新版解壓縮蓋過舊資料夾，紀錄和設定會留著。<b>移除：</b>關閉後刪掉資料夾和桌面圖示。</p>
+  </section>
+
+  <section>
+    <h2 id="rules"><span class="n">!</span>帳號規定，用之前請先看</h2>
+    <p>這個工具是呼叫各家官方的指令版，由你自己登入，不會拿到你的密碼。但各家對「訂閱帳號搭配別的工具」都有規定，而且會改。以下是 2026-12-28 查到的：</p>
+    <ul>
+      <li><b>Gemini（Antigravity）：</b>官方說明允許別的工具呼叫沒改過的指令版，但不能把它當成單純的模型轉接站，也不能共用或轉賣額度。違反可能會被停用 Antigravity。<a href="https://antigravity.google/docs/faq" target="_blank" rel="noopener">官方說明</a></li>
+      <li><b>Claude：</b>官方沒有禁止你自己登入沒改過的 Claude Code，但也要求做產品的開發者改用 API 金鑰。這類工具算哪一種，官方沒有明講。<a href="https://code.claude.com/docs/en/legal-and-compliance" target="_blank" rel="noopener">官方說明</a></li>
+      <li><b>ChatGPT：</b>我沒有查到針對這種用法的明確說明，請看 OpenAI 的使用條款。</li>
+      <li><b>Muse：</b>沒有官方入口，是用滑鼠代操作，風險最高，所以預設關閉。</li>
+    </ul>
+    <div class="note"><b>請自己確認：</b>我不是律師，也不能保證一定合規。要不要用、帳號風險都請自己評估。不放心哪一家，在「成員與設定」取消它的「上工」就好，其他家照常能用。</div>
   </section>
 
   <section>
@@ -113,6 +125,7 @@
       <div><b>裁判定稿</b>：盡量找沒作答的那一家來整理，不讓它幫自己講話。</div>
       <div><b>驗收</b>：作答前就先訂好「這題怎樣才算答好」，再找另一家逐條對，有一條沒做到就退回修改。真的沒有中立的人選時，答案上面會直接寫出來。</div>
       <div><b>現場確認</b>：AI 驗收通過不等於答案是對的。實際處理完再回來填「對、部分對、不對」和真正原因，慢慢累積出哪一家比較準。</div>
+      <div><b>接著問</b>：看完答案想再問一句，直接在下面打。會帶著上一題的條件和答案一起問，也會先檢查上一題有沒有錯。小問題用快問，條件變了再讓大家討論一次。</div>
     </div>
   </section>
 
@@ -125,17 +138,19 @@
     <figure class="big" style="margin-inline:0"><img src="aicenter-img/shot4.jpg" alt="各家的首選" loading="lazy"><figcaption>④ 各家的首選由程式直接從原文抄，裁判漏不掉；下面可以展開看每一家的原文</figcaption></figure>
   </section>
 
+  <figure class="big" style="margin-inline:0"><img src="aicenter-img/next.jpg" alt="接著問的畫面" loading="lazy"><figcaption>⑤ 答案下面就能接著問，不用整題重打</figcaption></figure>
+
   <section>
     <h2><span class="n">👥</span>誰負責什麼</h2>
     <div class="roles">
       <div class="role r-a"><b>Claude</b><span>主要作答，也負責挑錯或驗收</span></div>
       <div class="role r-g"><b>Gemini</b><span>作答，或在三家討論時當裁判</span></div>
       <div class="role r-m"><b>Muse</b><span>作答。它沒有給程式用的入口，所以由電腦裡的本機 AI 看畫面，幫你把題目打進去</span></div>
-      <div class="role r-c"><b>ChatGPT</b><span>我的額度比較少，平常不派它，重要題目選「全員討論」才加入當裁判</span></div>
+      <div class="role r-c"><b>ChatGPT</b><span>平常跟大家一起討論。額度比較少的人（像我）可以設定成平常不派，選「全員討論」才加入</span></div>
     </div>
     <table>
       <tr><th>模式</th><th>什麼時候用</th></tr>
-      <tr><td>自動判斷</td><td>平常用這個。簡單題一家回答，其他題三家討論</td></tr>
+      <tr><td>自動判斷</td><td>平常用這個。簡單題一家回答，其他題大家討論</td></tr>
       <tr><td>一家回答就好</td><td>單位換算、名詞解釋這類小問題</td></tr>
       <tr><td>一家答、另一家挑錯定稿</td><td>想省額度，又想多一層檢查</td></tr>
       <tr><td>全員討論</td><td>報價、難修的案子、花大錢的決定</td></tr>
@@ -204,6 +219,7 @@
     <ul>
       <li>問題、答案和討論過程都存在自己的電腦，操作畫面也只有這台電腦打得開。</li>
       <li>題目會送到參加討論的 AI 服務，跟你自己直接問它們一樣。客人姓名、電話、地址請不要貼。</li>
+      <li>每天會到這個網站看一次版本號碼，不會送出你的問題和答案，可以關掉。</li>
       <li>AI 只在一個空資料夾裡作答，不會改到電腦裡的其他檔案。</li>
     </ul>
   </section>
@@ -211,6 +227,7 @@
   <section>
     <h2 id="log"><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>v1.6.0</b>（2026-12-28）：新增<b>接著問</b>和<b>新版通知</b>；修正題目很長時 Gemini 會漏看後半段；沒開 Muse 的人預設讓 ChatGPT 一起討論，才會真的互相挑錯；網頁補上各家帳號規定。<b>用 v1.5.0 的請更新，舊版不會自動通知。</b></li>
       <li><b>v1.5.0</b>（2026-12-28）：<b>第一個公開下載版</b>。新增安裝檔和新手步驟；可以填「你是誰」，各家會用你聽得懂的方式回答；沒有本機 AI、只有一家帳號也能用。</li>
       <li><b>v1.4.0</b>（2026-12-28）：新增<b>「電腦使用中」牌子</b>，好幾個 AI 都會動滑鼠時輪流用，不會搶。</li>
       <li><b>v1.3.1</b>（2026-12-27）：作答前先訂標準、驗收逐條對；答案多了「要你決定的事」；新增<b>現場確認和成績單</b>；三家討論時改由答案沒被採用的 Muse 驗收。</li>
