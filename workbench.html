@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平板工作台｜右下角一滑，App 變成會動的小窗（Android 平板、免 root）教學與下載</title>
+<meta name="description" content="在任何 App 裡從右下角往內滑，目前的 App 縮成主視窗，旁邊一排等比例、會動的小窗，點一下就換位。可以存工作組、一按全開。免 root、免費、開源。">
+<meta property="og:title" content="平板工作台｜右下角一滑，App 變成會動的小窗">
+<meta property="og:description" content="點小窗就換位，常用的 App 存成一組、一按全開。Android 平板用，免 root、免費、開源。">
+<meta property="og:image" content="https://steve19860004.github.io/timeline-macrodroid-guide/workbench-img/cover.jpg">
+<style>
+  *{box-sizing:border-box}
+  :root{--bg:#f5f6f4;--ink:#1a252c;--brand:#1c2830;--brand2:#1b5e86;--accent:#fbbf24;--line:#d8dedb;--soft:#e9edea;--warn:#8a5a00;--warnbg:#fff6e2;--blue:#1c4e8a;--bluebg:#e8f0fb;--red:#9a2b2b;--redbg:#fbecec;--mute:#586670}
+  body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.75 "Noto Sans TC",system-ui,-apple-system,sans-serif}
+  a{color:var(--brand2)}
+  header{background:var(--brand);color:#fff;border-bottom:6px solid var(--accent)}
+  .wrap{max-width:820px;margin:auto;padding:26px 22px}
+  header .wrap{padding:44px 22px}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.08em;color:#fde3a0;border:1px solid #475761;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:clamp(30px,6.5vw,48px);line-height:1.12;margin:.1em 0 .3em}
+  header p{color:#d9e1e5;margin:.4em 0 1.4em}
+  header p a{color:var(--accent)}
+  .cta{display:inline-block;background:var(--accent);color:#2a2200;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:10px;font-size:18px}
+  .cta:hover{background:#ffd05a}
+  .cta small{display:block;font-weight:400;font-size:12px;color:#5a4a10}
+  section{border-bottom:1px solid var(--line);padding:10px 0 26px}
+  h2{font-size:22px;margin:1.3em 0 .4em;display:flex;align-items:center;gap:10px}
+  h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:15px;display:grid;place-items:center}
+  h3{font-size:17px;margin:1.4em 0 .3em}
+  ol,ul{padding-left:1.4em}
+  li{margin:.5em 0}
+  .note{background:var(--warnbg);border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .note b{color:var(--warn)}
+  .tip{background:var(--bluebg);border:1px solid #bcd4f2;border-left:4px solid #3a7bd5;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .tip b{color:var(--blue)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  .cover{width:100%;height:auto;border-radius:14px;display:block;margin:6px 0 4px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+  figure.big{margin:18px 0}
+  .big img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+  .big figcaption{font-size:14.5px;color:var(--mute);margin-top:8px}
+  details{border-top:1px solid var(--line);padding:4px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:600;padding:10px 0}
+  footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 22px 50px}
+  .back{display:inline-block;margin-bottom:10px;color:#fde3a0;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="back" href="index.html">← 回首頁</a><br>
+    <span class="tag">Android 平板 · 免 root · 開源 GPLv3</span>
+    <h1>平板工作台</h1>
+    <p>在任何 App 裡，從<b>右下角往內滑</b>，目前的 App 就縮成主視窗，旁邊多一排<b>會動的小窗</b>。點一下小窗就換位，不用一直切來切去。</p>
+    <a class="cta" href="https://github.com/steve19860004/tablet-workbench/releases/latest/download/TabletWorkbench.apk" download>下載 APK ↓<small>TabletWorkbench.apk（永遠指向最新版）</small></a>
+    <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/tablet-workbench/releases/latest">版本說明與歷史版本 →</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <img class="cover" src="workbench-img/cover.jpg" width="1200" height="630" alt="平板工作台：右下角一滑，App 變成會動的小窗">
+
+  <div class="tip"><b>為什麼做這個：</b>我的 iQOO 15 有「原子工作台」很好用，但聯想平板沒有，所以請 Claude 幫我做一個平板也能用的。</div>
+
+  <div class="note"><b>先看機型：</b>我自己是用<b>聯想 Legion Tab 8.8 吋第三代（TB321FU，Android 16）</b>。Android 11 以上可以安裝，但其他平板我沒有試過，歡迎裝了回報能不能用。需要先裝 Shizuku，不用 root，也不用電腦。</div>
+
+  <section>
+    <h2><span class="n">▶</span>實際畫面</h2>
+    <figure class="big"><img src="workbench-img/open.jpg" width="1600" height="1000" alt="主視窗加左邊一排小窗" loading="lazy"><figcaption>① 右邊是主視窗，左邊是會動的小窗，最多 4 個。小窗跟主視窗同樣比例，內容不會擠在一起</figcaption></figure>
+    <figure class="big"><img src="workbench-img/swap.jpg" width="1600" height="1000" alt="點地圖小窗後，地圖換成主視窗" loading="lazy"><figcaption>② 點一下地圖小窗，地圖就變主視窗，原本的網頁縮到旁邊</figcaption></figure>
+    <figure class="big"><img src="workbench-img/groups.jpg" width="1600" height="1000" alt="工作組清單" loading="lazy"><figcaption>③ 工作組：常用的 App 存成一組，一按全開</figcaption></figure>
+    <p style="font-size:14px;color:var(--mute)">以上畫面是在模擬平板上拍的，聯絡人是假資料。</p>
+  </section>
+
+  <section>
+    <h2><span class="n">1</span>先裝 Shizuku Next（免電腦）</h2>
+    <p>Shizuku 是讓 App 不用 root 也能做到「移動其他 App 視窗」的工具。建議用 <a href="https://github.com/rushiranpise/Shizuku-Next/releases/latest">Shizuku Next</a>，它可以開機自動啟動，下載時選檔名<b>沒有 debug</b> 的 APK。</p>
+    <ol>
+      <li>已經裝過官方版 Shizuku 的，要<b>先移除，再把平板重新開機</b>，然後才裝 Shizuku Next。沒重開機的話，舊的背景服務還在跑，之後授權會失敗。其他用到它的 App 可能要重新授權。</li>
+      <li>先連上 <b>Wi-Fi</b>。</li>
+      <li>打開平板的「開發人員選項」：到「設定 → 關於平板電腦」，連點 7 下版本號。</li>
+      <li>在開發人員選項裡，打開「<b>USB 偵錯</b>」和「<b>無線偵錯</b>」。</li>
+      <li>打開 Shizuku Next，選「<b>透過無線偵錯啟動</b>」→「配對」，照畫面說明輸入配對碼。它需要通知權限，請按允許。</li>
+      <li>配對好以後按「<b>啟動</b>」。</li>
+      <li>到 Shizuku Next 的設定，打開「<b>開機時啟動</b>」。</li>
+    </ol>
+    <div class="note"><b>找不到無線偵錯、啟動失敗？</b>多半是沒連 Wi-Fi，或沒給 Shizuku 通知權限。把無線偵錯關掉再開，重新配對一次。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>安裝平板工作台</h2>
+    <ol>
+      <li>用<b>平板的瀏覽器</b>打開這一頁，按最上面的「下載 APK」。</li>
+      <li>下載完點開安裝。跳出「不允許安裝未知應用程式」時，按「設定」允許這個瀏覽器，再回來安裝。</li>
+      <li>打開 App，從上到下把三項開好：<b>Shizuku 授權 → 懸浮窗權限 → 啟用工作台</b>。</li>
+      <li>右下角出現一條小圓弧，就可以離開 App 開始用了。</li>
+    </ol>
+    <figure class="big"><img src="workbench-img/settings.jpg" width="1600" height="1000" alt="平板工作台設定頁" loading="lazy"><figcaption>前三項都開好就能用</figcaption></figure>
+    <div class="note"><b>裝過測試版的人：</b>v0.3.0 build-8 起改用正式簽章，之前的版本要先<b>移除</b>再裝一次。移除前先把「可以同時播放」關掉。之後的新版都能直接覆蓋更新。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>基本操作</h2>
+    <table>
+      <tr><th>想做什麼</th><th>怎麼做</th></tr>
+      <tr><td>打開工作台</td><td>在任何 App 裡，從右下角小圓弧往內滑</td></tr>
+      <tr><td>換位</td><td>點一下小窗，它就變成主視窗</td></tr>
+      <tr><td>加 App</td><td>點「＋」，可以打字搜尋</td></tr>
+      <tr><td>移除小窗</td><td>把小窗往左滑</td></tr>
+      <tr><td>排順序、固定</td><td>長按小窗，再拖動或放開</td></tr>
+      <tr><td>小窗改放上面</td><td>點主視窗上方的「•••」→「小窗改放上面」</td></tr>
+      <tr><td>回到全螢幕</td><td>從主視窗右下角往外滑</td></tr>
+    </table>
+    <figure class="big"><img src="workbench-img/search.jpg" width="1600" height="1000" alt="加入 App 時打字搜尋" loading="lazy"><figcaption>點「＋」加 App，上面可以直接打字搜尋</figcaption></figure>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>工作組：一按全開</h2>
+    <p>例如把估價要用的網頁、地圖、時鐘存成「報價組」，或把短劇和 YouTube 存成「追劇組」。</p>
+    <ol>
+      <li>先把要一起用的 App 排好。</li>
+      <li>點主視窗上方的「<b>•••</b>」→「<b>工作組</b>」→「<b>＋ 把目前這組存起來</b>」，取個名字。</li>
+      <li>之後要用，點「•••」→「工作組」，選那一組就會換過去。</li>
+      <li>按「<b>放到桌面</b>」，桌面會多一個捷徑，沒開工作台也能直接點。長按平板工作台的圖示也選得到。</li>
+    </ol>
+    <div class="tip"><b>想改內容：</b>重新排好 App，用<b>同一個名字</b>再存一次就會取代。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>兩個影片一起播</h2>
+    <p>Android 平常只讓一個 App 出聲，所以短劇一換集，另一邊的 YouTube 可能就被暫停。想讓它們一起播，點「•••」打開「<b>可以同時播放</b>」。</p>
+    <div class="note"><b>這個開關對整台平板有效，</b>關掉工作台也一樣。不需要時記得關掉，<b>移除 App 之前也要先關</b>。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span>重開機之後</h2>
+    <ul>
+      <li>右下角的手勢會自己回來，不用再打開 App。</li>
+      <li>如果 Shizuku 大約 75 秒內沒有啟動，會跳出通知，點一下就能打開它。</li>
+      <li>手勢或 Shizuku 沒有自己回來的話，到平板的系統設定，允許平板工作台和 Shizuku Next「<b>自啟動</b>」，電池也設成不限制。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">?</span>常見問題</h2>
+    <details><summary>跟內建的分割畫面、電腦模式有什麼不一樣？</summary>
+      <p>分割畫面會把 App 壓窄，電腦模式要自己拖視窗。這裡是一個大的主視窗，加上旁邊等比例縮小的小窗，點一下就換位。</p></details>
+    <details><summary>按 Shizuku 授權，畫面閃一下就不見、一直授權失敗</summary>
+      <p>多半是舊版 Shizuku 移除後，背景服務還在跑。<b>把平板重新開機</b>，再打開 Shizuku Next 啟動，回到平板工作台授權一次，選「一律允許」。</p></details>
+    <details><summary>某個 App 放進來是黑畫面</summary>
+      <p>銀行、Netflix 這類禁止截圖的 App 可能會這樣。這是 App 自己的保護，沒辦法處理，請用全螢幕開。</p></details>
+    <details><summary>在「設定」或「檔案」裡滑不出來</summary>
+      <p>這類系統 App 會擋掉懸浮手勢。拉下通知，按平板工作台通知上的「<b>打開工作台</b>」。</p></details>
+    <details><summary>換位之後鍵盤要等一下才出來</summary>
+      <p>正在播影片、平板比較忙的時候，換位後約一秒才會準備好鍵盤。再點一次輸入框就可以。</p></details>
+    <details><summary>可以在視窗之間拖拉圖片或文字嗎？</summary>
+      <p>目前不行，只能用複製、貼上。</p></details>
+    <details><summary>影片自己停掉</summary>
+      <p>先打開「可以同時播放」。還是會停的話，馬上打開平板工作台，點「<b>影片自己停掉？</b>」複製紀錄，再用下面的回報把它貼給我。</p></details>
+    <details><summary>手機可以用嗎？</summary>
+      <p>這支是照平板的大螢幕設計的，手機上我沒有試過。</p></details>
+    <details><summary>一定要用 Shizuku Next 嗎？</summary>
+      <p>官方版 Shizuku 也能用，差別是每次重開機都要自己再啟動一次。</p></details>
+  </section>
+
+  <section>
+    <h2><span class="n">♥</span>隱私</h2>
+    <ul>
+      <li>App <b>沒有網路權限</b>，不會上傳任何東西，也沒有廣告。</li>
+      <li>小窗的畫面只顯示在你的平板上，不會存檔或錄影。</li>
+      <li>原始碼公開在 <a href="https://github.com/steve19860004/tablet-workbench">GitHub</a>，授權 GPLv3。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="log"><span class="n">◷</span>更新紀錄</h2>
+    <ul>
+      <li><b>v0.3.0（build-8）</b>（2026-12-27）：新增<b>工作組</b>，可以放到桌面；重開機後手勢自動恢復，Shizuku 沒啟動會通知；改用 Shizuku Next；改成正式簽章，之後可以直接覆蓋更新。</li>
+      <li><b>v0.2.2</b>（2026-12-26）：修正換位後點輸入框鍵盤常常不出來；新增「可以同時播放」；快速外滑也能退出。</li>
+      <li><b>v0.2.1</b>（2026-12-25）：加 App 時可以打字搜尋；左滑移除更準。</li>
+      <li><b>v0.2.0</b>（2026-12-25）：整個重做，改成右下角內滑、等比例即時小窗、點一下換位。</li>
+      <li><b>v0.1.0</b>（2026-12-25）：第一個測試版。</li>
+    </ul>
+  </section>
+
+</main>
+
+<div style="max-width:780px;margin:10px auto 0;padding:0 22px">
+  <a href="support.html?app=workbench" style="display:block;padding:16px 18px;background:#fff6e2;border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:10px;text-decoration:none;color:#1a252c">
+    <b>☕ 支持開發・回報問題</b><br><span style="font-size:14.5px">工具永久免費、不鎖功能。覺得好用歡迎請我喝杯咖啡；遇到問題或想要新功能，也可以從這裡回報 →</span>
+  </a>
+</div>
+
+<footer>
+  平板工作台 · 免 root · 開源 GPLv3<br>
+  獨立製作，與 vivo／iQOO、聯想、Shizuku 作者無關<br>
+  <a href="https://github.com/steve19860004/tablet-workbench/releases/latest">下載最新版</a>
+</footer>
+
+</body>
+</html>
