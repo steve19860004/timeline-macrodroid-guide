@@ -66,10 +66,11 @@
 <header>
   <div class="wrap">
     <a class="back" href="index.html">← 回首頁</a>
-    <span class="tag">Windows 電腦版 · 用自己的訂閱 · 自用測試中</span>
+    <span class="tag">Windows 電腦版 · 用自己的訂閱 · 免費開源</span>
     <h1>AI 指揮中心</h1>
     <p>問一次，幾家 AI 各自作答、互相挑錯，最後給你一份答案，<b>還會列出誰不同意、不同意什麼</b>，由你拍板。用你已經訂閱的帳號，不用另外付 API 費。</p>
-    <a class="cta" href="#how">看它怎麼運作 ↓<small>目前是我自己在用的版本，還沒開放下載</small></a>
+    <a class="cta" href="download/AI-Command-Center-v1.5.0.zip">下載 v1.5.0（Windows）<small>zip 檔約 100 KB，解壓縮後點「安裝.bat」</small></a>
+    <p style="margin-top:14px"><a href="#install" style="color:#f3c9b1">先看安裝步驟 ↓</a></p>
   </div>
 </header>
 
@@ -77,12 +78,28 @@
 
   <img class="cover" src="aicenter-img/cover.jpg" alt="AI 指揮中心：問一次，幾家 AI 互相挑錯">
 
-  <div class="note"><b>還沒開放下載：</b>這支程式目前只在我自己的電腦上跑，還在用真實案子測試。這頁先介紹做法和測試結果。想現在就用的話，可以先試公開版的 <a href="aitrio.html">三 AI 協同</a>（手機＋Chrome）。</div>
+  <div class="note"><b>剛開放下載：</b>第一個公開版。安裝流程在全新的 Windows 上測過，但各家帳號登入後的完整討論，只在我自己的電腦跑過。裝不起來或怪怪的，請截圖<a href="https://github.com/steve19860004/timeline-macrodroid-guide/issues/new">回報給我</a>（要有 GitHub 帳號）。只想用手機的話，可以試 <a href="aitrio.html">三 AI 協同</a>。</div>
 
   <section>
     <h2><span class="n">★</span>為什麼要做這個</h2>
     <p>我是冷氣師傅，不會寫程式，這支程式是我出想法、請 Claude 做的。</p>
     <p>AI 最麻煩的地方，是<b>講錯的時候一樣很有自信</b>。只問一家，看不出它哪裡錯；自己在好幾家之間複製貼上又很花時間。所以我做了這個：讓它們各自回答，再互相挑錯，我只要看它們「哪裡講得不一樣」。</p>
+  </section>
+
+  <section>
+    <h2 id="install"><span class="n">⬇</span>下載和安裝</h2>
+    <p>需要 Windows 10 或 11，還有 Claude、ChatGPT、Gemini 其中至少一家的帳號，而且該帳號的方案要能用官方指令版。兩家以上才能互相挑錯。</p>
+    <ol>
+      <li><b>下載</b> <a href="download/AI-Command-Center-v1.5.0.zip">AI-Command-Center-v1.5.0.zip</a>。在 zip 上按右鍵 →「內容」，有看到「解除封鎖」就勾起來再按確定。</li>
+      <li><b>解壓縮</b>到固定的位置，例如「文件」。之後不要搬走，不然桌面圖示會找不到。</li>
+      <li>點兩下<b>「安裝.bat」</b>。電腦沒有 Python 的話會打開下載頁，安裝時一定要勾 <code>Add python.exe to PATH</code>，裝好再點一次「安裝.bat」。</li>
+      <li>指揮中心會自己打開。到<b>「成員與設定」</b>，按各家的「安裝」和「登入」。登入在你自己的瀏覽器完成，程式看不到密碼。ChatGPT 要先裝 <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a>。</li>
+      <li>再點一次「成員與設定」，看到綠燈就可以回去問問題了。以後點桌面圖示就能開。</li>
+    </ol>
+    <figure class="big" style="margin-inline:0"><img src="aicenter-img/setup.jpg" alt="第一次使用的設定畫面" loading="lazy"><figcaption>第一次打開的設定畫面，照著 1、2、3 做就好</figcaption></figure>
+    <div class="tip"><b>選用：</b>裝 <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a> 和一個模型（約 6 GB），派工前才會先問你條件，也才能用 Muse。建議有 8GB 顯示記憶體的顯示卡；沒有也能用，只是少這兩項。</div>
+    <div class="note"><b>Muse 預設是關的：</b>它沒有給程式用的入口，打開後會由本機 AI 動你的滑鼠鍵盤幾秒鐘，不是官方功能，要不要用請自己斟酌。</div>
+    <p><b>更新版本：</b>先在「成員與設定」按「關閉指揮中心」，再把新版解壓縮蓋過舊資料夾，紀錄和設定會留著。<b>移除：</b>關閉後刪掉資料夾和桌面圖示。</p>
   </section>
 
   <section>
@@ -162,7 +179,7 @@
     <h2><span class="n">?</span>常見問題</h2>
     <details>
       <summary>跟「三 AI 協同」有什麼不一樣？</summary>
-      <p><a href="aitrio.html">三 AI 協同</a>重點是<b>分工</b>：把一件事拆給三家各做一段，手機和 Chrome 都能用，已經開放下載。AI 指揮中心重點是<b>互相檢查</b>：同一題各自回答再挑錯，只有 Windows 電腦版，目前自用。</p>
+      <p><a href="aitrio.html">三 AI 協同</a>重點是<b>分工</b>：把一件事拆給三家各做一段，手機和 Chrome 都能用。AI 指揮中心重點是<b>互相檢查</b>：同一題各自回答再挑錯，只有 Windows 電腦版。</p>
     </details>
     <details>
       <summary>幾家都同意，答案就一定對嗎？</summary>
@@ -174,11 +191,11 @@
     </details>
     <details>
       <summary>操作 Muse 的時候可以用電腦嗎？</summary>
-      <p>打字送出的那幾秒請先不要動滑鼠鍵盤。視窗被切走時程式會停手，不會亂貼到別的地方。</p>
+      <p>打字送出的那幾秒請先不要動滑鼠鍵盤。視窗被切走時程式會停手，不會亂貼到別的地方。畫面上方會掛「電腦使用中」的牌子；你如果還有別的 AI 會動滑鼠，資料夾裡的 <code>sign.py</code> 可以讓它們輪流用。</p>
     </details>
     <details>
-      <summary>什麼時候開放下載？</summary>
-      <p>還沒決定。它要安裝的東西比較多，現在也是照我自己的電腦設定的，要先整理到別人裝得起來才會放出來。</p>
+      <summary>Windows 跳出警告，可以相信嗎？</summary>
+      <p>這是個人做的小工具，沒有買軟體簽章，所以 Windows 可能會提醒。程式是開源的（GPLv3），壓縮檔裡就是全部原始碼，可以用記事本打開看，也可以請 AI 幫你檢查再決定。</p>
     </details>
   </section>
 
@@ -194,6 +211,8 @@
   <section>
     <h2 id="log"><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>v1.5.0</b>（2026-12-28）：<b>第一個公開下載版</b>。新增安裝檔和新手步驟；可以填「你是誰」，各家會用你聽得懂的方式回答；沒有本機 AI、只有一家帳號也能用。</li>
+      <li><b>v1.4.0</b>（2026-12-28）：新增<b>「電腦使用中」牌子</b>，好幾個 AI 都會動滑鼠時輪流用，不會搶。</li>
       <li><b>v1.3.1</b>（2026-12-27）：作答前先訂標準、驗收逐條對；答案多了「要你決定的事」；新增<b>現場確認和成績單</b>；三家討論時改由答案沒被採用的 Muse 驗收。</li>
       <li><b>v1.2.2</b>（2026-12-27）：點桌面圖示就能開，不再跳出黑色視窗；設定頁新增「關閉指揮中心」。</li>
       <li><b>v1.2.1</b>（2026-12-27）：新增<b>各家的首選</b>，程式直接從原文抄；平常改由三家討論，ChatGPT 留給重要題目。</li>
@@ -203,12 +222,12 @@
     </ul>
   </section>
 
-  <a href="support.html" style="display:block;margin-top:26px;padding:16px 18px;background:#fff6e2;border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:10px;text-decoration:none;color:var(--ink)"><b>☕ 支持開發</b><br>這個網站的工具都免費。覺得有幫助的話，歡迎請我喝杯咖啡，讓工具繼續更新。</a>
+  <a href="support.html?app=aicenter" style="display:block;margin-top:26px;padding:16px 18px;background:#fff6e2;border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:10px;text-decoration:none;color:var(--ink)"><b>☕ 支持開發</b><br>這個網站的工具都免費。覺得有幫助的話，歡迎請我喝杯咖啡，讓工具繼續更新。</a>
 
 </main>
 
 <footer>
-  AI 指揮中心 · Windows 電腦版 · 自用測試中<br>
+  AI 指揮中心 · Windows 電腦版 · GPLv3 開源<br>
   Claude、ChatGPT、Gemini、Muse 是各公司的產品，本工具與它們沒有合作關係
 </footer>
 
