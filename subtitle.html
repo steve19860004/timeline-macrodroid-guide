@@ -135,6 +135,18 @@
       <li>模型放在 <code>%LOCALAPPDATA%\LiveSubtitlePC\models</code>，不用了可以在 ② 按「<b>刪除模型</b>」清乾淨。</li>
       <li>翻譯模型 NLLB-200 為 CC-BY-NC 授權，<b>限非商業使用</b>。<a href="https://github.com/steve19860004/live-subtitle-pc">原始碼</a></li>
     </ul>
+    <h3 id="pc-chrome">Chrome 已經有內建即時字幕，還需要這個嗎？</h3>
+    <p>只在電腦的 Chrome 看外語影片、又不想裝東西，用 Chrome 內建的就很方便。需要下面這些時，再用這個程式：</p>
+    <table>
+      <tr><th></th><th>即時繁中字幕 電腦版</th><th>Chrome 內建即時字幕＋即時翻譯</th></tr>
+      <tr><td>能翻哪裡的聲音</td><td><span class="yes">電腦上任何聲音</span>（播放器、通話、遊戲…）</td><td>只有 Chrome 裡播放的</td></tr>
+      <tr><td>翻成繁中時</td><td><span class="yes">預設在自己的電腦上翻</span></td><td>辨識在電腦上做，字幕文字會送到 Google 翻譯</td></tr>
+      <tr><td>台語、粵語、越南文、俄文</td><td><span class="yes">支援</span></td><td>官方說明的語言清單沒有列</td></tr>
+      <tr><td>邊講邊出字</td><td>中英日韓粵；其他語言講完一句才出</td><td><span class="yes">支援的語言都可以</span></td></tr>
+      <tr><td>安裝</td><td>要下載程式和約 860MB 模型</td><td><span class="yes">內建，打開就能用</span></td></tr>
+    </table>
+    <p style="font-size:14px;color:#5a6b63">Chrome 的部分是 2026-12-27 查 <a href="https://support.google.com/chrome/answer/10538231?hl=zh-Hant">Google 官方說明</a>和 Chrome 公開原始碼整理的，之後可能會改。我們還沒拿同一部影片比過誰翻得準。</p>
+    <div class="note"><b>下一版 v1.10 測試中（還不能下載）：</b>停頓造成的碎句會先湊成一句再翻、翻過的不重翻、已經出現的字不會一直換來換去。內部測試（英文、日文朗讀各 40 句），字幕被改掉的字少了約四到六成。</div>
     <h3 id="pc-ai">🆕 AI 加強（選用，v1.9.0 起）</h3>
     <p>電腦有 NVIDIA 或 AMD 獨立顯示卡（建議 8GB 以上）的話，可以在 ⑤ 打開。AI 在<b>自己的電腦</b>上跑，免費、不上傳。沒有顯示卡不用理它，一般字幕照常使用；電腦跑不動時會自動停用。</p>
     <ul>
