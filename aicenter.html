@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 指揮中心｜問一次，Claude／Gemini／Muse／ChatGPT 互相挑錯（Windows 電腦版）介紹</title>
+<meta property="og:image" content="https://steve19860004.github.io/timeline-macrodroid-guide/aicenter-img/cover.jpg">
+<meta property="og:title" content="AI 指揮中心｜問一次，幾家 AI 互相挑錯">
+<meta property="og:description" content="各家先獨立作答，程式打開每個連結核對，再互相挑錯、由裁判定稿。誰不同意、不同意什麼，全部列出來給你決定。">
+<meta name="description" content="Windows 電腦版：問一個問題，幾家 AI 各自作答、程式核對連結、互相挑錯、裁判定稿、另一家驗收，並列出各家不同意的地方。用你已訂閱的帳號，不用另付 API 費。">
+<style>
+  *{box-sizing:border-box}
+  :root{--bg:#f3f6f7;--ink:#14232d;--brand:#14232d;--brand2:#9a4c26;--mint:#e9a27c;--line:#d3dbe0;--soft:#e6ebee;--warn:#8a5a00;--warnbg:#fff6e2;--blue:#1c4e8a;--bluebg:#e8f0fb;--red:#9a2b2b;--redbg:#fbecec;--gemini:#3b7bff;--chatgpt:#10a37f;--claude:#b0532f;--muse:#7b4aa0}
+  body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.75 "Noto Sans TC",system-ui,-apple-system,sans-serif}
+  a{color:var(--brand2)}
+  header{background:var(--brand);color:#fff;border-bottom:6px solid var(--mint)}
+  .wrap{max-width:820px;margin:auto;padding:26px 22px}
+  header .wrap{padding:44px 22px}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.08em;color:#f3c9b1;border:1px solid #3b505b;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:clamp(30px,6.5vw,48px);line-height:1.12;margin:.1em 0 .3em}
+  header p{color:#d7e0e5;margin:.4em 0 1.4em}
+  .cta{display:inline-block;background:var(--mint);color:#2a2200;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:10px;font-size:18px}
+  .cta:hover{background:#ffc940}
+  .cta small{display:block;font-weight:400;font-size:12px;color:#5a4a10}
+  section{border-bottom:1px solid var(--line);padding:10px 0 26px}
+  h2{font-size:22px;margin:1.3em 0 .4em;display:flex;align-items:center;gap:10px}
+  h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:15px;display:grid;place-items:center}
+  ol,ul{padding-left:1.4em}
+  li{margin:.5em 0}
+  code{background:var(--soft);padding:2px 7px;border-radius:5px;font-size:13.5px;border:1px solid var(--line);word-break:break-all}
+  .note{background:var(--warnbg);border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .note b{color:var(--warn)}
+  .tip{background:var(--bluebg);border:1px solid #bcd4f2;border-left:4px solid #3a7bd5;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .tip b{color:var(--blue)}
+  .danger{background:var(--redbg);border:1px solid #e9b8b8;border-left:4px solid #c0504d;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .danger b{color:var(--red)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  .roles{display:grid;gap:10px;margin:14px 0}
+  .role{background:#fff;border-radius:12px;border-left:6px solid;padding:10px 14px}
+  .role b{font-size:17px}
+  .role span{display:block;color:#5b6477;font-size:14.5px}
+  .r-g{border-color:var(--gemini)}.r-c{border-color:var(--chatgpt)}.r-a{border-color:var(--claude)}.r-m{border-color:var(--muse)}
+  .flow{display:grid;gap:8px;margin:14px 0;counter-reset:f}
+  .flow div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 48px;position:relative;font-size:15.5px}
+  .flow div::before{counter-increment:f;content:counter(f);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--brand2);color:#fff;font-size:14px;display:grid;place-items:center;font-weight:700}
+  .cover{width:100%;border-radius:14px;display:block;margin:6px 0 4px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+  .shots figure{margin:0;text-align:center}
+  .shots img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+  .shots figcaption{font-size:13.5px;color:#5b6477;margin-top:6px}
+  details{border-top:1px solid var(--line);padding:4px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:600;padding:10px 0}
+  footer{color:#5b6477;font-size:14px;text-align:center;padding:30px 22px 50px}
+  .back{display:inline-block;margin-bottom:10px;color:#f3c9b1;text-decoration:none;font-size:14px}
+  .big{margin:18px 0}.big img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+  .big figcaption{font-size:14.5px;color:#5b6477;margin-top:8px}
+  .scroll{overflow-x:auto}.scroll td{min-width:92px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="back" href="index.html">← 回首頁</a>
+    <span class="tag">Windows 電腦版 · 用自己的訂閱 · 自用測試中</span>
+    <h1>AI 指揮中心</h1>
+    <p>問一次，幾家 AI 各自作答、互相挑錯，最後給你一份答案，<b>還會列出誰不同意、不同意什麼</b>，由你拍板。用你已經訂閱的帳號，不用另外付 API 費。</p>
+    <a class="cta" href="#how">看它怎麼運作 ↓<small>目前是我自己在用的版本，還沒開放下載</small></a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <img class="cover" src="aicenter-img/cover.jpg" alt="AI 指揮中心：問一次，幾家 AI 互相挑錯">
+
+  <div class="note"><b>還沒開放下載：</b>這支程式目前只在我自己的電腦上跑，還在用真實案子測試。這頁先介紹做法和測試結果。想現在就用的話，可以先試公開版的 <a href="aitrio.html">三 AI 協同</a>（手機＋Chrome）。</div>
+
+  <section>
+    <h2><span class="n">★</span>為什麼要做這個</h2>
+    <p>我是冷氣師傅，不會寫程式，這支程式是我出想法、請 Claude 做的。</p>
+    <p>AI 最麻煩的地方，是<b>講錯的時候一樣很有自信</b>。只問一家，看不出它哪裡錯；自己在好幾家之間複製貼上又很花時間。所以我做了這個：讓它們各自回答，再互相挑錯，我只要看它們「哪裡講得不一樣」。</p>
+  </section>
+
+  <section>
+    <h2 id="how"><span class="n">▶</span>運作方式</h2>
+    <div class="flow">
+      <div><b>先問你條件</b>：派工前先問 1～3 個會影響答案的問題。不想答可以略過，3 分鐘沒回就直接開始。</div>
+      <div><b>分工</b>：電腦裡的本機 AI 判斷題目難度。簡單的只叫一家，其他的才討論。</div>
+      <div><b>各自作答</b>：每家都看不到別人的答案，才不會被帶著走。</div>
+      <div><b>程式查連結</b>：把 AI 附的網址一個一個打開，看網頁在不在、答案寫的數字有沒有出現在上面。</div>
+      <div><b>互相挑錯</b>：兩家以上能挑錯時，互相看對方的答案找錯，只做一輪，避免越聊越偏。</div>
+      <div><b>裁判定稿</b>：盡量找沒作答的那一家來整理，不讓它幫自己講話。</div>
+      <div><b>驗收</b>：再找另一家檢查一次。真的沒有中立的人選時，答案上面會直接寫出來。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">💻</span>實際畫面</h2>
+    <p>下面是同一題的畫面，題目是：冷氣剛移機到新家，有抽真空、冷媒壓力看起來正常，但就是不夠冷。</p>
+    <figure class="big" style="margin-inline:0"><img src="aicenter-img/shot1.jpg" alt="派工前先問三個條件" loading="lazy"><figcaption>① 派工前先問會影響答案的條件</figcaption></figure>
+    <figure class="big" style="margin-inline:0"><img src="aicenter-img/shot2.jpg" alt="最佳答案與進度" loading="lazy"><figcaption>② 上面那條「銅管」是進度，答案上方寫明誰定稿、誰驗收、用了多少額度</figcaption></figure>
+    <figure class="big" style="margin-inline:0"><img src="aicenter-img/shot3.jpg" alt="各家不同意的地方" loading="lazy"><figcaption>③ 各家不同意的地方：哪一點、各家怎麼說、最後採用哪邊、根據是什麼</figcaption></figure>
+    <figure class="big" style="margin-inline:0"><img src="aicenter-img/shot4.jpg" alt="各家的首選" loading="lazy"><figcaption>④ 各家的首選由程式直接從原文抄，裁判漏不掉；下面可以展開看每一家的原文</figcaption></figure>
+  </section>
+
+  <section>
+    <h2><span class="n">👥</span>誰負責什麼</h2>
+    <div class="roles">
+      <div class="role r-a"><b>Claude</b><span>主要作答，也負責挑錯或驗收</span></div>
+      <div class="role r-g"><b>Gemini</b><span>作答，或在三家討論時當裁判</span></div>
+      <div class="role r-m"><b>Muse</b><span>作答。它沒有給程式用的入口，所以由電腦裡的本機 AI 看畫面，幫你把題目打進去</span></div>
+      <div class="role r-c"><b>ChatGPT</b><span>我的額度比較少，平常不派它，重要題目選「全員討論」才加入當裁判</span></div>
+    </div>
+    <table>
+      <tr><th>模式</th><th>什麼時候用</th></tr>
+      <tr><td>自動判斷</td><td>平常用這個。簡單題一家回答，其他題三家討論</td></tr>
+      <tr><td>一家回答就好</td><td>單位換算、名詞解釋這類小問題</td></tr>
+      <tr><td>一家答、另一家挑錯定稿</td><td>想省額度，又想多一層檢查</td></tr>
+      <tr><td>全員討論</td><td>報價、難修的案子、花大錢的決定</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">🧪</span>用 5 個真實冷氣案例測試</h2>
+    <p>我從網路上找了 5 個有寫出「最後查到什麼原因」的案例，題目只給現場狀況，看它們猜不猜得到（2026-12-27，v1.2.0）。</p>
+    <div class="scroll"><table>
+      <tr><th>案例</th><th>網路上寫的原因</th><th>最後答案排第幾</th></tr>
+      <tr><td>移機後不冷，壓力正常</td><td>銅管折到</td><td>第 2 名</td></tr>
+      <tr><td>冷 25 分鐘就不冷</td><td>系統進水氣，冰堵</td><td>第 1 名</td></tr>
+      <tr><td>一直補冷媒又不冷</td><td>室內機冷排腐蝕破洞</td><td>第 1 名</td></tr>
+      <tr><td>斷電重開才會冷</td><td>室外機感溫器</td><td>第 1 名（跟控制板寫在同一項）</td></tr>
+      <tr><td>清洗後反覆漏水</td><td>髒污卡在牆內排水管</td><td>第 1 名</td></tr>
+    </table></div>
+    <div class="tip"><b>看得出討論有用：</b>感溫器那題，Claude 自己沒想到，是 Muse 補上的。</div>
+    <div class="note"><b>這個成績要打折看：</b>只有 5 題，評分的也是 AI；有些案例的原因是當時技師的判斷，不一定百分之百確定。它適合幫你列出「該查哪些地方」，不能代替現場量測。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">$</span>要花錢嗎？</h2>
+    <ul>
+      <li>用你<b>已經訂閱的帳號</b>回答，程式會擋掉按量計費的 API 金鑰，不會多扣錢。</li>
+      <li>但會用到<b>訂閱的額度</b>。我實際測到，三家討論一題約 5～9 萬 token，四家全員討論約 18～23 萬。</li>
+      <li>為了省額度，只有作答可以上網搜尋，裁判和驗收不上網。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">⚙</span>我的電腦環境</h2>
+    <ul>
+      <li>Windows 11、RTX 4060（8GB 顯示記憶體）、32GB 記憶體</li>
+      <li>Claude、ChatGPT、Gemini 的官方指令版，各自登入自己的帳號</li>
+      <li>Ollama 跑本機 AI：負責分工、先問條件、看 Muse 的畫面</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">?</span>常見問題</h2>
+    <details>
+      <summary>跟「三 AI 協同」有什麼不一樣？</summary>
+      <p><a href="aitrio.html">三 AI 協同</a>重點是<b>分工</b>：把一件事拆給三家各做一段，手機和 Chrome 都能用，已經開放下載。AI 指揮中心重點是<b>互相檢查</b>：同一題各自回答再挑錯，只有 Windows 電腦版，目前自用。</p>
+    </details>
+    <details>
+      <summary>幾家都同意，答案就一定對嗎？</summary>
+      <p>不一定。幾家可能一起錯，連結打得開也不代表內容支持答案。所以重要的事還是要自己確認，尤其是用電、冷媒這類有危險的工作。</p>
+    </details>
+    <details>
+      <summary>為什麼不讓 AI 一直討論到有共識？</summary>
+      <p>討論越多輪，越容易互相附和、離題，額度也用得越兇。所以只挑錯一輪，不同意的地方直接列出來給人決定。</p>
+    </details>
+    <details>
+      <summary>操作 Muse 的時候可以用電腦嗎？</summary>
+      <p>打字送出的那幾秒請先不要動滑鼠鍵盤。視窗被切走時程式會停手，不會亂貼到別的地方。</p>
+    </details>
+    <details>
+      <summary>什麼時候開放下載？</summary>
+      <p>還沒決定。它要安裝的東西比較多，現在也是照我自己的電腦設定的，要先整理到別人裝得起來才會放出來。</p>
+    </details>
+  </section>
+
+  <section>
+    <h2><span class="n">♥</span>隱私</h2>
+    <ul>
+      <li>問題、答案和討論過程都存在自己的電腦，操作畫面也只有這台電腦打得開。</li>
+      <li>題目會送到參加討論的 AI 服務，跟你自己直接問它們一樣。客人姓名、電話、地址請不要貼。</li>
+      <li>AI 只在一個空資料夾裡作答，不會改到電腦裡的其他檔案。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="log"><span class="n">◷</span>更新紀錄</h2>
+    <ul>
+      <li><b>v1.2.2</b>（2026-12-27）：點桌面圖示就能開，不再跳出黑色視窗；設定頁新增「關閉指揮中心」。</li>
+      <li><b>v1.2.1</b>（2026-12-27）：新增<b>各家的首選</b>，程式直接從原文抄；平常改由三家討論，ChatGPT 留給重要題目。</li>
+      <li><b>v1.2.0</b>（2026-12-27）：新增<b>各家不同意的地方</b>和「自己改口的地方」；驗收盡量找答案沒被採用的那一家；裁判和驗收不上網，省額度；修正 Muse 視窗縮小時打不進去。</li>
+      <li><b>v1.1.4</b>（2026-12-25）：派工前先問條件、程式自己查連結、主答的人不當裁判。</li>
+      <li><b>v1.0</b>（2026-12-25）：第一版，一個問題自動分工、作答、挑錯、定稿。</li>
+    </ul>
+  </section>
+
+  <a href="support.html" style="display:block;margin-top:26px;padding:16px 18px;background:#fff6e2;border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:10px;text-decoration:none;color:var(--ink)"><b>☕ 支持開發</b><br>這個網站的工具都免費。覺得有幫助的話，歡迎請我喝杯咖啡，讓工具繼續更新。</a>
+
+</main>
+
+<footer>
+  AI 指揮中心 · Windows 電腦版 · 自用測試中<br>
+  Claude、ChatGPT、Gemini、Muse 是各公司的產品，本工具與它們沒有合作關係
+</footer>
+
+</body>
+</html>
