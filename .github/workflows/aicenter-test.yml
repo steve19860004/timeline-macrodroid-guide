@@ -1,0 +1,48 @@
+name: aicenter-test
+on: { push: { branches: [aicenter-test] } }
+permissions: { contents: read }
+jobs:
+  win:
+    runs-on: windows-latest
+    env: { PYTHONUTF8: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 解壓縮並執行安裝檔
+        shell: pwsh
+        run: |
+          Expand-Archive ai-command-center.zip C:\t
+          cd "C:\t\AI指揮中心"; Get-ChildItem -Name
+          cmd /c "安裝.bat ci"
+          Start-Sleep 25
+          Get-Content 執行紀錄.txt
+          Get-ChildItem ([Environment]::GetFolderPath('Desktop')) -Name
+      - name: 測試
+        shell: python
+        run: |
+          import urllib.request,json,re,time
+          B='http://127.0.0.1:8792'
+          page=urllib.request.urlopen(B+'/',timeout=20).read().decode()
+          tok=re.search(r'X-Center["\']?\s*:\s*["\']([\w-]+)',page) or re.search(r'TOKEN\s*=\s*["\']([\w-]+)',page)
+          assert tok, page[page.find('X-Center')-200:page.find('X-Center')+100]
+          H={'X-Center':tok.group(1),'Content-Type':'application/json'}
+          def api(p,d=None): return json.loads(urllib.request.urlopen(urllib.request.Request(B+p,None if d is None else json.dumps(d).encode(),H),timeout=90).read())
+          h=api('/api/home'); print(h['version'],h['settings']['use_muse'],h['settings']['open_apps'],h['sign'])
+          c=api('/api/check'); print(c)
+          print(api('/api/settings',{'about':'國小老師'})['settings']['about'])
+          j=api('/api/ask',{'q':'冷氣濾網多久洗一次？','mode':'auto','picks':[]})
+          for _ in range(60):
+              d=api('/api/job/%s/0'%j['id'])
+              if d['ended']: break
+              time.sleep(1)
+          print(d['state'],d['checked'],[e['text'][:80] for e in d['events']])
+          assert d['ended']
+      - name: 重新啟動和關閉
+        shell: pwsh
+        run: |
+          $t=[regex]::Match((iwr http://127.0.0.1:8792/ -UseBasicParsing).Content,'X-Center["'']?\s*:\s*["'']([\w-]+)|TOKEN\s*=\s*["'']([\w-]+)'); $k=$t.Groups[1].Value+$t.Groups[2].Value
+          iwr http://127.0.0.1:8792/api/restart -Method Post -Headers @{'X-Center'=$k} -Body '{}' -UseBasicParsing | Out-Null; Start-Sleep 10
+          $t=[regex]::Match((iwr http://127.0.0.1:8792/ -UseBasicParsing).Content,'X-Center["'']?\s*:\s*["'']([\w-]+)|TOKEN\s*=\s*["'']([\w-]+)'); $k=$t.Groups[1].Value+$t.Groups[2].Value
+          iwr http://127.0.0.1:8792/api/quit -Method Post -Headers @{'X-Center'=$k} -Body '{}' -UseBasicParsing | Out-Null; Start-Sleep 5
+          Get-Process python* | Format-Table Name,Id; Get-Content "C:\t\AI指揮中心\執行紀錄.txt"
