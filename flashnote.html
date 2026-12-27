@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一鍵閃記｜按一下，記下畫面上的時間、地址、電話、取件碼（Android、免 root）教學與下載</title>
+<meta name="description" content="在 LINE 或任何 App 按一下「閃」，自動抓出時間、地址、電話、取件碼，再按一下加行事曆、導航、撥號。免 root、免費、開源、沒有網路權限。">
+<meta property="og:title" content="一鍵閃記｜按一下，記下畫面上的重點">
+<meta property="og:description" content="時間、地址、電話、取件碼自動抓出來，直接加行事曆、導航、撥號。免 root、免費、沒有網路權限。">
+<meta property="og:image" content="https://steve19860004.github.io/timeline-macrodroid-guide/flashnote-img/cover.jpg">
+<style>
+  *{box-sizing:border-box}
+  :root{--bg:#f5f6f4;--ink:#1a252c;--brand:#1c2830;--brand2:#1b5e86;--accent:#fbbf24;--line:#d8dedb;--soft:#e9edea;--warn:#8a5a00;--warnbg:#fff6e2;--blue:#1c4e8a;--bluebg:#e8f0fb;--red:#9a2b2b;--redbg:#fbecec;--mute:#586670}
+  body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.75 "Noto Sans TC",system-ui,-apple-system,sans-serif}
+  a{color:var(--brand2)}
+  header{background:var(--brand);color:#fff;border-bottom:6px solid var(--accent)}
+  .wrap{max-width:820px;margin:auto;padding:26px 22px}
+  header .wrap{padding:44px 22px}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.08em;color:#fde3a0;border:1px solid #475761;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:clamp(30px,6.5vw,48px);line-height:1.12;margin:.1em 0 .3em}
+  header p{color:#d9e1e5;margin:.4em 0 1.4em}
+  header p a{color:var(--accent)}
+  .cta{display:inline-block;background:var(--accent);color:#2a2200;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:10px;font-size:18px}
+  .cta:hover{background:#ffd05a}
+  .cta small{display:block;font-weight:400;font-size:12px;color:#5a4a10}
+  section{border-bottom:1px solid var(--line);padding:10px 0 26px}
+  h2{font-size:22px;margin:1.3em 0 .4em;display:flex;align-items:center;gap:10px}
+  h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:15px;display:grid;place-items:center}
+  h3{font-size:17px;margin:1.4em 0 .3em}
+  ol,ul{padding-left:1.4em}
+  li{margin:.5em 0}
+  .note{background:var(--warnbg);border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .note b{color:var(--warn)}
+  .tip{background:var(--bluebg);border:1px solid #bcd4f2;border-left:4px solid #3a7bd5;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .tip b{color:var(--blue)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  .cover{width:100%;height:auto;border-radius:14px;display:block;margin:6px 0 4px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+  figure.big{margin:18px 0}
+  .big img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+  .big figcaption{font-size:14.5px;color:var(--mute);margin-top:8px}
+  details{border-top:1px solid var(--line);padding:4px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:600;padding:10px 0}
+  footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 22px 50px}
+  .back{display:inline-block;margin-bottom:10px;color:#fde3a0;text-decoration:none;font-size:14px}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  .shots figure{margin:0}
+  .shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+  .shots figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.6}
+  @media(max-width:560px){.shots{grid-template-columns:1fr 1fr}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="back" href="index.html">← 回首頁</a><br>
+    <span class="tag">Android 11 以上 · 免 root · 開源 GPLv3</span>
+    <h1>一鍵閃記</h1>
+    <p>客人在 LINE 傳來時間、地址、電話，不用再一個一個複製。按一下「<b>閃</b>」，重點自動抓出來，再按一下就<b>加行事曆、導航、撥號</b>。</p>
+    <a class="cta" href="https://github.com/steve19860004/flash-note/releases/latest/download/FlashNote.apk" download>下載 APK ↓<small>FlashNote.apk（永遠指向最新版）</small></a>
+    <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/flash-note/releases/latest">版本說明與歷史版本 →</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <img class="cover" src="flashnote-img/cover.jpg" width="1200" height="800" alt="一鍵閃記：聊天畫面按一下閃，抓出時間、地址、電話">
+
+  <div class="tip"><b>為什麼做這個：</b>OPPO 手機有「一鍵閃記」，榮耀手機有「任意門」，都很好用，但別家手機沒有。我是冷氣師傅，每天都在抄客人的地址和電話，所以請 Claude 幫我做一個各廠牌都能裝的版本。</div>
+
+  <div class="note"><b>這是第一個測試版（v0.1.0）：</b>目前只在模擬手機上測過，真機還沒測。你的手機能不能用，歡迎回報廠牌、型號和系統版本。</div>
+
+  <section>
+    <h2><span class="n">▶</span>實際畫面</h2>
+    <div class="shots">
+      <figure><img src="flashnote-img/panel.jpg" width="540" height="1200" alt="聊天畫面抓到時間、地址、電話" loading="lazy"><figcaption>① 聊天畫面按「閃」，抓到時間、地址、電話</figcaption></figure>
+      <figure><img src="flashnote-img/image.jpg" width="540" height="1200" alt="取貨通知圖片抓到取件碼" loading="lazy"><figcaption>② 圖片也可以，取件碼能釘在通知列</figcaption></figure>
+      <figure><img src="flashnote-img/list.jpg" width="540" height="1200" alt="存起來的紀錄清單" loading="lazy"><figcaption>③ 存起來的紀錄，可以搜尋電話和地址</figcaption></figure>
+    </div>
+    <p style="font-size:14px;color:var(--mute)">以上畫面是在模擬手機上拍的，聯絡人和內容都是假資料。</p>
+  </section>
+
+  <section>
+    <h2><span class="n">★</span>抓到之後能做什麼</h2>
+    <table>
+      <tr><th>重點</th><th>可以直接按</th></tr>
+      <tr><td>時間</td><td>加行事曆，地址和電話會一起帶進去</td></tr>
+      <tr><td>地址</td><td>導航、看地圖</td></tr>
+      <tr><td>電話</td><td>撥號、傳簡訊（分機也會帶入）</td></tr>
+      <tr><td>取件碼</td><td>釘在通知列，到店裡下拉就看得到</td></tr>
+    </table>
+    <p>看得懂「週三下午兩點」「明天早上十點半」「下週五 10-12 點」這種平常講話的寫法。</p>
+  </section>
+
+  <section>
+    <h2><span class="n">1</span>安裝與設定</h2>
+    <ol>
+      <li>用手機瀏覽器按最上面的「<b>下載 APK</b>」，下載完點開安裝。跳出「不允許安裝未知應用程式」時，按「設定」允許，再回來安裝。</li>
+      <li>打開一鍵閃記，按「<b>打開無障礙服務</b>」，找到「一鍵閃記」打開。</li>
+      <li>如果開關是灰色，或跳出「受限制的設定」：回 App 按「<b>應用程式資訊</b>」，點右上角 <b>⋮</b> →「<b>允許受限制的設定</b>」，再回去打開。</li>
+      <li>畫面右邊出現黃色的「<b>閃</b>」，就可以用了。拖動可以換位置。</li>
+    </ol>
+    <div class="note"><b>小米、vivo／iQOO 多做這兩步：</b>
+      <ul>
+        <li>允許「<b>後台彈出界面</b>」（背景彈出介面）。App 裡有按鈕帶你去。沒開的話，抓到重點只會跳通知，要多點一下。</li>
+        <li>允許「<b>自啟動</b>」，並在多工畫面鎖住它，才不會隔天按鈕不見。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>四種用法</h2>
+    <table>
+      <tr><th>情況</th><th>怎麼做</th></tr>
+      <tr><td>看著聊天或網頁</td><td>按一下畫面上的「閃」</td></tr>
+      <tr><td>不想看到懸浮按鈕</td><td>App 裡關掉它，改用下拉選單的「一鍵閃記」磁貼</td></tr>
+      <tr><td>只要其中一段字</td><td>選取文字，在跳出的選單選「一鍵閃記」（有些要先點 ⋮）</td></tr>
+      <tr><td>相簿裡的照片、截圖</td><td>按「分享」，選「一鍵閃記」</td></tr>
+    </table>
+    <p>抓完會先給你看，<b>點一下就能改</b>，不要的按 ✕。按「<b>存起來</b>」才會存。</p>
+  </section>
+
+  <section>
+    <h2><span class="n">?</span>常見問題</h2>
+    <details open><summary>會不會抓錯？</summary>
+      <p>會，所以存之前一定先讓你看過。沒寫上午下午的「兩點」會先當下午，沒寫日期的會先當今天，這些都會用黃字提醒。<b>從圖片辨識的字可能有錯</b>，測試時就遇過把「福科路」看成「福利路」，出門前請核對地址。</p></details>
+    <details><summary>有字卻沒抓到</summary>
+      <p>有些字其實是圖片。按面板下面的「<b>圖片再抓一次</b>」。地址要有路名和門牌號碼才抓得到，只寫「逢甲夜市旁邊」不行，請選取那段字，按「看地圖」。</p></details>
+    <details><summary>有些 App 按了沒反應或抓不到</summary>
+      <p>銀行這類 App 會禁止讀取和截圖，這是它們的保護，沒辦法處理。有些銀行 App 看到無障礙服務會跳警告，遇到時先把一鍵閃記的無障礙關掉。</p></details>
+    <details><summary>隔天「閃」不見了</summary>
+      <p>多半是系統把無障礙關了。照上面設「自啟動」和鎖住，再到 App 最下面的「<b>黑盒子・自動恢復</b>」打開自動恢復，裡面也查得到是什麼時候被關的。</p></details>
+    <details><summary>簡訊驗證碼為什麼不抓？</summary>
+      <p>故意的。驗證碼不該存起來，也不該給別人看。</p></details>
+    <details><summary>iPhone 可以用嗎？</summary>
+      <p>不行，只有 Android。</p></details>
+  </section>
+
+  <section>
+    <h2><span class="n">♥</span>隱私</h2>
+    <ul>
+      <li>App <b>沒有網路權限</b>，不可能上傳你的資料，也沒有廣告。</li>
+      <li>只有你按下「閃」的時候才讀一次畫面，平常不讀。</li>
+      <li>截圖只用來辨識文字，關掉面板就清掉，不會存進相簿。</li>
+      <li>圖片辨識在手機上完成，不用 AI 帳號，也不花額度。</li>
+      <li>紀錄只存在這支手機，<b>移除 App 會一起刪掉</b>。</li>
+      <li>原始碼公開在 <a href="https://github.com/steve19860004/flash-note">GitHub</a>，授權 GPLv3。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="log"><span class="n">◷</span>更新紀錄</h2>
+    <ul>
+      <li><b>v0.1.0（build-1）</b>（2026-12-27）：第一個測試版。抓時間、地址、電話、取件碼；加行事曆、導航、撥號、釘在通知列；懸浮按鈕、下拉磁貼、選取文字、分享四種用法。這一版用測試簽章，之後改成正式簽章時，要<b>先移除再安裝一次</b>，紀錄會清空。</li>
+    </ul>
+  </section>
+
+</main>
+
+<div style="max-width:780px;margin:10px auto 0;padding:0 22px">
+  <a href="support.html?app=flashnote" style="display:block;padding:16px 18px;background:#fff6e2;border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:10px;text-decoration:none;color:#1a252c">
+    <b>☕ 支持開發・回報問題</b><br><span style="font-size:14.5px">工具永久免費、不鎖功能。覺得好用歡迎請我喝杯咖啡；遇到問題或想要新功能，也可以從這裡回報 →</span>
+  </a>
+</div>
+
+<footer>
+  一鍵閃記 · 免 root · 開源 GPLv3<br>
+  獨立製作，與 OPPO、榮耀無關<br>
+  <a href="https://github.com/steve19860004/flash-note/releases/latest">下載最新版</a>
+</footer>
+
+</body>
+</html>

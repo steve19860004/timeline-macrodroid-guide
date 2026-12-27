@@ -41,6 +41,10 @@
   summary{cursor:pointer;font-weight:600;padding:10px 0}
   footer{color:#5a6b63;font-size:14px;text-align:center;padding:30px 22px 50px}
   .back{display:inline-block;margin-bottom:10px;color:#bdeccc;text-decoration:none;font-size:14px}
+  .shots{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:16px;margin:18px 0}
+  .shots figure{margin:0}
+  .shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+  .shots figcaption{font-size:14px;color:#5a6b63;margin-top:8px}
 </style>
 </head>
 <body>
@@ -76,6 +80,7 @@
       <tr><td>系統</td><td>App 管理（凍結／移除／斷網／背景）、靜默安裝 APK、APK 匯出備份、私人 DNS 擋廣告、動畫速度</td><td>Shizuku／寫入安全設定</td></tr>
       <tr><td>螢幕</td><td>強制全 App 分割畫面／小窗、全域強制深色、音量增大器（最高 +15dB，音量鍵自動增大）</td><td>Shizuku／無障礙</td></tr>
       <tr><td>互動</td><td>陸版語音助理攔截改叫 Gemini、<b>Google 地圖麥克風修復（一鍵引導）</b>、穿透式捲動翻譯、畫圈搜尋、輸入法管理、雙擊電源鍵開相機</td><td>無障礙／Shizuku</td></tr>
+      <tr><td>廠牌特色<br><small>測試中</small></td><td><b><a href="#brand">甩手機手勢、翻面錄音、每個 App 各自設定</a></b>（v1.8.0 測試版，還沒放進正式版）</td><td>麥克風／無障礙（用到才開）</td></tr>
       <tr><td>隱私／自動</td><td>環境隱身（進銀行／超商自動關開發者選項）、相簿守護、假 GPS 定位、自動點擊／掛機腳本、Google 地圖時間軸</td><td>Shizuku／無障礙／寫入安全設定</td></tr>
       <tr><td>⚙ 設定</td><td>Shizuku 與系統權限中心、設定備份與還原、關於</td><td>—</td></tr>
     </table>
@@ -87,6 +92,7 @@
     <p style="font-size:14px;color:#5a6b63">每次改版都會記在這裡。版本號對應 GitHub Release 的 build 編號，<a href="https://github.com/steve19860004/android-enhancer-tw/releases">完整歷史在 Releases</a>。</p>
     <table>
       <tr><th>日期</th><th>版本</th><th>更新內容</th></tr>
+      <tr><td>2026-12-27</td><td>測試版</td><td>v1.8.0 新增<b><a href="#brand">「廠牌特色」分頁</a></b>：甩手機開手電筒和相機、翻面錄音、每個 App 各自設定不關螢幕和亮度。真機測試中，<b>正式版還沒有這一頁</b>。</td></tr>
       <tr><td>2026-12-22</td><td>build-29</td><td>v1.5.0 <a href="#smart-compat">智慧相容模式</a>自動偵測螢幕鍵盤與子母畫面，新增排除清單，保留原有設定。</td></tr>
       <tr><td>2026-12-22</td><td>build-28</td><td>v1.4.0 新增<a href="#smart-compat">智慧相容模式</a>。切換到指定 App 時自動收起浮窗、停止點擊，離開後恢復面板。</td></tr>
       <tr><td>2026-12-22</td><td>build-27</td><td>「通訊」新增<b><a href="#fcm-guard">推播守護（FCM Guard，測試中）</a></b>（v1.3.0，依網友 cychu 建議）：每 15／30／60 分鐘檢查 Google Play 服務並送推播心跳；有 Shizuku 時自動補回電池白名單與小米「不限制名單」、救回被系統停止的 Play 服務。預設關閉</td></tr>
@@ -124,6 +130,34 @@
       <li>配對成功後按「<b>啟動</b>」。開「開機自動啟動」後，之後重開機不用再手動。</li>
     </ol>
     <p class="note"><b>「未找到無線偵錯」、無法啟動？</b>最常見是沒連 Wi-Fi，或沒給 Shizuku-next 通知權限（配對碼靠通知輸入）。vivo／OriginOS 的無線偵錯有時會自己關，關掉再開一次重新配對即可。</p>
+  </section>
+
+  <section id="brand">
+    <h2><span class="n">✦</span>廠牌特色 <small>v1.8.0 測試中</small></h2>
+    <p>把別家手機的好功能，做成各廠牌都能用的版本。三個都<b>不用 Shizuku</b>。</p>
+    <div class="note"><b>正式版還沒有這一頁：</b>目前在模擬手機上測過，還在做真機測試。測好之後會放進正式版，到時按最上面的下載就有。</div>
+    <div class="shots">
+      <figure><img src="toolbox-img/gesture.jpg" width="540" height="1200" alt="甩手機手勢設定畫面" loading="lazy"><figcaption>甩手機手勢</figcaption></figure>
+      <figure><img src="toolbox-img/record.jpg" width="540" height="1200" alt="翻面錄音和每個 App 各自設定畫面" loading="lazy"><figcaption>翻面錄音、每個 App 各自設定</figcaption></figure>
+    </div>
+    <h3>甩手機手勢（Motorola 特色）</h3>
+    <ul>
+      <li><b>像切菜一樣快速劈兩下</b>：開關手電筒。忘了關，10 分鐘後會自動關。</li>
+      <li><b>手腕快速來回轉兩下</b>：開相機。</li>
+      <li>先按「<b>練習看看</b>」，畫面會顯示力道，抓不到感覺就調靈敏度。</li>
+      <li>平常螢幕亮著才有效。想要關著螢幕也能用，可以打開選項，但比較耗電。</li>
+      <li>放在口袋或包包裡不會動作。</li>
+    </ul>
+    <h3>翻面錄音（Nothing 特色）</h3>
+    <ol>
+      <li>按「<b>開始待命</b>」，第一次要允許麥克風。也可以用下拉選單的「翻面錄音」磁貼。</li>
+      <li>把手機<b>螢幕朝下</b>放在桌上，震一下就開始錄。</li>
+      <li>拿起來，震兩下就存好了。檔案在「Recordings → 百寶箱錄音」（Android 11 以下在 Music）。</li>
+    </ol>
+    <p>待命時麥克風沒有開，翻面後才開。重開機後要自己再按一次待命，這是 Android 的規定。</p>
+    <div class="danger"><b>錄音前請先告訴對方。</b></div>
+    <h3>每個 App 各自設定（三星特色）</h3>
+    <p>例如看說明書的 App 不關螢幕、開地圖自動調到最亮。離開那個 App 就恢復，不會改到手機的系統設定。需要開百寶箱的無障礙服務。</p>
   </section>
 
   <section id="line-notify">
