@@ -69,7 +69,7 @@
     <span class="tag">Windows 電腦版 · 用自己的訂閱 · 免費開源</span>
     <h1>AI 指揮中心</h1>
     <p>問一次，幾家 AI 各自作答、互相挑錯，最後給你一份答案，<b>還會列出誰不同意、不同意什麼</b>，由你拍板。用你已經訂閱的帳號，不用另外付 API 費。</p>
-    <a class="cta" href="download/AI-Command-Center-v1.6.0.zip">下載 v1.6.0（Windows）<small>zip 檔約 100 KB，解壓縮後點「安裝.bat」</small></a>
+    <a class="cta" href="download/AI-Command-Center-v1.7.0.zip">下載 v1.7.0（Windows）<small>zip 檔約 100 KB，解壓縮後點「安裝.bat」</small></a>
     <p style="margin-top:14px"><a href="#install" style="color:#f3c9b1">先看安裝步驟 ↓</a></p>
   </div>
 </header>
@@ -78,7 +78,7 @@
 
   <img class="cover" src="aicenter-img/cover.jpg" alt="AI 指揮中心：問一次，幾家 AI 互相挑錯">
 
-  <div class="note"><b>剛開放下載：</b>安裝流程在全新的 Windows 上測過，但各家帳號登入後的完整討論，只在我自己的電腦跑過。裝不起來或怪怪的，請截圖<a href="https://github.com/steve19860004/timeline-macrodroid-guide/issues/new">回報給我</a>（要有 GitHub 帳號）。只想用手機的話，可以試 <a href="aitrio.html">三 AI 協同</a>。</div>
+  <div class="note"><b>剛開放下載：</b>安裝流程在全新的 Windows 上測過，但各家帳號登入後的完整討論，只在我自己的電腦跑過。裝不起來或怪怪的，請截圖<a href="https://github.com/steve19860004/timeline-macrodroid-guide/issues/new">回報給我</a>（要有 GitHub 帳號）。</div>
 
   <section>
     <h2><span class="n">★</span>為什麼要做這個</h2>
@@ -90,7 +90,7 @@
     <h2 id="install"><span class="n">⬇</span>下載和安裝</h2>
     <p>需要 Windows 10 或 11，還有 Claude、ChatGPT、Gemini 其中至少一家的帳號，而且該帳號的方案要能用官方指令版。兩家以上才能互相挑錯。</p>
     <ol>
-      <li><b>下載</b> <a href="download/AI-Command-Center-v1.6.0.zip">AI-Command-Center-v1.6.0.zip</a>。在 zip 上按右鍵 →「內容」，有看到「解除封鎖」就勾起來再按確定。</li>
+      <li><b>下載</b> <a href="download/AI-Command-Center-v1.7.0.zip">AI-Command-Center-v1.7.0.zip</a>。在 zip 上按右鍵 →「內容」，有看到「解除封鎖」就勾起來再按確定。</li>
       <li><b>解壓縮</b>到固定的位置，例如「文件」。之後不要搬走，不然桌面圖示會找不到。</li>
       <li>點兩下<b>「安裝.bat」</b>。電腦沒有 Python 的話會打開下載頁，安裝時一定要勾 <code>Add python.exe to PATH</code>，裝好再點一次「安裝.bat」。</li>
       <li>指揮中心會自己打開。到<b>「成員與設定」</b>，按各家的「安裝」和「登入」。登入在你自己的瀏覽器完成，程式看不到密碼。ChatGPT 要先裝 <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a>。</li>
@@ -141,6 +141,25 @@
   <figure class="big" style="margin-inline:0"><img src="aicenter-img/next.jpg" alt="接著問的畫面" loading="lazy"><figcaption>⑤ 答案下面就能接著問，不用整題重打</figcaption></figure>
 
   <section>
+    <h2 id="relay"><span class="n">➜</span>接力和技能：做出東西用這個</h2>
+    <p>上面的討論適合<b>怕答錯的事</b>。要寫貼文、整理資料這種<b>要做出成品的事</b>，就用接力：一家做一步，前一步的成果自動交給下一步。</p>
+    <table>
+      <tr><th>內建技能</th><th>怎麼接力</th></tr>
+      <tr><td>寫臉書貼文</td><td>Gemini 查重點 → Claude 寫文 → ChatGPT 給開頭和標籤</td></tr>
+      <tr><td>冷氣報價說明</td><td>Claude 寫成客人看得懂的話 → ChatGPT 檢查語氣和金額</td></tr>
+      <tr><td>查資料整理</td><td>Gemini 上網查 → 程式核對連結 → Claude 整理重點</td></tr>
+      <tr><td>交叉審查</td><td>Claude 回答 → ChatGPT 挑錯 → Claude 修正</td></tr>
+    </table>
+    <ul>
+      <li>每一步由誰做，開始前都可以改。也可以<b>做自己的技能</b>，寫 <code>{主題}</code> 就會變成要填的欄位。</li>
+      <li>沒有現成技能的事，「分工」選「接力」，會自動幫你拆成幾步。</li>
+      <li><b>常駐資料</b>：價目表、服務範圍存一次，之後每題自動附上。會送給參加的每一家 AI，請不要放密碼和客人個資。</li>
+    </ul>
+    <figure class="big" style="margin-inline:0"><img src="aicenter-img/skill.jpg" alt="寫臉書貼文技能的畫面" loading="lazy"><figcaption>點技能、填欄位，按「開始接力」</figcaption></figure>
+    <div class="note"><b>接力沒有驗收：</b>不會互相挑錯，成品拿去用之前請自己看一遍，尤其是金額、保固和承諾。</div>
+  </section>
+
+  <section>
     <h2><span class="n">👥</span>誰負責什麼</h2>
     <div class="roles">
       <div class="role r-a"><b>Claude</b><span>主要作答，也負責挑錯或驗收</span></div>
@@ -151,6 +170,7 @@
     <table>
       <tr><th>模式</th><th>什麼時候用</th></tr>
       <tr><td>自動判斷</td><td>平常用這個。簡單題一家回答，其他題大家討論</td></tr>
+      <tr><td>接力</td><td>寫文案、整理資料這類要做出成品的事</td></tr>
       <tr><td>一家回答就好</td><td>單位換算、名詞解釋這類小問題</td></tr>
       <tr><td>一家答、另一家挑錯定稿</td><td>想省額度，又想多一層檢查</td></tr>
       <tr><td>全員討論</td><td>報價、難修的案子、花大錢的決定</td></tr>
@@ -194,7 +214,7 @@
     <h2><span class="n">?</span>常見問題</h2>
     <details>
       <summary>跟「三 AI 協同」有什麼不一樣？</summary>
-      <p><a href="aitrio.html">三 AI 協同</a>重點是<b>分工</b>：把一件事拆給三家各做一段，手機和 Chrome 都能用。AI 指揮中心重點是<b>互相檢查</b>：同一題各自回答再挑錯，只有 Windows 電腦版。</p>
+      <p><a href="aitrio.html">三 AI 協同</a>是比較早的作品，已經停止更新。它的分工接力、技能和常駐資料，v1.7.0 起都整合到 AI 指揮中心了。手機版沒有替代品，還是可以下載，但不會再修。</p>
     </details>
     <details>
       <summary>幾家都同意，答案就一定對嗎？</summary>
@@ -227,6 +247,7 @@
   <section>
     <h2 id="log"><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>v1.7.0</b>（2026-12-28）：新增<b>技能</b>、<b>接力分工</b>和<b>常駐資料</b>，把「三 AI 協同」好用的功能整合進來。</li>
       <li><b>v1.6.0</b>（2026-12-28）：新增<b>接著問</b>和<b>新版通知</b>；修正題目很長時 Gemini 會漏看後半段；沒開 Muse 的人預設讓 ChatGPT 一起討論，才會真的互相挑錯；網頁補上各家帳號規定。<b>用 v1.5.0 的請更新，舊版不會自動通知。</b></li>
       <li><b>v1.5.0</b>（2026-12-28）：<b>第一個公開下載版</b>。新增安裝檔和新手步驟；可以填「你是誰」，各家會用你聽得懂的方式回答；沒有本機 AI、只有一家帳號也能用。</li>
       <li><b>v1.4.0</b>（2026-12-28）：新增<b>「電腦使用中」牌子</b>，好幾個 AI 都會動滑鼠時輪流用，不會搶。</li>
