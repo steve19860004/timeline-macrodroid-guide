@@ -24,7 +24,7 @@ jobs:
           import urllib.request,json,re,time
           B='http://127.0.0.1:8792'
           page=urllib.request.urlopen(B+'/',timeout=20).read().decode()
-          tok=re.search(r'X-Center["\']?\s*:\s*["\']([\w-]+)',page) or re.search(r'TOKEN\s*=\s*["\']([\w-]+)',page)
+          tok=re.search(r'\bT\s*=\s*["\']([\w-]+)',page)
           assert tok, page[page.find('X-Center')-200:page.find('X-Center')+100]
           H={'X-Center':tok.group(1),'Content-Type':'application/json'}
           def api(p,d=None): return json.loads(urllib.request.urlopen(urllib.request.Request(B+p,None if d is None else json.dumps(d).encode(),H),timeout=90).read())
@@ -41,8 +41,8 @@ jobs:
       - name: 重新啟動和關閉
         shell: pwsh
         run: |
-          $t=[regex]::Match((iwr http://127.0.0.1:8792/ -UseBasicParsing).Content,'X-Center["'']?\s*:\s*["'']([\w-]+)|TOKEN\s*=\s*["'']([\w-]+)'); $k=$t.Groups[1].Value+$t.Groups[2].Value
+          $t=[regex]::Match((iwr http://127.0.0.1:8792/ -UseBasicParsing).Content,'\bT\s*=\s*["'']([\w-]+)'); $k=$t.Groups[1].Value
           iwr http://127.0.0.1:8792/api/restart -Method Post -Headers @{'X-Center'=$k} -Body '{}' -UseBasicParsing | Out-Null; Start-Sleep 10
-          $t=[regex]::Match((iwr http://127.0.0.1:8792/ -UseBasicParsing).Content,'X-Center["'']?\s*:\s*["'']([\w-]+)|TOKEN\s*=\s*["'']([\w-]+)'); $k=$t.Groups[1].Value+$t.Groups[2].Value
+          $t=[regex]::Match((iwr http://127.0.0.1:8792/ -UseBasicParsing).Content,'\bT\s*=\s*["'']([\w-]+)'); $k=$t.Groups[1].Value
           iwr http://127.0.0.1:8792/api/quit -Method Post -Headers @{'X-Center'=$k} -Body '{}' -UseBasicParsing | Out-Null; Start-Sleep 5
           Get-Process python* | Format-Table Name,Id; Get-Content "C:\t\AI指揮中心\執行紀錄.txt"
