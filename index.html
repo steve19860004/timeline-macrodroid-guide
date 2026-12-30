@@ -55,7 +55,7 @@
     <span class="tag">Android · 免 root · 繁體中文</span>
     <h1>時間軸助手</h1>
     <p>手機的 Google 地圖顯示「無法在這類裝置上開啟時間軸」？這支小工具會暫時把螢幕調成平板尺寸（640 dp）、強制停止地圖與 Google Play 服務，讓地圖重新判定為「支援」，再把畫面還原回原本大小。免電腦、免 root，一支 App 支援各家手機。</p>
-    <a class="cta" href="https://github.com/steve19860004/timeline-helper-app/releases/latest/download/TimelineHelper.apk" download>下載 Android APK ↓<small id="heroLatest">TimelineHelper.apk（v1.3.2 · 永遠指向最新版）</small></a>
+    <a class="cta" href="https://github.com/steve19860004/timeline-helper-app/releases/latest/download/TimelineHelper.apk" download>下載 Android APK ↓<small id="heroLatest">TimelineHelper.apk（v1.4.0 · 永遠指向最新版）</small></a>
     <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/timeline-helper-app/releases/latest" style="color:var(--mint)">版本說明與歷史版本 →</a></p>
   </div>
 </header>
@@ -64,7 +64,13 @@
 
   <div class="note"><b>⚠️ 重要公告（2026/11/27）：App 簽章已更新（資安強化）。</b>因簽章變更，<b>無法直接覆蓋更新</b>，請先<b>移除舊版</b>再安裝新版（設定會重置）。</div>
 
-  <div class="tip"><b>🆕 v1.3.2（2026/12/18）陸版匯出頁再加強：</b>部分陸版手機從 Google 地圖點「時間軸設定」會點不進去。「開啟匯出時間軸頁面」現在會列出 Google Play 服務裡所有跟時間軸有關的頁面，逐一點開，看到「匯出時間軸資料」的就是正確那頁；診斷資訊也會列出這些頁面名稱，方便回報。</div>
+  <div class="tip"><b>🆕 v1.4.0（2026/12/31，build 23）權限引導＋小米 HyperOS 4：</b>已在小米 14 Pro 陸版 <b>HyperOS 4.0.2（Android 17）</b>用無障礙模式實測，時間軸可以開啟。<br>
+    ・首頁新增<b>「使用前設定」</b>：依廠牌一項一項帶你開權限，查得到的自動打勾。<br>
+    ・頁面被手機擋住時<b>幾秒內就提示</b>（以前要空等 35 秒），手動執行時會先試著自己繞過去。<br>
+    ・修正 HyperOS 4 跑完後<b>畫面沒有自動還原</b>；沒還原成功會自動重試，還是不行就提醒你並附上按鈕。<br>
+    ・沒跑完、Shizuku 沒開時會跳<b>提醒</b>；原本的寬度自動填好，不用自己查。<br>可直接覆蓋更新，更新後請確認無障礙還開著。</div>
+
+  <div class="tip"><b>v1.3.2（2026/12/18）陸版匯出頁再加強：</b>部分陸版手機從 Google 地圖點「時間軸設定」會點不進去。「開啟匯出時間軸頁面」現在會列出 Google Play 服務裡所有跟時間軸有關的頁面，逐一點開，看到「匯出時間軸資料」的就是正確那頁；診斷資訊也會列出這些頁面名稱，方便回報。</div>
 
   <div class="tip"><b>v1.3.1（2026/12/18，build 13）陸版找不到「匯出時間軸資料」修正：</b>陸版 vivo／小米的「設定 → 位置」沒有時間軸選項。時間軸回顧新增「<b>開啟匯出時間軸頁面</b>」按鈕，直接從 Google Play 服務把匯出頁叫出來；診斷資訊也會列出 Play 服務提供的位置頁面，方便回報。</div>
 
@@ -101,9 +107,9 @@
     <h2><span class="n">B</span>無障礙模式（免 Shizuku）</h2>
     <h3>首次設定</h3>
     <ol>
-      <li>到「設定 → 開發人員選項 → 最小寬度」，<b>先截圖記下目前的數字</b>（例如 iQOO 15 是 <code>360</code>）。</li>
-      <li>打開助手，執行方式選 <span class="btn">無障礙</span>，點 <span class="btn">記下我的原始寬度</span> 填入剛才的數字。</li>
-      <li>點 <span class="btn">開啟無障礙設定</span>，啟用「時間軸助手」。</li>
+      <li>打開助手，執行方式選 <span class="btn">無障礙</span>。</li>
+      <li>在最上面的「<b>使用前設定</b>」按 <span class="btn">開始設定</span>，照畫面一項一項開：無障礙、後台彈出介面、自啟動、耗電無限制、通知。</li>
+      <li>「記下原本的畫面寬度」會自動填好（例如 iQOO 15 是 <code>360</code>、小米 14 Pro 是 <code>411</code>），現在的畫面大小就是平常用的話，直接按保存。</li>
     </ol>
     <div class="note"><b>無障礙一開就被關掉／顯示「受限制的設定」？</b>到助手的<b>應用程式資訊 → 右上角「⋮」→ 允許受限制的設定</b>，再回無障礙頁開啟。開啟後不要再去設定頁切換那個開關。</div>
     <h3>執行</h3>
@@ -152,6 +158,11 @@
   <section>
     <h2><span class="n">?</span>疑難排解</h2>
     <div class="card">
+      <details>
+        <summary>小米 HyperOS 4 可以用嗎？跑完桌面卡住？</summary>
+        <p>可以，請用 <b>v1.4.0 以上</b>。小米 14 Pro 陸版 HyperOS 4.0.2 用無障礙模式實測成功；Shizuku 模式和其他機型還沒測過。</p>
+        <p>HyperOS 4 只要改畫面寬度，桌面就會重啟。剛跑完的一兩分鐘內回桌面，可能會卡住或跳「沒有回應」，等一下就會恢復，不是手機壞掉。每日自動執行建議排在不用手機的時間。</p>
+      </details>
       <details>
         <summary>Shizuku／Shizuku-next 怎麼啟動？顯示「未找到無線偵錯」、無法啟動？</summary>
         <p>免 root 啟動 Shizuku 要用「無線偵錯」配對，照順序做：</p>
