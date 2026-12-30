@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>語音操控助手｜用說的操控 Android 手機，急件像來電一樣響（免 root）</title>
+<meta name="description" content="說「把亮度調暗一點」「明天七點叫我起床」，手機直接照做。客人傳 LINE 說漏水、很急，手機像來電一樣響，唸給你聽。免 root。">
+<meta property="og:title" content="語音操控助手｜用說的操控手機">
+<meta property="og:description" content="說「把亮度調暗一點」「明天七點叫我起床」，手機直接照做。客人傳 LINE 說漏水、很急，手機像來電一樣響，唸給你聽。免 root。">
+<meta property="og:image" content="https://steve19860004.github.io/timeline-macrodroid-guide/voicectl-img/ring.jpg">
+<style>
+  *{box-sizing:border-box}
+  :root{--bg:#f5f6f4;--ink:#1a252c;--brand:#1c2830;--brand2:#1b5e86;--accent:#fbbf24;--line:#d8dedb;--soft:#e9edea;--warn:#8a5a00;--warnbg:#fff6e2;--blue:#1c4e8a;--bluebg:#e8f0fb;--red:#9a2b2b;--redbg:#fbecec;--mute:#586670}
+  body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.75 "Noto Sans TC",system-ui,-apple-system,sans-serif}
+  a{color:var(--brand2)}
+  header{background:var(--brand);color:#fff;border-bottom:6px solid var(--accent)}
+  .wrap{max-width:820px;margin:auto;padding:26px 22px}
+  header .wrap{padding:44px 22px}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.08em;color:#fde3a0;border:1px solid #475761;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  h1{font-size:clamp(30px,6.5vw,48px);line-height:1.12;margin:.1em 0 .3em}
+  header p{color:#d9e1e5;margin:.4em 0 1.4em}
+  header p a{color:var(--accent)}
+  .cta{display:inline-block;background:var(--accent);color:#2a2200;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:10px;font-size:18px}
+  .cta:hover{background:#ffd05a}
+  .cta small{display:block;font-weight:400;font-size:12px;color:#5a4a10}
+  section{border-bottom:1px solid var(--line);padding:10px 0 26px}
+  h2{font-size:22px;margin:1.3em 0 .4em;display:flex;align-items:center;gap:10px}
+  h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:15px;display:grid;place-items:center}
+  h3{font-size:17px;margin:1.4em 0 .3em}
+  ol,ul{padding-left:1.4em}
+  li{margin:.5em 0}
+  .note{background:var(--warnbg);border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .note b{color:var(--warn)}
+  .tip{background:var(--bluebg);border:1px solid #bcd4f2;border-left:4px solid #3a7bd5;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:15px}
+  .tip b{color:var(--blue)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  td:first-child{white-space:nowrap;font-weight:600}
+  .soon{display:inline-block;background:#33424c;color:#fff;font-weight:700;padding:13px 26px;border-radius:10px;font-size:18px}.soon small{display:block;font-weight:400;font-size:13px;color:#d9e1e5}
+  .cover{width:100%;height:auto;border-radius:14px;display:block;margin:6px 0 4px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+  figure.big{margin:18px 0}
+  .big img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+  .big figcaption{font-size:14.5px;color:var(--mute);margin-top:8px}
+  details{border-top:1px solid var(--line);padding:4px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:600;padding:10px 0}
+  footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 22px 50px}
+  .back{display:inline-block;margin-bottom:10px;color:#fde3a0;text-decoration:none;font-size:14px}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  .shots figure{margin:0}
+  .shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+  .shots figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.6}
+  @media(max-width:560px){.shots{grid-template-columns:1fr 1fr}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="back" href="index.html">← 回首頁</a><br>
+    <span class="tag">Android · 免 root · 測試中</span>
+    <h1>語音操控助手</h1>
+    <p>說「把亮度調暗一點」「明天七點叫我起床」，手機<b>直接照做</b>。客人傳 LINE 說「漏水」「很急」，手機會<b>像來電一樣響</b>，接起來唸給你聽。</p>
+    <span class="soon">測試中，尚未開放下載<small>真機測試完成後，下載按鈕會放在這裡</small></span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="tip"><b>為什麼做這個：</b>我是冷氣師傅，在梯子上、手髒的時候沒辦法滑手機，急件的 LINE 也常常晚看到。所以請 Claude 幫我做一個用說的就能操作、急件會響的 App。</div>
+
+  <section>
+    <h2><span class="n">▶</span>實際畫面</h2>
+    <div class="shots">
+      <figure><img src="voicectl-img/main.jpg" width="540" height="1200" alt="語音操控助手主畫面" loading="lazy"><figcaption>① 主畫面：按「開始說話」就能下指令</figcaption></figure>
+      <figure><img src="voicectl-img/ring.jpg" width="540" height="1200" alt="AI 來電畫面，提到漏水" loading="lazy"><figcaption>② 客人提到「漏水」，像來電一樣響</figcaption></figure>
+      <figure><img src="voicectl-img/answer.jpg" width="540" height="1200" alt="接聽後可以用說的回覆" loading="lazy"><figcaption>③ 接起來唸給你聽，可以用說的回覆</figcaption></figure>
+    </div>
+    <p style="font-size:14px;color:var(--mute)">以上畫面是在模擬手機上拍的，姓名和訊息都是假資料。</p>
+  </section>
+
+  <section>
+    <h2><span class="n">1</span>用說的操控手機</h2>
+    <table>
+      <tr><th>類別</th><th>可以說什麼</th></tr>
+      <tr><td>螢幕與聲音</td><td>亮度、音量、震動、靜音、勿擾、手電筒</td></tr>
+      <tr><td>系統開關</td><td>Wi-Fi、藍牙、飛航模式、定位、行動數據、熱點、深色模式</td></tr>
+      <tr><td>時間</td><td>「明天七點叫我起床」「倒數十分鐘」</td></tr>
+      <tr><td>電話與簡訊</td><td>「打電話給王先生」會先問你再撥；簡訊幫你填好，由你按傳送</td></tr>
+      <tr><td>App 與導航</td><td>打開 App、切歌、暫停、導航到某個地址</td></tr>
+    </table>
+    <p>付款、刪除、送出這類按鈕，點之前一定先跳出來問你。密碼欄位不讀，也不代打。</p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>AI 來電：急件不漏接</h2>
+    <ul>
+      <li>LINE 訊息出現「漏水」「很急」「跳電」「冒煙」這類字，手機就像來電一樣響。<b>關鍵字可以自己改。</b></li>
+      <li>也可以指定某些人，不管傳什麼都響。</li>
+      <li>接起來會把訊息唸給你聽，可以用說的回覆，送出前會先給你確認。</li>
+      <li>沒接到會再打，你看過訊息就不再響。晚上可以設定不要響。</li>
+    </ul>
+    <div class="note"><b>這不是真的電話：</b>只是手機自己響給你聽，不花電話費。判斷要不要響是在手機裡比對關鍵字，不用 AI 額度。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>需要準備什麼</h2>
+    <ul>
+      <li>Android 手機，不用 root。App 會一步一步帶你開權限，小米和 vivo／iQOO 有各自的說明。</li>
+      <li>只用「AI 來電」和簡單指令，不需要申請 AI。</li>
+      <li>要聽懂比較複雜的話，要自己申請 AI 的 API Key（Gemini 有免費額度；Claude 要另外付費）。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">♥</span>隱私</h2>
+    <ul>
+      <li>下複雜指令時，你說的話（使用 Gemini 聽寫時是錄音）和操作需要的畫面文字，會送到<b>你選的 AI 服務</b>處理。</li>
+      <li>App 沒有自己的伺服器，不收集資料，也沒有廣告。API Key 只存在你的手機。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="log"><span class="n">◷</span>更新紀錄</h2>
+    <ul>
+      <li><b>2026-12-31</b>：介紹網頁上線。App 測試中，目前在模擬手機上測過，真機還在測。</li>
+    </ul>
+  </section>
+
+</main>
+
+<div style="max-width:780px;margin:10px auto 0;padding:0 22px">
+  <a href="support.html?app=voicectl" style="display:block;padding:16px 18px;background:#fff6e2;border:1px solid #f0d99a;border-left:4px solid #e3a93b;border-radius:10px;text-decoration:none;color:#1a252c">
+    <b>☕ 支持開發・回報問題</b><br><span style="font-size:14.5px">工具永久免費、不鎖功能。覺得好用歡迎請我喝杯咖啡；遇到問題或想要新功能，也可以從這裡回報 →</span>
+  </a>
+</div>
+
+<footer>
+  語音操控助手 · 免 root<br>獨立製作，與 LINE、Google、Anthropic 無關
+</footer>
+
+</body>
+</html>
