@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冷氣工程連動套件｜客戶傳訊、通話、預約、報價、保養一條龍</title>
+<meta name="description" content="整合冷氣師傅助手 v1.9.30、線上預約表單、LINE AI 回覆（電腦版＋手機版）與 LINE 通話錄音，從接案到售後保養一次打通。附完整圖片說明與下載連結。">
+<meta property="og:title" content="冷氣工程連動套件｜從接案到保養一條龍">
+<meta property="og:description" content="冷氣師傅助手 × 線上預約表單 × LINE AI 回覆 × LINE 通話錄音，全部免費免 Root，附實機畫面說明。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#0b6bcb;--deep:#07345f;--ice:light-dark(#eef5fc,#0c1a28);--bg:light-dark(#ffffff,#0a141f);--ink:light-dark(#13202d,#e7eef6);--sub:light-dark(#536273,#9fb0c2);--line:light-dark(#d9e3ee,#22364a);--card:light-dark(#fff,#102131);--orange:#ff7a1a;--ok:#18864b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2,h3{line-height:1.18;margin:0}
+h2{font-size:clamp(26px,3.8vw,36px);font-weight:900}
+h3{font-size:21px;font-weight:700}
+p{margin:.6em 0}
+.hero{background:linear-gradient(180deg,var(--blue) 0%,#08509a 100%);color:#fff;position:relative;overflow:hidden;padding:48px 0 42px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.hero .wrap{position:relative}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-bottom:20px;background:rgba(255,255,255,.12);padding:6px 14px 6px 8px;border-radius:999px}
+.brand img{width:28px;height:28px;border-radius:7px}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:900;max-width:16em}
+.hero .lead{font-size:clamp(16px,1.9vw,19px);color:#dcecff;max-width:42em;margin:16px 0 24px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:16px;padding:12px 22px;border-radius:11px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--orange);color:#fff;box-shadow:0 5px 0 #c95700}
+.btn.sec{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.band{padding:48px 0}
+.band.ice{background:var(--ice)}
+.kicker{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);background:light-dark(#e3effc,#122c46);padding:3px 11px;border-radius:999px;margin-bottom:8px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:22px}
+.step{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:12px;padding:14px 14px 12px}
+.step b{display:block;font-size:16px;margin-bottom:4px}
+.step span{font-size:14px;color:var(--sub);display:block}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line)}
+.feat:last-child{border-bottom:0}
+.feat.rev{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.feat.rev .txt{order:2}
+.feat.rev .shots{order:1}
+@media(max-width:860px){.feat,.feat.rev{grid-template-columns:1fr}.feat.rev .txt{order:1}.feat.rev .shots{order:2}}
+.feat ul{margin:10px 0 14px;padding-left:1.3em}
+.feat li{margin:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lnk{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14.5px;padding:8px 14px;border-radius:9px;background:var(--blue);color:#fff}
+.lnk.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shots.one{grid-template-columns:1fr;max-width:360px;margin:0 auto}
+.shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.shots img{width:100%;display:block;aspect-ratio:auto;object-fit:cover;background:#f5f8fb}
+.shots figcaption{padding:7px 10px;font-size:12.5px;color:var(--sub);border-top:1px solid var(--line);text-align:center}
+.note{background:light-dark(#fff6e2,#2b2210);border:1px solid light-dark(#f0d99a,#5c471b);border-left:4px solid #e3a93b;border-radius:10px;padding:12px 16px;font-size:14.5px;margin-top:18px}
+.matrix{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+.matrix th,.matrix td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.matrix th{background:light-dark(#e7f0fa,#13273b)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+footer{background:var(--deep);color:#c7daec;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="aircon-img/icon.png" alt="冷氣師傅助手圖示">冷氣工程連動套件 · 全部免費、免 Root</div>
+    <h1>從客人傳訊、通話到報價保養，一條龍連動</h1>
+    <p class="lead">把你平常最常用的 4 套工具接在一起：<b>冷氣師傅助手（v1.9.30）</b>當核心，串起<b>線上預約表單</b>、<b>LINE AI 回覆（電腦版＋手機版）</b>與<b>LINE 通話錄音</b>，減少漏接案、重複抄單與忘記提醒保養。（註：語音操控助手目前仍在穩定測試，本套件先不納入。）</p>
+    <div class="ctas">
+      <a class="btn pri" href="https://github.com/steve19860004/aircon-pro/releases/latest/download/aircon-pro.apk">下載主核心 APK（v1.9.30）↓</a>
+      <a class="btn sec" href="#suite">往下看全部圖片與連動方式 →</a>
+    </div>
+  </div>
+</header>
+
+<section class="band ice">
+  <div class="wrap">
+    <h2>整個流程怎麼連動？</h2>
+    <div class="flow">
+      <div class="step"><b>① 客人私訊 LINE</b><span>LINE AI 回覆自動讀到客戶冷氣機型與上次保養日，直接擬出專業回覆</span></div>
+      <div class="step"><b>② 客人電話／LINE 通話</b><span>通話錄音存進指定資料夾，冷氣師傅助手自動整理姓名、地址、問題與約定時間</span></div>
+      <div class="step"><b>③ 客人填預約表單</b><span>傳連結讓客人選清洗方案與空檔，或拍照報修，一鍵進收件匣</span></div>
+      <div class="step"><b>④ 現場診斷與施工</b><span>故障碼查詢、10 秒錄音頻譜＋影片雙軌異音／動作拆解</span></div>
+      <div class="step"><b>⑤ 報價、報告、保養提醒</b><span>開報價單／前後對照工作報告，隔年自動提醒老客戶洗冷氣</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="suite">
+  <div class="wrap">
+    <h2>連動工具總覽（附實機畫面說明）</h2>
+
+    <!-- 1. 冷氣師傅助手 -->
+    <div class="feat">
+      <div class="txt">
+        <div class="kicker">核心 App · Android · v1.9.30</div>
+        <h3>1. 冷氣師傅助手（報價＋勘查＋收件匣＋雙軌診斷）</h3>
+        <p>所有客戶、冷氣機型、報價單、工作報告與保養提醒都在這裡集中管理；也是整個連動架構的資料中心。</p>
+        <ul>
+          <li><b>自動收件匣：</b>讀通話錄音資料夾與簡訊，整理出姓名、地址、問題與雙方說好的時間。</li>
+          <li><b>聲音與影片雙軌診斷（v1.9.30 新）：</b>除了即時 10 秒錄音頻譜，現在支援選取實拍 MP4／MOV 影片，在本機對齊「聲音能量／低頻共振」與「畫面震動／動作變化」，支援 0.25x／0.5x 慢動作與 AI 時間軸判讀。</li>
+          <li><b>雙向串接 LINE AI 回覆：</b>把客戶名稱、地區、每台冷氣與上次保養日分享給同一支手機的 LINE AI 回覆（不外流電話與完整地址）。</li>
+        </ul>
+        <div class="links">
+          <a class="lnk" href="https://github.com/steve19860004/aircon-pro/releases/latest/download/aircon-pro.apk">下載 APK ↓</a>
+          <a class="lnk ghost" href="aircon.html">完整教學頁 →</a>
+        </div>
+      </div>
+      <div class="shots">
+        <figure><img src="aircon-img/req.jpg" alt="客戶需求單與自動收件匣" loading="lazy"><figcaption>需求單與自動收件匣：集中管理報修與預約</figcaption></figure>
+        <figure><img src="aircon-img/diag.jpg" alt="聲音與影片雙軌診斷" loading="lazy"><figcaption>聲音／影片雙軌診斷：抓出異音頻段與時間點</figcaption></figure>
+        <figure><img src="aircon-img/quotes.jpg" alt="報價單畫面" loading="lazy"><figcaption>內建 2026 行情，快速開估價單／請款單</figcaption></figure>
+        <figure><img src="aircon-img/report.jpg" alt="工作報告前後對照" loading="lazy"><figcaption>完工報告：前後對照照片＋溫差＋簽名</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- 2. 線上預約表單 -->
+    <div class="feat rev">
+      <div class="txt">
+        <div class="kicker">網頁工具 · 搭配 Google Apps Script（免費）</div>
+        <h3>2. 線上預約・報價填寫表單（<code>acform.html</code>）</h3>
+        <p>不用一直問客人「住哪、幾台、想哪天」。把專屬連結傳給客人，對方填完自動寫進你的試算表、寄 Gmail 通知，並在 Google 日曆加上預約。</p>
+        <ul>
+          <li>「清洗保養」可直接選台數、掛洗／拆洗並即時看價格、挑空檔。</li>
+          <li>「冷氣不冷／漏水／怪聲／安裝」可拍照描述，直接送到《冷氣師傅助手》收件匣待報價。</li>
+        </ul>
+        <div class="links">
+          <a class="lnk" href="acform.html" target="_blank" rel="noopener">預覽表單 →</a>
+          <a class="lnk ghost" href="aircon.html#backend">後台設定教學 →</a>
+        </div>
+      </div>
+      <div class="shots">
+        <figure><img src="aircon-img/form.jpg" alt="客戶線上預約表單" loading="lazy"><figcaption>客戶填單畫面：清楚選擇清洗或報修</figcaption></figure>
+        <figure><img src="aircon-img/survey.jpg" alt="勘查估價畫面" loading="lazy"><figcaption>搭配勘查估價與 2026 行情表快速回覆</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- 3. LINE AI 回覆 -->
+    <div class="feat">
+      <div class="txt">
+        <div class="kicker">接案主力 · Windows 電腦版＋Android 手機版</div>
+        <h3>3. LINE AI 回覆（老客戶資料自動帶入擬稿）</h3>
+        <p>建議電腦開著時用<b>電腦版</b>當主力，外出時由<b>手機版</b>補位。兩邊都會參考《冷氣師傅助手》的客戶檔案（老客戶冷氣機型、上次保養日、最近施工紀錄）來擬回覆草稿。</p>
+        <ul>
+          <li>老客戶再傳訊息時，AI 直接知道「上次幫您保養的是客廳那台日立」。</li>
+          <li>手機版透過 Google 雲端硬碟（appdata）同步客戶資料，保護隱私、不需手動匯出。</li>
+          <li>電腦版連 iPhone 用戶都能搭配使用。</li>
+        </ul>
+        <div class="links">
+          <a class="lnk" href="linepc.html">電腦版教學與下載 →</a>
+          <a class="lnk ghost" href="lineai.html">手機版教學與下載 →</a>
+        </div>
+      </div>
+      <div class="shots">
+        <figure><img src="img/lineai-pc-monitor.jpg" alt="LINE AI 回覆電腦版監看畫面" loading="lazy"><figcaption>電腦版：監看對話並參考過往紀錄擬稿</figcaption></figure>
+        <figure><img src="img/lineai-pc-setup.jpg" alt="LINE AI 回覆電腦版設定畫面" loading="lazy"><figcaption>電腦版設定：自訂口氣與回覆模式</figcaption></figure>
+        <figure><img src="img/lineai-phone-ai.jpg" alt="LINE AI 回覆手機版 AI 擬稿" loading="lazy"><figcaption>手機版：讀通知自動擬稿，外出補位</figcaption></figure>
+        <figure><img src="img/lineai-phone-mode.jpg" alt="LINE AI 回覆手機版串接模式" loading="lazy"><figcaption>手機版設定：開啟與冷氣師傅助手串接</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- 4. LINE 通話錄音 -->
+    <div class="feat rev">
+      <div class="txt">
+        <div class="kicker">通話接案 · Android 免 Root</div>
+        <h3>4. LINE 通話錄音（自動整理成需求單）</h3>
+        <p>客戶直接打 LINE 電話報修時，常忘記地址或約幾點。裝好錄音 App 並把錄音資料夾選進《冷氣師傅助手》，打開 App 就會把新錄音自動整理成需求單，雙方說好的時間才排進日曆。</p>
+        <ul>
+          <li><b>通用版（<code>linerec.html</code>，實驗版 v5.2.0）：</b>適用小米等各廠牌 Android 14 以上。</li>
+          <li><b>陸版 vivo／iQOO 專用版（<code>line.html</code>）：</b>針對陸版系統內建錄音調整；一般電話錄音請選 <code>Recordings/Record/SmartAnswer</code>，LINE 錄音選 <code>Download/錄音</code>。</li>
+          <li>超過約 18 MB 的長錄音會自動略過，並支援設定「不整理的對象」保護家人朋友隱私。</li>
+        </ul>
+        <div class="links">
+          <a class="lnk" href="linerec.html">通用版教學與下載 →</a>
+          <a class="lnk ghost" href="line.html">vivo／iQOO 專用版 →</a>
+        </div>
+      </div>
+      <div class="shots">
+        <figure><img src="aircon-img/care.jpg" alt="保養提醒與客戶清單" loading="lazy"><figcaption>整理好的客戶資料，明年自動提醒保養</figcaption></figure>
+        <figure><img src="aircon-img/codes.jpg" alt="故障碼查詢" loading="lazy"><figcaption>講電話當場也能查故障碼與檢查步驟</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ice">
+  <div class="wrap">
+    <h2>快速對照：什麼情況要裝哪一套？</h2>
+    <table class="matrix">
+      <tr><th>工具</th><th>建議用途</th><th>是否必裝</th></tr>
+      <tr><td><b>冷氣師傅助手</b></td><td>客戶／機型管理、報價單、工作報告、保養提醒、聲音／影片雙軌診斷</td><td>✅ 必裝（核心）</td></tr>
+      <tr><td><b>線上預約表單</b></td><td>給客人自行選清洗項目與時段、拍照報修</td><td>⭐ 強烈建議</td></tr>
+      <tr><td><b>LINE AI 回覆（電腦／手機）</b></td><td>自動參考老客戶紀錄擬 LINE 回覆草稿</td><td>⭐ 常用 LINE 接案推薦</td></tr>
+      <tr><td><b>LINE 通話錄音</b></td><td>錄下 LINE 報修通話，自動整理成需求單與日曆提醒</td><td>選裝（依手機廠牌挑選）</td></tr>
+    </table>
+    <div class="note">
+      <b>💡 為什麼先不放「語音操控助手」？</b><br>
+      語音操控助手（<code>voicectl.html</code>）目前仍在真機穩定度測試階段，為了避免影響現場工作流，等實機穩定後再併入這份連動套件頁。
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>常見問題</h2>
+    <details><summary>串接需要付費或買伺服器嗎？</summary><p>全部 App 免費、免 Root。資料只存在你自己的手機／電腦與你自己的 Google 帳號（Sheets／Calendar／Drive appdata）。AI 額度使用你自己申請的 Gemini API 金鑰。</p></details>
+    <details><summary>順序怎麼設定最省事？</summary><p>① 先裝<b>冷氣師傅助手 v1.9.30</b>並填好店名與 Gemini 金鑰 → ② 設定 <b>LINE AI 回覆</b>並打開與冷氣師傅助手串接 → ③ 有接 LINE 電話需求再裝<b>LINE 通話錄音</b>並選好資料夾。</p></details>
+    <details><summary>老客戶資料會不會把電話或完整地址洩漏給別的 App？</summary><p>不會。冷氣師傅助手只分享「客戶稱呼、地區、冷氣機型、上次保養日與最近施工摘要」，不會傳送電話與完整地址。</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><a href="index.html">← 回工具總覽首頁</a> · 冷氣工程連動套件</span>
+    <a href="support.html?app=aircon">☕ 支持開發・回報問題</a>
+  </div>
+</footer>
+</body>
+</html>
