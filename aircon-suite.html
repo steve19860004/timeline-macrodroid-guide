@@ -181,8 +181,8 @@ footer a{color:#fff}
         </div>
       </div>
       <div class="shots">
-        <figure><img src="aircon-img/care.jpg" alt="保養提醒與客戶清單" loading="lazy"><figcaption>整理好的客戶資料，明年自動提醒保養</figcaption></figure>
-        <figure><img src="aircon-img/codes.jpg" alt="故障碼查詢" loading="lazy"><figcaption>講電話當場也能查故障碼與檢查步驟</figcaption></figure>
+        <figure><img src="aircon-img/care.jpg" alt="冷氣師傅助手保養提醒與客戶清單" loading="lazy"><figcaption>後續畫面（冷氣師傅助手）：整理好的客戶接續排保養提醒</figcaption></figure>
+        <figure><img src="aircon-img/codes.jpg" alt="冷氣師傅助手故障碼查詢" loading="lazy"><figcaption>後續畫面（冷氣師傅助手）：接電話報修當場同步查故障碼</figcaption></figure>
       </div>
     </div>
   </div>
@@ -199,8 +199,11 @@ footer a{color:#fff}
       <tr><td><b>LINE 通話錄音</b></td><td>錄下 LINE 報修通話，自動整理成需求單與日曆提醒</td><td>選裝（依手機廠牌挑選）</td></tr>
     </table>
     <div class="note">
-      <b>💡 為什麼先不放「語音操控助手」？</b><br>
-      語音操控助手（<code>voicectl.html</code>）目前仍在真機穩定度測試階段，為了避免影響現場工作流，等實機穩定後再併入這份連動套件頁。
+      <b>💡 為什麼故意拆成多個小工具，不硬塞成 1 個肥大 App？</b><br>
+      ① 簡訊、日曆、麥克風、錄音、通知讀取全塞進同一個 APK，Android 陸版系統更容易殺後台或提高安裝戒心。<br>
+      ② 通話錄音最吃廠牌與 Android 版本，獨立當外掛才不會拖累主 App 的穩定度與固定簽章。<br>
+      ③ 電腦版 LINE AI 是 Windows，還能跨平台幫 iPhone 用戶擬稿。<br>
+      <span style="opacity:.85">（語音操控助手 <code>voicectl.html</code> 目前仍在測試，先不混入這套流程。）</span>
     </div>
   </div>
 </section>
