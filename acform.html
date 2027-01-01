@@ -89,6 +89,7 @@ label.f{display:block;font-size:15px;color:var(--sub);margin:10px 0 4px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=new URLSearchParams(location.search);
+const SRC=(P.get('src')||P.get('utm_source')||'').slice(0,40);
 const SHOP={n:(P.get('n')||'').slice(0,40),m:(P.get('m')||'').slice(0,20),t:(P.get('t')||'').slice(0,20),l:(P.get('l')||'').slice(0,40)};
 const API=/^(https:\/\/script\.google(usercontent)?\.com\/|http:\/\/localhost:\d+\/)/.test(P.get('api')||'')?P.get('api'):'';
 const WP=(P.get('wp')||'').split(',').map(Number);const HASWP=WP.length===3&&WP.every(n=>n>0);
@@ -237,7 +238,7 @@ $('#back').onclick=()=>{st=Math.max(0,st-1);render()};
 
 function payload(){return{v:1,sid:SID,mode:D.mode,svc:D.mode==='wash'?['wash']:D.svc,kind:D.mode==='wash'?'':D.kind.split('（')[0],brand:D.brand,units:D.mode==='wash'?String(D.wc.split+D.wc.window):D.units,age:D.age,wash:D.wash,
   d:D.mode==='wash'?{}:D.d,wc:D.mode==='wash'?D.wc:null,code:D.code,ping:D.ping,floor:D.floor,name:D.name,phone:D.phone,addr:D.addr,
-  times:(D.mode==='fix'||!API||(SLOT&&SLOT.none))?D.times:[],urgent:D.urgent,note:D.note,ph:PH.length,est:D.mode==='wash'&&HASWP?washCalc().text:'',at:new Date().toISOString().slice(0,16)}}
+  times:(D.mode==='fix'||!API||(SLOT&&SLOT.none))?D.times:[],urgent:D.urgent,note:D.note,ph:PH.length,est:D.mode==='wash'&&HASWP?washCalc().text:'',src:SRC,at:new Date().toISOString().slice(0,16)}}
 function enc(o){const u=new TextEncoder().encode(JSON.stringify(o));let s='';u.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function buildText(short){const L=[];const wash=D.mode==='wash';
   L.push(wash?'【冷氣清洗預約】':'【冷氣問題・估價】');L.push(`稱呼：${D.name||'—'}　電話：${D.phone||'—'}`);if(D.addr)L.push('地址：'+D.addr);
@@ -248,7 +249,7 @@ function buildText(short){const L=[];const wash=D.mode==='wash';
       if(k==='code'&&D.code)a.push('顯示：'+D.code);if(k==='install'&&(D.ping||D.floor))a.push([D.ping&&D.ping+' 坪',D.floor&&D.floor+' 樓'].filter(Boolean).join('、'));if(k==='other'&&D.d.other)a.push(D.d.other);if(a.length)L.push('‧'+name+'：'+a.join('；'))})}
   if(SLOT&&!SLOT.none)L.push('預約時間：'+SLOT.date+' '+SLOT.time);
   else if(D.times.length||D.urgent)L.push('方便時間：'+(D.times.join('、')||'都可以')+(D.urgent?'（'+D.urgent+'）':''));
-  if(D.note)L.push('備註：'+D.note);if(PH.length)L.push(`照片：${PH.length} 張${API?'':'（另外傳）'}`);
+  if(D.note)L.push('備註：'+D.note);if(SRC)L.push('來源：'+SRC);if(PH.length)L.push(`照片：${PH.length} 張${API?'':'（另外傳）'}`);
   if(!short){L.push('');L.push('—— 以下代碼給師傅的 App 讀取，請勿刪除 ——');L.push('#AC1:'+enc(payload()))}
   return L.join('\n')}
 async function loadSlots(){try{const r=await fetch(API+'?action=slots');const j=await r.json();if(!j.ok)throw new Error(j.error);SLOTS=j.slots;SLOTERR=''}catch(e){SLOTS=[];SLOTERR='暫時查不到師傅的空檔，請選「請師傅跟我約時間」，或直接打電話。'}if(steps()[st]==='time')rerender()}
