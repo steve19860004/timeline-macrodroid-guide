@@ -1,0 +1,32 @@
+User-agent: *
+Allow: /
+
+# 明確允許搜尋與 AI 代理檢索公開服務資訊
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://steve19860004.github.io/timeline-macrodroid-guide/sitemap.xml
