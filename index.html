@@ -4,308 +4,164 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>冷氣師傅秉承的工具箱｜Android・Windows 實用工具與教學</title>
-<meta name="description" content="台灣繁體中文、免費、免 Root 的實用工具總覽：冷氣工程連動套件、LINE AI 回覆、通話錄音、AI 指揮中心、台股雷達、即時字幕、漫畫翻譯與時間軸助手。">
-<meta property="og:title" content="冷氣師傅秉承的工具箱｜實用 App 與教學總覽">
-<meta property="og:description" content="全部免費、免 Root、資料留在自己裝置。整理所有工具的教學頁與最新載點。">
+<meta name="description" content="冷氣師傅秉承自己開發的 Android 與 Windows 工具：冷氣報價與保養提醒、LINE AI 回覆、通話錄音、即時字幕、漫畫翻譯。繁體中文，免 Root。">
+<link rel="canonical" href="https://steve19860004.github.io/timeline-macrodroid-guide/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0c3350">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://steve19860004.github.io/timeline-macrodroid-guide/">
+<meta property="og:title" content="冷氣師傅秉承的工具箱">
+<meta property="og:description" content="冷氣師傅秉承自己開發的 Android 與 Windows 工具：冷氣報價與保養提醒、LINE AI 回覆、通話錄音、即時字幕、漫畫翻譯。繁體中文，免 Root。">
+<meta property="og:image" content="https://steve19860004.github.io/timeline-macrodroid-guide/img/og-home.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box}
-  :root{
-    --bg:#f4f7f8;--ink:#14252d;--sub:#526571;--brand:#15332e;--brand2:#0b6bcb;
-    --mint:#88d4ab;--orange:#ff7a1a;--line:#d5dee3;--card:#ffffff;--soft:#e8f0f2;
-    --warnbg:#fff6e2;--warnline:#f0d99a;--warnaccent:#e3a93b;
-  }
-  html{scroll-behavior:smooth}
-  body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.65 "Noto Sans TC",system-ui,-apple-system,sans-serif}
-  a{color:var(--brand2)}
-  header{background:linear-gradient(160deg,#12332d 0%,#0f3b4a 60%,#0b5073 100%);color:#fff;border-bottom:6px solid var(--mint)}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-  header .wrap{padding:46px 20px 38px}
-  .tag{display:inline-block;font-size:13px;letter-spacing:.06em;color:#d6f5e3;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 13px;margin-bottom:14px}
-  h1{font-size:clamp(30px,5.2vw,48px);line-height:1.15;margin:0 0 10px;font-weight:900}
-  header p{color:#dceee7;margin:0 0 22px;max-width:44em;font-size:clamp(15.5px,1.9vw,18px)}
-  .pills{display:flex;flex-wrap:wrap;gap:8px}
-  .pill{display:inline-block;text-decoration:none;color:#eefaf4;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;transition:.15s}
-  .pill:hover{background:var(--mint);color:#0f2f29;border-color:var(--mint)}
-  main{padding:26px 0 36px}
-  .featured{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;background:linear-gradient(135deg,#0b6bcb 0%,#084b8f 100%);color:#fff;border-radius:16px;padding:24px 26px;margin-bottom:28px;box-shadow:0 10px 26px rgba(11,107,203,.16)}
-  @media(max-width:760px){.featured{grid-template-columns:1fr;padding:20px}}
-  .featured .k{display:inline-block;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.18);padding:2px 10px;border-radius:999px;margin-bottom:8px}
-  .featured h2{margin:0 0 8px;font-size:clamp(22px,3vw,29px);font-weight:900}
-  .featured p{margin:0 0 16px;color:#dcecff;font-size:15px}
-  .f-btns{display:flex;flex-wrap:wrap;gap:10px}
-  .f-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:15px;padding:10px 18px;border-radius:10px;background:var(--orange);color:#fff}
-  .f-btn.ghost{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35)}
-  .f-img{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .f-img img{width:100%;height:112px;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.22);background:#fff}
-  .cat{margin:30px 0 8px}
-  .cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;border-bottom:2px solid var(--line);padding-bottom:6px}
-  .cat-head h2{margin:0;font-size:21px;font-weight:900;color:var(--brand)}
-  .cat-head small{color:var(--sub);font-size:13px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-  .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:transform .14s,border-color .14s,box-shadow .14s}
-  .card:hover{transform:translateY(-2px);border-color:var(--brand2);box-shadow:0 8px 20px rgba(20,37,45,.07)}
-  .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-  .card b{font-size:17px;line-height:1.3}
-  .badge{flex:0 0 auto;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--sub);border:1px solid var(--line)}
-  .badge.hot{background:#e3f1fc;color:#0b6bcb;border-color:#bcd9f5}
-  .badge.new{background:#e3f5ec;color:#146c43;border-color:#b8e3cd}
-  .badge.beta{background:#fff3dc;color:#8a5a00;border-color:#f0d49a}
-  .badge.off{background:#f1f3f5;color:#6c757d}
-  .card p{margin:0;color:var(--sub);font-size:14.2px;flex:1}
-  .card .go{margin-top:10px;font-size:13.5px;font-weight:700;color:var(--brand2)}
-  .radar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:28px 0 8px}
-  .radar-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-  .radar-head b{font-size:16px}
-  .radar-head small{color:var(--sub);font-size:12.5px}
-  .radar-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap}
-  .radar-row:first-of-type{border-top:0}
-  .radar-name{font-weight:600;text-decoration:none}
-  .radar-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--sub)}
-  .support{display:block;margin:24px 0 4px;padding:16px 20px;background:var(--warnbg);border:1px solid var(--warnline);border-left:4px solid var(--warnaccent);border-radius:12px;text-decoration:none;color:var(--brand)}
-  .support b{font-size:16px}
-  .support span{display:block;font-size:14px;color:#4f4a37;margin-top:2px}
-  footer{color:var(--sub);font-size:13.5px;text-align:center;padding:24px 20px 44px}
-  footer a{color:var(--brand2)}
+*{box-sizing:border-box}
+:root{--navy:#0c3350;--ink:#10222e;--sub:#4a5c68;--line:#d2dbe1;--low:#1a75bb;--high:#c92f26;--paper:#fff;--frost:#eef3f6}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16.5px/1.7 "Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif;text-wrap:pretty}
+a{color:var(--low);text-underline-offset:.22em}
+:focus-visible{outline:3px solid #f2c230;outline-offset:3px}
+h1,h2,h3,p,ul,ol{margin:0;padding:0} ul,ol{list-style:none}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px;padding-bottom:18px;font-size:15.5px}
+nav b{font-weight:700} nav div{display:flex;gap:26px}
+nav a{color:#dbe8f0;text-decoration:none;padding:6px 0} nav a:hover{color:#fff;text-decoration:underline}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end}
+.htext{align-self:center;padding:40px 0 72px}
+h1{font-size:clamp(38px,5.6vw,66px);line-height:1.16;font-weight:900;letter-spacing:-.01em}
+h1 span{display:block}
+.htext p{margin-top:22px;max-width:31em;color:#dbe8f0;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:700;text-decoration:none;background:#fff;color:var(--navy)}
+.btn:hover{background:#dbe8f0} .btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #7f9db2} .btn.line:hover{background:#164564}
+.manifold{display:block;width:100%;max-width:460px;margin:0 auto;font-family:inherit}
+.needle{transform:rotate(var(--d));animation:settle 1.5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes settle{from{transform:rotate(-135deg)}}
+@media(prefers-reduced-motion:reduce){.needle{animation:none}html{scroll-behavior:auto}}
+h2{font-size:clamp(27px,3.4vw,38px);line-height:1.3;font-weight:900}
+.lead{margin-top:10px;color:var(--sub);max-width:40em}
+.flow{background:var(--frost);padding:72px 0 76px}
+.flow ol{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:36px}
+.flow img{display:block;width:100%;height:auto;aspect-ratio:78/100;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--line);background:#fff}
+.flow h3{font-size:19px;margin-top:16px} .flow li p{margin:4px 0 8px;color:var(--sub);font-size:15.5px}
+.flow li a{font-weight:700;font-size:15.5px}
+.tools{padding-top:76px;padding-bottom:40px}
+.group{display:grid;grid-template-columns:270px 1fr;gap:40px;margin-top:44px;border-top:2px solid var(--ink);padding-top:18px}
+.group h3{font-size:21px;line-height:1.4} .ghead p{color:var(--sub);font-size:15px;margin-top:4px}
+.group li+li{border-top:1px solid var(--line)}
+.group li a{display:grid;grid-template-columns:12.5em 1fr auto;gap:4px 22px;align-items:baseline;padding:15px 8px;color:inherit;text-decoration:none}
+.group li:first-child a{padding-top:4px}
+.group li a:hover{background:var(--frost)} .group li a:hover .name{text-decoration:underline}
+.name{font-weight:700;color:var(--low);font-size:17px;line-height:1.5} .desc{color:var(--sub);font-size:15.5px}
+.tagx{font-size:14px;color:var(--ink);white-space:nowrap;text-align:right;min-width:5.5em}
+.tagx.beta{color:#a33a12;font-weight:700} .tagx.off{color:#68777f}
+.about{background:var(--navy);color:#fff;margin-top:56px;padding:68px 0}
+.about .w{display:grid;grid-template-columns:1.2fr .8fr;gap:56px}
+.about p{color:#dbe8f0;margin-top:14px;max-width:36em} .about .acts{margin-top:24px}
+.help{border-left:6px solid #f2c230;padding-left:26px;align-self:start} .help h3{font-size:21px} .help a{color:#fff;font-weight:700}
+footer{padding:26px 0 40px;color:var(--sub);font-size:15px} footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+@media(max-width:900px){.group{grid-template-columns:1fr;gap:14px}.flow ol{grid-template-columns:repeat(2,1fr)}.about .w{grid-template-columns:1fr;gap:40px}}
+@media(max-width:700px){
+ .w{padding-left:20px;padding-right:20px} nav b{display:none} nav div{gap:20px;justify-content:space-between;width:100%}
+ .hgrid{grid-template-columns:1fr;gap:0} .htext{padding:22px 0 34px} .htext p{font-size:17px} .manifold{max-width:290px}
+ .flow,.tools{padding-top:52px} .flow ol{gap:26px 16px} .flow h3{font-size:17.5px}
+ .group li a{grid-template-columns:1fr auto;padding:14px 0} .desc{grid-column:1/-1;grid-row:2}
+}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="wrap">
-    <span class="tag">免費 · 免 Root · 資料留在自己裝置 · 台灣繁體中文</span>
-    <h1>冷氣師傅秉承的工具箱</h1>
-    <p>這裡整理我自己開發、日常真的在用的 Android 與 Windows 小工具——從冷氣接案報價、LINE AI 回覆，到字幕、翻譯與效率輔助，點進去就能看教學與下載最新版。</p>
-    <div class="pills">
-      <a class="pill" href="#aircon">❄️ 冷凍空調連動</a>
-      <a class="pill" href="#line">💬 LINE 與通話</a>
-      <a class="pill" href="#ai">🤖 AI 與效率</a>
-      <a class="pill" href="#media">🎬 影音與手機工具</a>
-      <a class="pill" href="#other">🎮 親子與遊戲</a>
+<header class="hero">
+  <nav class="w" aria-label="主選單"><b>冷氣師傅秉承的工具箱</b><div><a href="#tools">全部工具</a><a href="#about">關於我</a><a href="support.html">回報問題</a><a href="pinsheng/">冷氣服務</a></div></nav>
+  <div class="w hgrid">
+    <div class="htext">
+      <h1><span>冷氣師傅秉承</span><span>的工具箱</span></h1>
+      <p>我是冷氣師傅，也把工作和生活上用得到的工具做成 App。這裡有每個工具的教學和最新版下載，手機不用 Root。</p>
+      <div class="acts"><a class="btn" href="#tools">看全部工具</a><a class="btn line" href="aircon.html">下載冷氣師傅助手</a></div>
     </div>
+    <svg class="manifold" viewBox="0 0 460 400" role="img" aria-label="冷媒壓力錶組：左邊藍色低壓錶、右邊紅色高壓錶">
+<path d="M110 296C110 350 60 340 60 400" fill="none" stroke="#2b8fd6" stroke-width="13"/>
+<path d="M350 296C350 350 400 340 400 400" fill="none" stroke="#d8392f" stroke-width="13"/>
+<path d="M230 296V400" fill="none" stroke="#f2c230" stroke-width="13"/>
+<rect x="98" y="190" width="24" height="50" fill="#9fb0ba"/><rect x="338" y="190" width="24" height="50" fill="#9fb0ba"/>
+<rect x="56" y="232" width="348" height="48" rx="6" fill="#c9d4da"/>
+<rect x="22" y="238" width="36" height="36" rx="5" fill="#2b8fd6"/><rect x="402" y="238" width="36" height="36" rx="5" fill="#d8392f"/>
+<rect x="99" y="278" width="22" height="26" fill="#9fb0ba"/><rect x="219" y="278" width="22" height="26" fill="#9fb0ba"/><rect x="339" y="278" width="22" height="26" fill="#9fb0ba"/>
+<circle cx="110" cy="104" r="96" fill="#1a75bb"/><circle cx="110" cy="104" r="84" fill="#fff"/><line x1="64.7" y1="149.3" x2="55.6" y2="158.4" stroke="#10222e" stroke-width="2.6"/><text x="73.9" y="145.1" text-anchor="middle" font-size="14" font-weight="700" fill="#10222e">0</text><line x1="43.4" y1="125.6" x2="36.8" y2="127.8" stroke="#10222e" stroke-width="1.3"/><line x1="40.9" y1="93.0" x2="33.9" y2="92.0" stroke="#10222e" stroke-width="1.3"/><line x1="53.4" y1="62.9" x2="47.7" y2="58.7" stroke="#10222e" stroke-width="1.3"/><line x1="78.2" y1="41.6" x2="75.0" y2="35.4" stroke="#10222e" stroke-width="1.3"/><line x1="110.0" y1="40.0" x2="110.0" y2="27.0" stroke="#10222e" stroke-width="2.6"/><text x="110.0" y="58.0" text-anchor="middle" font-size="14" font-weight="700" fill="#10222e">1</text><line x1="141.8" y1="41.6" x2="145.0" y2="35.4" stroke="#10222e" stroke-width="1.3"/><line x1="166.6" y1="62.9" x2="172.3" y2="58.7" stroke="#10222e" stroke-width="1.3"/><line x1="179.1" y1="93.0" x2="186.1" y2="92.0" stroke="#10222e" stroke-width="1.3"/><line x1="176.6" y1="125.6" x2="183.2" y2="127.8" stroke="#10222e" stroke-width="1.3"/><line x1="155.3" y1="149.3" x2="164.4" y2="158.4" stroke="#10222e" stroke-width="2.6"/><text x="146.1" y="145.1" text-anchor="middle" font-size="14" font-weight="700" fill="#10222e">2</text><text x="110" y="148" text-anchor="middle" font-size="12" fill="#4a5c68">MPa</text><text x="110" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#1a75bb">低壓</text><g class="needle" style="--d:-12.1deg;transform-origin:110px 104px"><path d="M106 120L108.8 38h2.4L114 120z" fill="#10222e"/></g><circle cx="110" cy="104" r="7" fill="#10222e"/><circle cx="350" cy="104" r="96" fill="#c92f26"/><circle cx="350" cy="104" r="84" fill="#fff"/><line x1="304.7" y1="149.3" x2="295.6" y2="158.4" stroke="#10222e" stroke-width="2.6"/><text x="313.9" y="145.1" text-anchor="middle" font-size="14" font-weight="700" fill="#10222e">0</text><line x1="283.4" y1="125.6" x2="276.8" y2="127.8" stroke="#10222e" stroke-width="1.3"/><line x1="286.8" y1="94.0" x2="273.9" y2="92.0" stroke="#10222e" stroke-width="2.6"/><text x="299.6" y="101.0" text-anchor="middle" font-size="14" font-weight="700" fill="#10222e">1</text><line x1="293.4" y1="62.9" x2="287.7" y2="58.7" stroke="#10222e" stroke-width="1.3"/><line x1="320.9" y1="47.0" x2="315.0" y2="35.4" stroke="#10222e" stroke-width="2.6"/><text x="326.8" y="63.6" text-anchor="middle" font-size="14" font-weight="700" fill="#10222e">2</text><line x1="350.0" y1="34.0" x2="350.0" y2="27.0" stroke="#10222e" stroke-width="1.3"/><line x1="379.1" y1="47.0" x2="385.0" y2="35.4" stroke="#10222e" stroke-width="2.6"/><text x="373.2" y="63.6" text-anchor="middle" font-size="14" font-weight="700" fill="#10222e">3</text><line x1="406.6" y1="62.9" x2="412.3" y2="58.7" stroke="#10222e" stroke-width="1.3"/><line x1="413.2" y1="94.0" x2="426.1" y2="92.0" stroke="#10222e" stroke-width="2.6"/><text x="400.4" y="101.0" text-anchor="middle" font-size="14" font-weight="700" fill="#10222e">4</text><line x1="416.6" y1="125.6" x2="423.2" y2="127.8" stroke="#10222e" stroke-width="1.3"/><line x1="395.3" y1="149.3" x2="404.4" y2="158.4" stroke="#10222e" stroke-width="2.6"/><text x="386.1" y="145.1" text-anchor="middle" font-size="14" font-weight="700" fill="#10222e">5</text><text x="350" y="148" text-anchor="middle" font-size="12" fill="#4a5c68">MPa</text><text x="350" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#c92f26">高壓</text><g class="needle" style="--d:10.3deg;transform-origin:350px 104px"><path d="M346 120L348.8 38h2.4L354 120z" fill="#10222e"/></g><circle cx="350" cy="104" r="7" fill="#10222e"/></svg>
   </div>
 </header>
-
-<main class="wrap">
-
-  <section class="featured" aria-label="精選整合套件">
-    <div>
-      <span class="k">推薦主力 · 一條龍整合頁</span>
-      <h2>❄️ 冷氣工程連動套件</h2>
-      <p>把<b>冷氣師傅助手（v1.9.33，含影片雙軌異音診斷）</b>、<b>線上預約表單</b>、<b>LINE AI 回覆</b>與<b>LINE 通話錄音</b>串在一起，從接案到隔年保養提醒一次打通。附完整實機圖片說明。</p>
-      <div class="f-btns">
-        <a class="f-btn" href="aircon-suite.html">看完整連動介紹 →</a>
-        <a class="f-btn ghost" href="https://github.com/steve19860004/aircon-pro/releases/latest/download/aircon-pro.apk">下載主核心 APK</a>
-      </div>
-    </div>
-    <div class="f-img">
-      <img src="aircon-img/req.jpg" alt="冷氣師傅助手收件匣" loading="lazy">
-      <img src="aircon-img/diag.jpg" alt="聲音與影片雙軌診斷" loading="lazy">
-      <img src="img/lineai-pc-monitor.jpg" alt="LINE AI 回覆電腦版" loading="lazy">
-      <img src="aircon-img/report.jpg" alt="前後對照工作報告" loading="lazy">
-    </div>
-  </section>
-
-  <!-- 1. 冷凍空調 -->
-  <section class="cat" id="aircon">
-    <div class="cat-head">
-      <h2>❄️ 冷凍空調與接案工具</h2>
-      <small>從線上預約、現場診斷到報價與保養提醒</small>
-    </div>
-    <div class="grid">
-      <a class="card" href="aircon-suite.html">
-        <div class="card-top"><b>冷氣工程連動套件</b><span class="badge hot">整合總覽</span></div>
-        <p>一次看懂冷氣師傅助手 × 預約表單 × LINE AI 回覆 × 通話錄音怎麼互相連動，附實機截圖。</p>
-        <span class="go">前往查看 →</span>
-      </a>
-      <a class="card" href="aircon.html">
-        <div class="card-top"><b>冷氣師傅助手</b><span class="badge new">v1.10.37</span></div>
-        <p>報價單、勘查估價、保養提醒、故障碼、工作報告，新增「雲端同步＋電腦後台」，可以用電腦打報價。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-      <a class="card" href="acform.html">
-        <div class="card-top"><b>線上預約・報價表單</b><span class="badge">網頁工具</span></div>
-        <p>讓客人自行選清洗方案與空檔，或拍照報修，自動寫進試算表與 Google 日曆。</p>
-        <span class="go">預覽表單 →</span>
-      </a>
-      <a class="card" href="hvac3d.html">
-        <div class="card-top"><b>冷凍空調 3D 圖解</b><span class="badge new">免費試用</span></div>
-        <p>用會動的 3D 看冷媒怎麼流、四通閥怎麼切換，附丙級官方學科題庫和模擬考。手機電腦直接開。</p>
-        <span class="go">介紹與試用 →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 2. LINE 與通話 -->
-  <section class="cat" id="line">
-    <div class="cat-head">
-      <h2>💬 LINE 與通話自動化</h2>
-      <small>電腦主力＋手機補位，接案不漏訊</small>
-    </div>
-    <div class="grid">
-      <a class="card" href="linepc.html">
-        <div class="card-top"><b>LINE AI 回覆 電腦版</b><span class="badge hot">建議主力</span></div>
-        <p>Windows 讀 LINE 電腦版，參考過去對話與客戶紀錄擬稿回覆（iPhone 用戶也能搭）。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-      <a class="card" href="lineai.html">
-        <div class="card-top"><b>LINE AI 回覆 手機版</b><span class="badge">外出補位</span></div>
-        <p>Android 讀通知自動擬稿，與冷氣師傅助手雙向同步客戶機型與上次保養日。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-      <a class="card" href="linerec.html">
-        <div class="card-top"><b>LINE 通話錄音（通用版）</b><span class="badge beta">實驗版</span></div>
-        <p>小米等各廠牌 Android 14 以上免 Root 自動錄 LINE 通話，可串接冷氣師傅助手收件匣。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-      <a class="card" href="line.html">
-        <div class="card-top"><b>LINE 通話錄音（vivo／iQOO）</b><span class="badge">陸版專用</span></div>
-        <p>針對陸版 vivo 與 iQOO 系統調整的 LINE 通話自動錄音教學與下載。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 3. AI 與效率 -->
-  <section class="cat" id="ai">
-    <div class="cat-head">
-      <h2>🤖 AI 與效率工具</h2>
-      <small>多 AI 協作、情報分析與隨手記錄</small>
-    </div>
-    <div class="grid">
-      <a class="card" href="aicenter.html">
-        <div class="card-top"><b>AI 指揮中心</b><span class="badge new">Windows</span></div>
-        <p>讓 Claude／Gemini／ChatGPT／Muse 各自作答、核對連結、互相挑錯並接力完成任務；新增工作台，打一次問題送給幾家。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-      <a class="card" href="stockradar.html">
-        <div class="card-top"><b>台股 AI 雷達</b><span class="badge">手機＋電腦</span></div>
-        <p>AI 台股情報、選股、財報重點與買賣提醒，支援持股監控。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-      <a class="card" href="flashnote.html">
-        <div class="card-top"><b>一鍵閃記</b><span class="badge">Android</span></div>
-        <p>按一下記下畫面上的時間、地址、電話與取件碼，直接加行事曆、導航或撥號。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-      <a class="card" href="workbench.html">
-        <div class="card-top"><b>平板工作台</b><span class="badge">Android 平板</span></div>
-        <p>右下角一滑把 App 變成浮動小窗，點一下換位、工作組一按全開。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-      <a class="card" href="voicectl.html">
-        <div class="card-top"><b>語音操控助手</b><span class="badge beta">測試版</span></div>
-        <p>用說的操控手機、打 LINE 電話、查行程排行程，急件像來電一樣響。目前仍在真機測試中。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 4. 影音與手機工具 -->
-  <section class="cat" id="media">
-    <div class="cat-head">
-      <h2>🎬 影音、翻譯與手機工具</h2>
-      <small>免 Root 解決日常手機痛點</small>
-    </div>
-    <div class="grid">
-      <a class="card" href="subtitle.html">
-        <div class="card-top"><b>即時繁中字幕</b><span class="badge">手機＋電腦</span></div>
-        <p>任何影片自動上台灣繁體中文字幕，電腦版另支援 AI 整理重點。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-      <a class="card" href="manga.html">
-        <div class="card-top"><b>漫畫翻譯機</b><span class="badge">離線 AI</span></div>
-        <p>日漫、韓漫、美漫自動翻成台灣繁體中文，手機離線免費不限次數。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-      <a class="card" href="timeline.html">
-        <div class="card-top"><b>時間軸助手</b><span class="badge">Android</span></div>
-        <p>修復手機 Google 地圖顯示「無法在這類裝置上開啟時間軸」的問題，免電腦免 Root。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-      <a class="card" href="toolbox.html">
-        <div class="card-top"><b>免 Root 百寶箱</b><span class="badge">陸版手機</span></div>
-        <p>陸版手機常用問題的多合一設定與輔助工具。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-      <a class="card" href="mapsmic.html">
-        <div class="card-top"><b>Google 地圖麥克風修復</b><span class="badge">一鍵引導</span></div>
-        <p>解決陸版手機 Google 地圖語音搜尋沒反應的問題。</p>
-        <span class="go">查看引導 →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 5. 親子與遊戲 -->
-  <section class="cat" id="other">
-    <div class="cat-head">
-      <h2>🎮 親子、遊戲與封存專案</h2>
-      <small>娛樂工具與停止維護的舊專案</small>
-    </div>
-    <div class="grid">
-      <a class="card" href="cutepets.html">
-        <div class="card-top"><b>萌寵樂園</b><span class="badge">離線無廣告</span></div>
-        <p>適合 3–6 歲小朋友的可愛動物互動遊戲，完全離線、無廣告。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-      <a class="card" href="riftcoach.html">
-        <div class="card-top"><b>激鬥峽谷戰術輔助</b><span class="badge">純本機</span></div>
-        <p>對局倒數、小地圖警示與賽後復盤，無網路權限、不自動點擊。</p>
-        <span class="go">教學與下載 →</span>
-      </a>
-      <a class="card" href="aitrio.html">
-        <div class="card-top"><b>三 AI 協同</b><span class="badge off">已停更</span></div>
-        <p>舊版工具（下載保留）；電腦端請改用功能更完整的「AI 指揮中心」。</p>
-        <span class="go">查看舊頁 →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 動態 GitHub 更新狀態 -->
-  <div class="radar" id="appsRadar" style="display:none">
-    <div class="radar-head">
-      <b>📡 各專案 GitHub 動態</b>
-      <small id="radarUpdated"></small>
-    </div>
-    <div id="radarList"></div>
+<main>
+  <section class="flow"><div class="w">
+    <h2>一張冷氣工單，從預約跑到隔年保養</h2>
+    <p class="lead">冷氣師傅助手、預約表單、LINE AI 回覆和通話錄音可以連在一起用，客人的資料不用重打。</p>
+    <ol>
+      <li><img src="aircon-img/form.jpg" alt="冷氣問題填寫單畫面" width="780" height="1560" loading="lazy"><h3>客人線上預約</h3><p>客人自己選方案和時段，或拍照報修，需求會進到手機收件匣。</p><a href="acform.html">看預約表單</a></li>
+      <li><img src="aircon-img/diag.jpg" alt="聲音診斷畫面" width="780" height="1560" loading="lazy"><h3>到場診斷</h3><p>錄下運轉聲音比對異常頻率，也能直接查故障碼。</p><a href="aircon.html">看冷氣師傅助手</a></li>
+      <li><img src="aircon-img/survey.jpg" alt="現場勘查估價畫面" width="780" height="1560" loading="lazy"><h3>現場估價</h3><p>勾選機型、銅管長度和配件，當場算出總價，轉成估價單。</p><a href="aircon.html">看估價功能</a></li>
+      <li><img src="aircon-img/care.jpg" alt="客戶保養提醒畫面" width="780" height="1560" loading="lazy"><h3>隔年保養提醒</h3><p>記住每台機器上次保養日，到期用 LINE 提醒客人。</p><a href="aircon-suite.html">看完整流程</a></li>
+    </ol>
+  </div></section>
+  <div class="tools w" id="tools">
+    <h2>全部工具</h2>
+    <section class="group" id="aircon">
+      <div class="ghead"><h3>冷凍空調與接案</h3><p>從線上預約、現場診斷到報價與保養提醒</p></div>
+      <ul>
+        <li><a href="aircon-suite.html"><span class="name">冷氣工程連動套件</span><span class="desc">一次看懂冷氣師傅助手 × 預約表單 × LINE AI 回覆 × 通話錄音怎麼互相連動，附實機截圖。</span><span class="tagx hot">整合總覽</span></a></li>
+        <li><a href="aircon.html"><span class="name">冷氣師傅助手</span><span class="desc">報價單、勘查估價、保養提醒、故障碼、工作報告，新增「雲端同步＋電腦後台」，可以用電腦打報價。</span><span class="tagx new">v1.10.37</span></a></li>
+        <li><a href="acform.html"><span class="name">線上預約・報價表單</span><span class="desc">讓客人自行選清洗方案與空檔，或拍照報修，自動寫進試算表與 Google 日曆。</span><span class="tagx ">網頁工具</span></a></li>
+        <li><a href="hvac3d.html"><span class="name">冷凍空調 3D 圖解</span><span class="desc">用會動的 3D 看冷媒怎麼流、四通閥怎麼切換，附丙級官方學科題庫和模擬考。手機電腦直接開。</span><span class="tagx new">免費試用</span></a></li>
+      </ul>
+    </section>
+    <section class="group" id="line">
+      <div class="ghead"><h3>LINE 與通話</h3><p>電腦主力＋手機補位，接案不漏訊</p></div>
+      <ul>
+        <li><a href="linepc.html"><span class="name">LINE AI 回覆 電腦版</span><span class="desc">Windows 讀 LINE 電腦版，參考過去對話與客戶紀錄擬稿回覆（iPhone 用戶也能搭）。</span><span class="tagx hot">建議主力</span></a></li>
+        <li><a href="lineai.html"><span class="name">LINE AI 回覆 手機版</span><span class="desc">Android 讀通知自動擬稿，與冷氣師傅助手雙向同步客戶機型與上次保養日。</span><span class="tagx ">外出補位</span></a></li>
+        <li><a href="linerec.html"><span class="name">LINE 通話錄音（通用版）</span><span class="desc">小米等各廠牌 Android 14 以上免 Root 自動錄 LINE 通話，可串接冷氣師傅助手收件匣。</span><span class="tagx beta">實驗版</span></a></li>
+        <li><a href="line.html"><span class="name">LINE 通話錄音（vivo／iQOO）</span><span class="desc">針對陸版 vivo 與 iQOO 系統調整的 LINE 通話自動錄音教學與下載。</span><span class="tagx ">陸版專用</span></a></li>
+      </ul>
+    </section>
+    <section class="group" id="ai">
+      <div class="ghead"><h3>AI 與效率</h3><p>多 AI 協作、情報分析與隨手記錄</p></div>
+      <ul>
+        <li><a href="aicenter.html"><span class="name">AI 指揮中心</span><span class="desc">讓 Claude／Gemini／ChatGPT／Muse 各自作答、核對連結、互相挑錯並接力完成任務；新增工作台，打一次問題送給幾家。</span><span class="tagx new">Windows</span></a></li>
+        <li><a href="stockradar.html"><span class="name">台股 AI 雷達</span><span class="desc">AI 台股情報、選股、財報重點與買賣提醒，支援持股監控。</span><span class="tagx ">手機＋電腦</span></a></li>
+        <li><a href="flashnote.html"><span class="name">一鍵閃記</span><span class="desc">按一下記下畫面上的時間、地址、電話與取件碼，直接加行事曆、導航或撥號。</span><span class="tagx ">Android</span></a></li>
+        <li><a href="workbench.html"><span class="name">平板工作台</span><span class="desc">右下角一滑把 App 變成浮動小窗，點一下換位、工作組一按全開。</span><span class="tagx ">Android 平板</span></a></li>
+        <li><a href="voicectl.html"><span class="name">語音操控助手</span><span class="desc">用說的操控手機、打 LINE 電話、查行程排行程，急件像來電一樣響。目前仍在真機測試中。</span><span class="tagx beta">測試版</span></a></li>
+      </ul>
+    </section>
+    <section class="group" id="media">
+      <div class="ghead"><h3>影音、翻譯與手機</h3><p>免 Root 解決日常手機痛點</p></div>
+      <ul>
+        <li><a href="subtitle.html"><span class="name">即時繁中字幕</span><span class="desc">任何影片自動上台灣繁體中文字幕，電腦版另支援 AI 整理重點。</span><span class="tagx ">手機＋電腦</span></a></li>
+        <li><a href="manga.html"><span class="name">漫畫翻譯機</span><span class="desc">日漫、韓漫、美漫自動翻成台灣繁體中文，手機離線免費不限次數。</span><span class="tagx ">離線 AI</span></a></li>
+        <li><a href="timeline.html"><span class="name">時間軸助手</span><span class="desc">修復手機 Google 地圖顯示「無法在這類裝置上開啟時間軸」的問題，免電腦免 Root。</span><span class="tagx ">Android</span></a></li>
+        <li><a href="toolbox.html"><span class="name">免 Root 百寶箱</span><span class="desc">陸版手機常用問題的多合一設定與輔助工具。</span><span class="tagx ">陸版手機</span></a></li>
+        <li><a href="mapsmic.html"><span class="name">Google 地圖麥克風修復</span><span class="desc">解決陸版手機 Google 地圖語音搜尋沒反應的問題。</span><span class="tagx ">一鍵引導</span></a></li>
+      </ul>
+    </section>
+    <section class="group" id="other">
+      <div class="ghead"><h3>親子、遊戲與舊專案</h3><p>娛樂工具與停止維護的舊專案</p></div>
+      <ul>
+        <li><a href="cutepets.html"><span class="name">萌寵樂園</span><span class="desc">適合 3–6 歲小朋友的可愛動物互動遊戲，完全離線、無廣告。</span><span class="tagx ">離線無廣告</span></a></li>
+        <li><a href="riftcoach.html"><span class="name">激鬥峽谷戰術輔助</span><span class="desc">對局倒數、小地圖警示與賽後復盤，無網路權限、不自動點擊。</span><span class="tagx ">純本機</span></a></li>
+        <li><a href="aitrio.html"><span class="name">三 AI 協同</span><span class="desc">舊版工具（下載保留）；電腦端請改用功能更完整的「AI 指揮中心」。</span><span class="tagx off">已停更</span></a></li>
+      </ul>
+    </section>
   </div>
-
-  <!-- 單一支持開發卡片 -->
-  <a class="support" href="support.html">
-    <b>☕ 支持開發・回報問題</b>
-    <span>所有工具永久免費、不鎖功能。覺得好用歡迎請我喝杯咖啡；遇到問題或想要新功能，也可以從這裡回報 →</span>
-  </a>
-
+  <section class="about" id="about"><div class="w">
+    <div><h2>我是秉承，品盛冷氣行的師傅</h2>
+      <p>我不是工程師出身。這些工具是我用 AI 一步一步做出來的，自己日常也在用。</p>
+      <p>冷氣要安裝、清洗或維修，也可以直接找我。服務台北市、新北市和桃園市，價目公開。</p>
+      <div class="acts"><a class="btn" href="pinsheng/">看冷氣服務與價目</a></div></div>
+    <div class="help"><h3>工具用不起來？</h3><p>把遇到的狀況告訴我，也可以許願想要的功能。覺得好用，歡迎請我喝杯咖啡。</p><p><a href="support.html">回報問題或支持開發</a></p></div>
+  </div></section>
 </main>
-
-<footer>
-  冷氣師傅秉承的工具箱 · 免費 · 免 Root · 所有教學頁與原始碼皆託管於 <a href="https://github.com/steve19860004">GitHub</a>
-</footer>
-
-<script>
-(function(){
-  const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const box = document.getElementById("appsRadar");
-  const list = document.getElementById("radarList");
-  const upd = document.getElementById("radarUpdated");
-  fetch("apps-status.json?t=" + Math.floor(Date.now() / 60000))
-    .then(r => r.ok ? r.json() : null)
-    .then(d => {
-      if (!d || !Array.isArray(d.apps) || !d.apps.length) return;
-      if (d.updated_at) upd.textContent = "資料更新：" + d.updated_at.slice(0, 10);
-      list.innerHTML = d.apps.slice(0, 10).map(a => {
-        const page = a.repo === "timeline-helper-app" ? "timeline.html" : (a.page || a.url);
-        const rel = a.latest_release ? `<span class="badge">${esc(a.latest_release.tag)}</span>` : "";
-        return `<div class="radar-row">
-          <a class="radar-name" href="${esc(page)}">${esc(a.title || a.repo)}</a>
-          <div class="radar-meta">${rel}<span>${esc(a.language || "")}</span><span>更新 ${esc((a.pushed_at || "").slice(0, 10))}</span></div>
-        </div>`;
-      }).join("");
-      box.style.display = "block";
-    })
-    .catch(() => {});
-})();
-</script>
+<footer><div class="w"><span>冷氣師傅秉承的工具箱</span><span>原始碼與下載檔放在 <a href="https://github.com/steve19860004">GitHub</a></span></div></footer>
 </body>
 </html>
