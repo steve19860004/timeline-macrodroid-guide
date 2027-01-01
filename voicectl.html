@@ -51,6 +51,13 @@
   .shots figure{margin:0}
   .shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
   .shots figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.6}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+  .toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px;text-decoration:none}
+  section{scroll-margin-top:12px}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;padding:0;list-style:none}
+  .feat li{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px}
+  .feat b{display:block;font-size:16.5px;margin-bottom:2px}
+  @media(max-width:560px){.feat{grid-template-columns:1fr}}
   @media(max-width:560px){.shots{grid-template-columns:1fr 1fr}td:first-child{white-space:normal}}
 </style>
 </head>
@@ -61,7 +68,7 @@
     <a class="back" href="index.html">← 回首頁</a><br>
     <span class="tag">Android · 免 root · 測試版</span>
     <h1>語音操控助手</h1>
-    <p>說「把亮度調暗一點」「明天七點叫我起床」，手機<b>直接照做</b>。客人傳 LINE 說「漏水」「很急」，手機會<b>像來電一樣響</b>，接起來唸給你聽。</p>
+    <p>說「把亮度調暗一點」「明天七點叫我起床」，手機<b>直接照做</b>。客人傳 LINE 說「漏水」「很急」，手機會<b>像來電一樣響</b>，接起來唸給你聽。也能用說的打 LINE 電話、查行程、排行程。</p>
     <a class="cta" href="https://github.com/steve19860004/voice-phone-control-app/raw/main/VoiceControl.apk" download>下載測試版 APK ↓<small>VoiceControl.apk（永遠指向最新版）· 約 23 MB</small></a>
     <p style="margin-top:14px;font-size:14px"><a href="https://github.com/steve19860004/voice-phone-control-app">版本說明 →</a></p>
   </div>
@@ -73,54 +80,145 @@
 
   <div class="tip"><b>為什麼做這個：</b>我是冷氣師傅，在梯子上、手髒的時候沒辦法滑手機，急件的 LINE 也常常晚看到。所以請 Claude 幫我做一個用說的就能操作、急件會響的 App。</div>
 
+  <nav class="toc" aria-label="本頁目錄">
+    <a href="#start">怎麼安裝</a><a href="#say">可以說什麼</a><a href="#line">打 LINE 電話</a><a href="#ring">急件來電</a><a href="#aircon">冷氣師傅專用</a><a href="#offline">離線使用</a><a href="#faq">常見問題</a><a href="#log">更新紀錄</a>
+  </nav>
+
+  <section>
+    <h2><span class="n">★</span>它能幫你做什麼</h2>
+    <ul class="feat">
+      <li><b>🎤 用說的操控手機</b>亮度、音量、藍牙、鬧鐘、開 App，說一句就做，也能一句話做好幾件事。</li>
+      <li><b>📞 急件像來電一樣響</b>LINE 訊息提到「漏水」「很急」就響，接起來唸給你聽。</li>
+      <li><b>💬 用說的打 LINE 電話</b>說「用 LINE 打給陳小明」，問過你之後自己找好友、按通話。</li>
+      <li><b>❄️ 查行程、排行程</b>搭配冷氣師傅助手，用說的查客人電話、導航、新增行程。</li>
+      <li><b>👂 講錯、聽錯也懂</b>「量度調案一點」會當成「亮度調暗一點」，不確定就讓你點選。</li>
+      <li><b>📴 可以離線用（測試中）</b>把聽寫和 AI 下載到手機裡，不用網路也能下簡單指令。</li>
+    </ul>
+  </section>
+
   <section>
     <h2><span class="n">▶</span>實際畫面</h2>
     <div class="shots">
       <figure><img src="voicectl-img/main.jpg" width="540" height="1200" alt="語音操控助手主畫面" loading="lazy"><figcaption>① 主畫面：按「開始說話」就能下指令</figcaption></figure>
       <figure><img src="voicectl-img/ring.jpg" width="540" height="1200" alt="AI 來電畫面，提到漏水" loading="lazy"><figcaption>② 客人提到「漏水」，像來電一樣響</figcaption></figure>
       <figure><img src="voicectl-img/answer.jpg" width="540" height="1200" alt="接聽後可以用說的回覆" loading="lazy"><figcaption>③ 接起來唸給你聽，可以用說的回覆</figcaption></figure>
+      <figure><img src="voicectl-img/ready.jpg" width="540" height="1200" alt="權限全部打勾，可以按鈕試響" loading="lazy"><figcaption>④ 權限一步一步帶你開，開好可以馬上試響</figcaption></figure>
+      <figure><img src="voicectl-img/aircon.jpg" width="540" height="1200" alt="可以這樣說的指令清單，包含冷氣師傅助手" loading="lazy"><figcaption>⑤ 主畫面就有可以照著說的例子</figcaption></figure>
+      <figure><img src="voicectl-img/offline.jpg" width="540" height="1200" alt="AI 與語音設定，可下載離線聽寫和本地 AI" loading="lazy"><figcaption>⑥ 選 AI、下載離線聽寫的設定頁</figcaption></figure>
     </div>
     <p style="font-size:14px;color:var(--mute)">以上畫面是在模擬手機上拍的，姓名和訊息都是假資料。</p>
   </section>
 
-  <section>
-    <h2><span class="n">1</span>用說的操控手機</h2>
+  <section id="start">
+    <h2><span class="n">1</span>怎麼安裝</h2>
+    <ol>
+      <li>用手機按最上面的<b>「下載測試版 APK」</b>，下載完點開安裝。手機問「是否允許安裝未知應用程式」時，選允許。</li>
+      <li>打開 App，選你想先用哪一個：<b>「AI 來電」</b>或<b>「用說的操控手機」</b>。另一個之後再設定也可以。</li>
+      <li>照畫面一步一步開權限，一次只做一件事，開好會自動打勾。</li>
+      <li>開關是灰的、按不動？這是 Android 在擋自己下載的 App。App 會教你到「應用程式資訊」→ 右上角 ⋮ →「允許受限制的設定」，解除一次就好。</li>
+      <li>按「🎤 開始說話」，說說看<b>「打開手電筒」</b>。</li>
+    </ol>
+    <h3>更快叫出麥克風</h3>
+    <ul>
+      <li><b>懸浮麥克風</b>：主畫面按「開啟懸浮麥克風」，在別的 App 裡點一下就能說話。</li>
+      <li><b>下拉通知欄</b>：編輯快速設定，把「語音操控」拖進去。</li>
+      <li><b>長按電源鍵或首頁鍵</b>：部分手機可以在「預設 App → 數位助理」選這支 App。</li>
+    </ul>
+    <h3>小米、vivo／iQOO 要多做的事</h3>
     <table>
-      <tr><th>類別</th><th>可以說什麼</th></tr>
-      <tr><td>螢幕與聲音</td><td>亮度、音量、震動、靜音、勿擾、手電筒</td></tr>
-      <tr><td>系統開關</td><td>Wi-Fi、藍牙、飛航模式、定位、行動數據、熱點、深色模式</td></tr>
-      <tr><td>時間</td><td>「明天七點叫我起床」「倒數十分鐘」</td></tr>
-      <tr><td>電話與簡訊</td><td>「打電話給王先生」會先問你再撥；簡訊幫你填好，由你按傳送</td></tr>
-      <tr><td>App 與導航</td><td>打開 App、切歌、暫停、導航到某個地址</td></tr>
+      <tr><th>手機</th><th>要開的地方</th></tr>
+      <tr><td>小米／HyperOS</td><td>「其他權限」打開「鎖定螢幕顯示」和「後台彈出界面」；再打開「自啟動」，省電策略選「無限制」。</td></tr>
+      <tr><td>vivo／iQOO</td><td>「單項權限設定」打開「鎖屏顯示」和「後台彈出界面」；再打開「自啟動」，允許「背景高耗電」。</td></tr>
     </table>
-    <p>付款、刪除、送出這類按鈕，點之前一定先跳出來問你。密碼欄位不讀，也不代打。</p>
+    <p>沒開的話，手機可能會偷偷把 App 關掉，隔天急件就不響了。App 裡的引導會帶你到這些地方。</p>
   </section>
 
-  <section>
-    <h2><span class="n">2</span>AI 來電：急件不漏接</h2>
+  <section id="say">
+    <h2><span class="n">2</span>可以說什麼</h2>
+    <table>
+      <tr><th>類別</th><th>照著說就可以</th></tr>
+      <tr><td>螢幕與聲音</td><td>「亮度調到三十」「螢幕太亮了」「音量開到最大」「切換成震動」「打開手電筒」</td></tr>
+      <tr><td>系統開關</td><td>「開藍牙」「關 Wi-Fi」「開飛航模式」，還有定位、行動數據、熱點、深色模式</td></tr>
+      <tr><td>時間</td><td>「明天早上七點叫我起床」「倒數十分鐘」「十分鐘後打給我，說要去接小孩」</td></tr>
+      <tr><td>電話與簡訊</td><td>「打電話給媽媽」，會先問你再撥</td></tr>
+      <tr><td>唸訊息</td><td>「有誰傳訊息給我」會唸出未讀的 LINE 和簡訊，驗證碼不唸（要開讀取通知）</td></tr>
+      <tr><td>App 與導航</td><td>「打開 LINE」「下一首歌」「在地圖找台北車站」「在 YouTube 找周杰倫」</td></tr>
+      <tr><td>口算</td><td>「三千五加一千二」「一萬二打九折」「三千五含稅」</td></tr>
+      <tr><td>要用 AI 的</td><td>「導航到台北車站」<br>「傳簡訊給小明說我晚點到」：幫你填好，由你按傳送<br>「幫我把開發者選項打開」：看著畫面一步一步幫你點（只有雲端 AI 可以）</td></tr>
+    </table>
     <ul>
-      <li>LINE 訊息出現「漏水」「很急」「跳電」「冒煙」這類字，手機就像來電一樣響。<b>關鍵字可以自己改。</b></li>
+      <li><b>一句話做好幾件事</b>：用「然後」接起來，像「打開藍牙然後音量調到五十」。</li>
+      <li><b>自訂口令</b>：例如設定「上工」等於「音量調到最大，然後今天行程」，以後說「上工」就照順序做。</li>
+      <li><b>聽錯了可以教</b>：按「✏️ 聽錯了，我改字」，下次就直接懂。</li>
+      <li>除了最後一列，照例句說都不用 AI，<b>沒申請 Key 也能用</b>。換比較複雜的說法才會用到 AI。</li>
+    </ul>
+    <div class="tip"><b>不會亂按：</b>付款、刪除、送出這類按鈕，點之前一定先跳出來問你。密碼欄位不讀，也不代打；認得出來的銀行、支付和密碼管理 App 也不會去操作。</div>
+  </section>
+
+  <section id="line">
+    <h2><span class="n">3</span>用說的打 LINE 電話</h2>
+    <ol>
+      <li>說「用 LINE 打給陳小明」，想視訊就說「打視訊給陳小明」。</li>
+      <li>App 先問你是不是要打給這個人，按確定才會繼續。</li>
+      <li>它會自己打開 LINE、找到好友、按下通話，大約 10～20 秒，過程先別碰畫面。</li>
+    </ol>
+    <p>名字聽成同音字也找得到，但會再問一次。要先開無障礙服務。LINE 改版後畫面不同的話，可能會暫時失效。</p>
+  </section>
+
+  <section id="ring">
+    <h2><span class="n">4</span>AI 來電：急件不漏接</h2>
+    <ul>
+      <li>LINE 訊息出現「漏水」「很急」「跳電」「冒煙」這類字，手機就像來電一樣響。<b>關鍵字可以自己改</b>，也能設定「不急」「修好了」這類字不要響。</li>
       <li>也可以指定某些人，不管傳什麼都響。</li>
-      <li>接起來會把訊息唸給你聽，可以用說的回覆，送出前會先給你確認。</li>
-      <li>沒接到會再打，你看過訊息就不再響。晚上可以設定不要響。</li>
+      <li>接起來會把訊息唸給你聽，可以用說的回覆（要先設定 AI），送出前會先給你確認。正在忙就按「10 分鐘後再提醒」。</li>
+      <li>沒接到 3 分鐘後會再打，最多再打 2 次；你看過訊息就不再響。晚上可以設定不要響。</li>
+      <li>手機常開靜音的人，可以勾「手機靜音也要響」，改用鬧鐘的音量。</li>
     </ul>
-    <div class="note"><b>這不是真的電話：</b>只是手機自己響給你聽，不花電話費。判斷要不要響是在手機裡比對關鍵字，不用 AI 額度。</div>
+    <div class="note"><b>這不是真的電話：</b>只是手機自己響給你聽，不花電話費。判斷要不要響是在手機裡比對關鍵字，不用 AI 額度。它只讀得到通知上的字，所以 LINE 要開「顯示訊息內容」；貼圖、照片和語音訊息讀不出來。</div>
   </section>
 
-  <section>
-    <h2><span class="n">3</span>需要準備什麼</h2>
-    <ul>
-      <li>Android 手機，不用 root。App 會一步一步帶你開權限，小米和 vivo／iQOO 有各自的說明。</li>
-      <li>只用「AI 來電」和簡單指令，不需要申請 AI。</li>
-      <li>要聽懂比較複雜的話，要自己申請 AI 的 API Key（Gemini 有免費額度；Claude 要另外付費）。</li>
-      <li><b>不想連網（測試中）</b>：可以把聽寫和 AI 下載到手機裡，說的話不用送出去。本地 AI 比較適合新一點的手機，只做單一步驟的指令，複雜的還是雲端 AI 比較準。</li>
-    </ul>
+  <section id="aircon">
+    <h2><span class="n">5</span>冷氣師傅專用：查行程、排行程</h2>
+    <p>有裝<a href="aircon.html">冷氣師傅助手</a>的話，在車上、梯子上都能用說的查：</p>
+    <table>
+      <tr><th>想做什麼</th><th>照著說就可以</th></tr>
+      <tr><td>看行程</td><td>「今天行程」「這禮拜有幾件」「下一個客人是誰」</td></tr>
+      <tr><td>出發、聯絡</td><td>「導航去下一個客人」「打給下一個客人」「王小姐的電話」</td></tr>
+      <tr><td>排行程</td><td>「明天下午兩點王小姐洗冷氣兩台」，唸給你確認才排進去，撞期會提醒</td></tr>
+      <tr><td>排錯了</td><td>「取消剛剛排的」</td></tr>
+      <tr><td>找工作</td><td>「還有哪些沒排」「誰該保養了」</td></tr>
+    </table>
+    <p>第一次用，要先到冷氣師傅助手的設定，在「自動收件匣」勾選「讓語音操控助手用講的查行程和客人」。要排行程，再勾「也讓它用講的新增行程」（冷氣師傅助手要 v1.9.34 以上）。</p>
+    <p>查到的客人資料只顯示在你的手機上，不會送給 AI。</p>
+  </section>
+
+  <section id="offline">
+    <h2><span class="n">6</span>要不要申請 AI、能不能離線</h2>
+    <table>
+      <tr><th>用法</th><th>適合誰</th></tr>
+      <tr><td>不設定 AI</td><td>只用急件來電、照例句下簡單指令。免費，也不用申請任何東西。</td></tr>
+      <tr><td>Gemini</td><td>想講得比較隨性、要它一步一步代點。自己到 aistudio.google.com 申請 Key，有免費額度。</td></tr>
+      <tr><td>Claude</td><td>已經有 Claude API 的人。要另外儲值，用多少付多少。</td></tr>
+      <tr><td>離線聽寫</td><td>手機內建語音沒反應（有些陸版手機會這樣），或不想把聲音傳出去。下載約 240 MB。</td></tr>
+      <tr><td>本地 AI</td><td>想完全不連網。下載約 2.6 GB，建議 8 GB 以上記憶體的手機；比雲端容易聽錯，也不能一步一步代點。</td></tr>
+    </table>
+    <p>離線聽寫和本地 AI 預設都是關的，要自己到「AI 與語音設定」下載，建議用 Wi-Fi。</p>
+  </section>
+
+  <section id="faq">
+    <h2><span class="n">?</span>常見問題</h2>
+    <details><summary>要 root 嗎？哪些手機能裝？</summary><p>不用 root。Android 8 以上都能安裝；同音字修正要 Android 10 以上。</p></details>
+    <details><summary>按了麥克風沒反應、一直聽不到？</summary><p>有些陸版手機的內建語音辨識不會回應。到「AI 與語音設定」下載「離線聽寫」，或把語音輸入方式改成「Gemini 聽寫」。</p></details>
+    <details><summary>昨天會響，今天不響了？</summary><p>多半是被手機的省電功能關掉。回到主畫面按「重新檢查權限」，再照上面小米、vivo／iQOO 的表格檢查。重開機後無障礙服務也可能被關掉，要再打開。</p></details>
+    <details><summary>可以喊一聲就叫它出來嗎？</summary><p>不行，這是刻意不做的。一直開著麥克風很耗電，也會跟其他 App 搶麥克風。請用懸浮麥克風或快速設定。</p></details>
+    <details><summary>要付錢嗎？</summary><p>App 永久免費、沒有廣告、不鎖功能。只有你自己選用 Claude，或 Gemini 超過免費額度又有開付費時，AI 公司才會向你收費。</p></details>
   </section>
 
   <section>
     <h2><span class="n">♥</span>隱私</h2>
     <ul>
       <li>下複雜指令時，你說的話（使用 Gemini 聽寫時是錄音）和操作需要的畫面文字，會送到<b>你選的 AI 服務</b>處理。</li>
+      <li>急件比對、唸未讀訊息、查冷氣師傅助手，都在手機裡處理，<b>訊息內容和客人資料不會送給 AI</b>。</li>
       <li>App 沒有自己的伺服器，不收集資料，也沒有廣告。API Key 只存在你的手機。</li>
     </ul>
   </section>
@@ -128,6 +226,7 @@
   <section>
     <h2 id="log"><span class="n">◷</span>更新紀錄</h2>
     <ul>
+      <li><b>2027-01-01</b>：介紹網頁補上安裝步驟、可以照著說的例句、打 LINE 電話、冷氣師傅用法、離線比較和常見問題（App 沒有改版）。</li>
       <li><b>v1.10.0 測試版</b>（2027-01-01）：<b>用說的新增行程</b>。說「明天下午兩點王小姐洗冷氣兩台」，App 會把日期、星期、時間、客人、地址唸給你確認，按確定才排進冷氣師傅助手的日曆；前後半小時有別的行程會提醒撞期。少講時間或客人會問你，接著補一句就好；排錯了說「取消剛剛排的」。需要冷氣師傅助手 v1.9.34 以上，並在它的設定勾選「也讓它用講的新增行程」。</li>
       <li><b>v1.9.0 測試版</b>（2027-01-01）：<b>用說的打 LINE 電話</b>。說「用 LINE 打給陳小明」，App 會先問你，再自己打開 LINE、找好友、按語音通話（要開無障礙服務，約 10～20 秒，過程先別碰畫面）。名字聽成同音字也找得到，但會再問一次是不是這位。電話簿裡沒有的人，也會問你要不要改用 LINE 打。LINE 改版後畫面不同，可能會失效。</li>
       <li><b>v1.8.0 測試版</b>（2027-01-01）：<b>講錯、聽錯也懂</b>。「量度調案一點」會當成「亮度調暗一點」；「呃、那個、幫我」會略過；還不確定就跳出「你是不是要：」讓你點，點過會記住，下次直接懂。聽錯也可以按「✏️ 聽錯了，我改字」教它（在設定頁看得到，也能全部忘掉）。另外，用名字打給手機聯絡人不用 AI，撥出前一定先問；「螢幕太亮了」「太小聲」也聽得懂。同音字修正需要 Android 10 以上。</li>
