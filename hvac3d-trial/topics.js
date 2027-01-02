@@ -202,10 +202,10 @@ topic({
 chapter('完整版');
 
 topic({
-  id: 'more', t: '還有 34 個主題', cam: [-20, 14], fit: [11.6, 6.4], at: [0, -.2, 0],
+  id: 'more', t: '還有 36 個主題', cam: [-20, 14], fit: [11.6, 6.4], at: [0, -.2, 0],
   k: '你現在看的是免費試用版。完整版還在準備中。',
-  p: ['全部 41 個 3D 主題，包括室內機和室外機拆解、看錶抓故障、過熱度過冷度、充氮焊接、變頻、熱泵、冷凍庫和台灣法規。', '一步一步看的導覽，加上「換你判斷」的情境題。', '丙級術科三站，照步驟看 3D 該怎麼做、哪裡會被扣分。', '600 多題官方題附重點說明，答錯可以直接跳到對應的 3D。', '可以印出來的隨身卡和試運轉檢查表，整本都有朗讀。', '156 題觀念題，每題都有解說。試用版放了 28 題。'],
-  x: `<div class="poll" id="poll"><h3>花 10 秒告訴我你的想法</h3><p>完整版如果要付費，你會考慮嗎？</p><div class="pk" data-k="buy"><button>會考慮</button><button>看價錢</button><button>不會</button></div><p>最想看哪些主題？可以選好幾個</p><div class="pk" data-k="top"><button>室內機拆解</button><button>室外機拆解</button><button>看錶抓故障</button><button>過熱度</button><button>充氮焊接</button><button>變頻與定頻</button><button>熱泵暖氣與除霜</button><button>冷凍庫與冷藏庫</button><button>壓縮機三個接點怎麼量</button><button>電容與起動</button><button>第一站：電冰箱系統處理</button><button>第二站：分離式安裝</button><button>第三站：故障診斷</button><button>冷媒回收</button></div><button class="more cp" id="pollCopy"><span>複製我的回答</span><span aria-hidden="true">→</span></button><p id="pollSay" role="status">選好後按複製，貼到貼文底下留言，或傳回給分享連結給你的人。這個網頁不會收集你的資料。</p><textarea id="pollText" readonly hidden aria-label="你的回答"></textarea></div>`,
+  p: ['全部 43 個 3D 主題，包括國際牌變形金剛和富士通的拆解、看錶抓故障、過熱度過冷度、充氮焊接、變頻、熱泵、冷凍庫和台灣法規。', '一步一步看的導覽，加上「換你判斷」的情境題。', '丙級術科三站，照步驟看 3D 該怎麼做、哪裡會被扣分。', '600 多題官方題附重點說明，答錯可以直接跳到對應的 3D。', '可以印出來的隨身卡和試運轉檢查表，整本都有朗讀。', '160 題觀念題，每題都有解說。試用版放了 28 題。'],
+  x: `<div class="poll" id="poll"><h3>花 10 秒告訴我你的想法</h3><p>完整版如果要付費，你會考慮嗎？</p><div class="pk" data-k="buy"><button>會考慮</button><button>看價錢</button><button>不會</button></div><p>最想看哪些主題？可以選好幾個</p><div class="pk" data-k="top"><button>國際牌「變形金剛」拆解</button><button>富士通室內機拆解</button><button>室內機拆解</button><button>室外機拆解</button><button>看錶抓故障</button><button>過熱度</button><button>充氮焊接</button><button>變頻與定頻</button><button>熱泵暖氣與除霜</button><button>冷凍庫與冷藏庫</button><button>壓縮機三個接點怎麼量</button><button>電容與起動</button><button>第一站：電冰箱系統處理</button><button>第二站：分離式安裝</button><button>第三站：故障診斷</button><button>冷媒回收</button></div><button class="more cp" id="pollCopy"><span>複製我的回答</span><span aria-hidden="true">→</span></button><p id="pollSay" role="status">選好後按複製，貼到貼文底下留言，或傳回給分享連結給你的人。這個網頁不會收集你的資料。</p><textarea id="pollText" readonly hidden aria-label="你的回答"></textarea></div>`,
   build(S) {
     S.floor(-2.6); const g = S.group([0, -2.5, 0], () => { S.cyl(4.6, .2, C.dk, [0, 0, 0], { seg: 72 }); S.cyl(4.7, .08, C.ye, [0, -.08, 0], { seg: 72 }); });
     const ring = S.group([0, 0, 0], () => { S.group([-2.6, -.95, 0], () => S.outdoor([0, 0, 0])); S.comp([0, -1.2, 2.4], 1); S.tank([2.7, -1.3, .6]); S.gauge([0, -.6, -2.5]); });
