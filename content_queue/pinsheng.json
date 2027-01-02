@@ -1,5 +1,5 @@
 {
   "description": "品盛冷氣行新冷氣題材佇列。規則：只有出現 status 為 pending 的新題材，或 muse_insights.json 有更新且尚未發過的日期，才會觸發發文；沒有新題材就跳過，不每日硬發。",
-  "lastPostedInsightDate": "2026-12-31",
+  "lastPostedInsightDate": "2027-01-01",
   "items": []
 }
