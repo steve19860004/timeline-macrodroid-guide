@@ -1,8 +1,10 @@
-// 免費試用版：6 個主題
+// 免費試用版：7 個主題
 const R1 = v => v.toFixed(1), R2 = v => v.toFixed(2);
 const kg = p => (p * 10.1972).toFixed(1), psi = p => Math.round(p * 145.04);
 const RC = { R32: '#e0342b', R410A: '#c2468f', R22: '#1f9d55', R134a: '#1d63d8' }, RN = Object.keys(RC);
 const MIC = k => k < .32 ? 760000 * Math.pow(24000 / 760000, k / .32) : k < .66 ? 24000 - 5000 * (k - .32) / .34 : 19000 * Math.pow(400 / 19000, (k - .66) / .34);
+const lcd = (b, lines, c = '#ffd21f') => b.paint((x, W, H) => { x.fillStyle = '#191a1c'; x.fillRect(0, 0, W, H); x.textAlign = 'center'; lines.forEach(([s, y, z, k]) => { x.fillStyle = k || c; x.font = `900 ${z}px ` + FONT; x.fillText(s, W / 2, y); }); });
+const dmm = (S, p) => S.group(p, g => { S.box(2, 3.3, .7, C.ye, [0, 0, 0]); g.d = S.board(1.6, .85, [0, .95, .37], null, { bare: true }); S.cyl(.5, .16, C.bk, [0, -.4, .38], { ax: 'z' }); S.box(.09, .42, .06, C.wh, [0, -.25, .5]); [-.4, .4].forEach((x, i) => S.cyl(.11, .1, i ? C.hg : C.bk, [x, -1.3, .38], { ax: 'z' })); });
 
 chapter('冷凍循環');
 
@@ -139,13 +141,71 @@ topic({
   }
 });
 
+chapter('拆解與維修');
+
+topic({
+  id: 'discharge', t: '電容的危險：先放電', cam: [-12, 9], fit: [10.4, 6.8], at: [0, 0, 0],
+  k: '電源關了，電容裡面還是有電。先等、再放電、量過沒電，才可以伸手。',
+  ctl: [{ id: 'm', name: '怎麼做', v: 0, opt: ['放著等', '放電電路壞了', '用電阻放電', '用螺絲起子'] }, { id: 'n', name: '斷電後過了', v: 1, min: 0, max: 15, step: 1, fmt: v => v + ' 分鐘', show: v => v.m < 2 }],
+  f: [['220 V 整流後', '直流約 311 V'], ['等多久', '10 分鐘以上'], ['可以動手', '20 V 以下']],
+  p: ['<b>變頻板最危險。</b>東芝的手冊寫，斷電後大電容還有直流 280 到 380 V；日立寫大約 360 V。', '大金和三菱的手冊都要求，斷電後<b>等 10 分鐘以上</b>才可以拆。', '<b>等完一定要量。</b>放電電路壞掉時，等再久都不會降。三菱的標準是量到 20 V 以下才動手。', '<b>降不下來：</b>用放電棒，或 100 Ω、40 W 的電阻，接在電容正負兩端 10 秒以上，再量一次。', '<b>有人觸電：</b>先關掉電源，不要用手去拉他，打 119。'],
+  tb: [['哪裡會有電', '要注意'], ['變頻板的大電容', '等 10 分鐘，再量直流電壓'], ['定頻機的運轉電容', '線圈斷線或線拔掉後，電會留在裡面'], ['電路板的金屬端子', '跟大電容相通，一樣會電到'], ['被風吹動的室外風扇', '有些機型會再充電，先固定扇葉']],
+  n: '不要用螺絲起子直接短路。電流一瞬間衝出來，會噴火花、燙傷手、打壞板子；附近有 R32 洩漏，還可能起火。每台的放電方法不同，先看那台的維修手冊。',
+  steps: [
+    { t: '關了電，裡面還有電', s: '電容像一個小水塔，把電存在裡面。電源關掉、燈不亮，裡面還是滿的。', v: { n: 0 }, look: [-1.9, .5, 0, 1.3] },
+    { t: '變頻板最危險', s: '220 V 整流之後，是直流三百多伏特，就存在這幾顆大電容裡。剛斷電就碰，會觸電。', v: { n: 0 }, look: [-1.9, .9, 0, 1.75] },
+    { t: '先等 10 分鐘', s: '板子上有放電電路，會慢慢把電放掉。才過 5 分鐘，還有幾十伏特，不要急。', v: { n: 5 }, look: [.3, .1, 0, 1.05, .92] },
+    { t: '等完一定要量', s: '電錶轉到直流高電壓檔，量電容的正負兩端。降到 20 V 以下，才可以動手。', v: { n: 10 }, look: [.3, .1, 0, 1.05, .92] },
+    { t: '有時候等再久都沒用', s: '放電電路壞掉，電就一直留著。一樣等 10 分鐘，這台還有三百多伏特。沒有量就會出事。', v: { m: 1, n: 10 }, look: [.3, .1, 0, 1.05, .92] },
+    { t: '用電阻放電', s: '放電棒裡面有電阻，接在正負兩端 10 秒以上，電會變成熱放掉。放完再量一次。', v: { m: 2 }, look: [-1.4, -.5, 0, 1.3] },
+    { t: '不要用螺絲起子', s: '直接短路，電流一瞬間衝出來，會噴火花、燙傷手、打壞板子。有 R32 洩漏，還可能起火。', v: { m: 3 }, look: [-1.9, -.8, 0, 1.5] },
+    { t: '運轉電容也一樣', s: '定頻機的運轉電容，正常時會經過線圈放掉。線圈斷線，或線已經拔掉，電就會一直留著。先放電、量過，再拿。', v: { m: 1, k: 1 }, look: [.4, 0, 0, 1.05, .95] }
+  ],
+  drill: { n: 4, make: () => shuffle([
+    ask('變頻室外機斷電滿 10 分鐘，電錶量到這個數字。下一步？', ['用電阻放電，再量一次', '可以動手了', '開電再關一次'], '滿 10 分鐘還有兩百多伏特，代表放電電路有問題。用放電棒接正負兩端，放完再量，20 V 以下才動手。', { V: 246, m: 1, h: 1 }, [.3, .1, 0, 1.05, .92]),
+    ask('斷電滿 10 分鐘，量到這個數字。可以拆板子了嗎？', ['可以，已經在 20 V 以下', '不行，還要等一小時', '不用量也可以拆'], '等滿 10 分鐘、量過 20 V 以下，兩件事都做到才動手。拆的時候一樣不要去摸電容的端子。', { V: 12, h: 1 }, [.3, .1, 0, 1.05, .92]),
+    ask('才斷電 3 分鐘，面板的燈都不亮了，客人在趕時間。看看電錶，可以拆了嗎？', ['還不能碰，繼續等', '燈不亮就是沒電', '戴手套就可以拆'], '燈不亮不代表沒電。現在還有一百多伏特，碰到一樣會觸電。等滿 10 分鐘再量。', { n: 3, h: 1 }, [.3, .1, 0, 1.05, .92]),
+    ask('學徒拿螺絲起子，要去碰電容的兩個端子放電。你怎麼說？', ['停，改用放電棒', '可以，碰一下就好', '起子包膠帶就可以'], '直接短路會噴火花，人會燙傷，板子也會壞。要用有電阻的放電棒，讓電慢慢放掉。', { m: 3, h: 1 }, [-1.6, -.4, 0, 1.25]),
+    ask('定頻機的運轉電容，線已經拔下來了。可以直接用手拿嗎？', ['先放電、量過再拿', '可以，線都拔了', '等一分鐘就可以'], '線拔掉之後，電沒有路可以走，反而會一直留在裡面。先用放電棒放電，再量一次。', { m: 1, k: 1, h: 1 }, [.4, 0, 0, 1.05, .95])
+  ]).slice(0, 4) },
+  build(S) {
+    S.floor(-3.3); const P = [-2.75, -.95], N = [-1.05, -.95], cx = [-3, -1.9, -.8]; let gl = [], sm = [];
+    const bd = S.group([0, 0, 0], () => {
+      S.box(4.7, 4.2, .14, 0x1b7a50, [-1.9, .1, -.35], { rad: .08, r: .7 }); [[-4.05, 2], [.25, 2], [-4.05, -1.8], [.25, -1.8]].forEach(q => S.cyl(.11, .2, C.st, [q[0], q[1], -.3], { ax: 'z', m: .6 }));
+      cx.forEach(x => { S.cyl(.47, 1.15, 0x23324a, [x, 1, .3], { ax: 'z', r: .35 }); S.cyl(.44, .03, C.st, [x, 1, .885], { ax: 'z', m: .6 }); gl.push(S.ring(.53, .07, C.ye, [x, 1, .86], { e: 0x000000 })); S.box(.12, .8, .02, C.wh, [x + .2, 1, .905], { sharp: true }).rotation.z = .4; });
+      [[P, C.hg], [N, C.bk]].forEach(([q, c]) => { S.box(.62, .62, .3, c, [q[0], q[1], -.15], { rad: .05 }); S.cyl(.17, .3, C.br, [q[0], q[1], .1], { ax: 'z', m: .7 }); });
+      S.tube([[-3, .5, -.22], [-3, .05, -.22], [P[0], -.2, -.22], [P[0], -.7, -.22]], .05, C.br, { bend: .1 }); S.tube([[-.8, .5, -.22], [-.8, .05, -.22], [N[0], -.2, -.22], [N[0], -.7, -.22]], .05, C.br, { bend: .1 }); S.tube([[-3, .1, -.22], [-.8, .1, -.22]], .03, C.br);
+      for (let i = 0; i < 6; i++) S.box(.06, .7, .5, C.dk, [-3.95 + i * .13, -1.25, 0], { sharp: true, m: .5 }); S.box(.5, .5, .35, C.bk, [-.1, -1.35, -.1], { rad: .04 }); S.box(.5, .34, .2, C.hg, [-1.9, -1.65, -.2], { rad: .04 }); [[-2.35, .1], [-1.5, .1], [-.1, .15], [-3.9, .1]].forEach((q, i) => S.cyl(.1, .24, i % 2 ? 0x23324a : C.hl, [q[0], q[1] - .25, -.18], { ax: 'z' }));
+    });
+    const P2 = [-2.3, 1.2], N2 = [-1.5, 1.2], rc = S.group([0, 0, 0], () => { S.cyl(1.05, 3.2, C.st, [-1.9, -1, 0], { m: .5, r: .35 }); S.cyl(1.08, .16, C.bk, [-1.9, .66, 0]); S.ring(1.05, .05, C.st, [-1.9, -2.55, 0], { ax: 'y', m: .5 }); gl.push(S.ring(1.1, .07, C.ye, [-1.9, .5, 0], { ax: 'y', e: 0 })); [P2, N2].forEach(q => S.box(.12, .5, .32, C.br, [q[0], 1, 0], { m: .7, rad: .03 })); S.board(1.35, 1.1, [-1.9, -.95, 1.07], (x, W, H) => { x.fillStyle = '#191a1c'; x.textAlign = 'center'; x.font = '900 46px ' + FONT; x.fillText('35 μF', W / 2, 62); x.font = '700 32px ' + FONT; x.fillText('450 VAC', W / 2, 112); }, { bare: true }); });
+    // 電錶和探棒
+    const dm = dmm(S, [3.3, -.1, 0]), lead = (a, b) => S.group([0, 0, 0], () => [a, b].forEach((e, i) => { S.tube([[3.3 + (i ? .4 : -.4), -1.4, .45], [3.3 + (i ? .4 : -.4), -2.3 - i * .25, 1.3], [1.4 - i * .3, -2.3 - i * .25, 1.7], [e[0] + .5, e[1] - .55, 1.3], [e[0] + .06, e[1] - .04, .3]], .055, i ? C.hg : C.bk, { bend: .7, m: 0 }); const r = S.cyl(.085, .8, i ? C.hg : C.bk, [e[0] + .3, e[1] - .32, .8]); r.rotation.set(-.9, 0, .5); })), l1 = lead(N, P), l2 = lead([N2[0], N2[1], 0], [P2[0], P2[1], 0]);
+    // 放電棒：兩根絕緣握把，中間是電阻
+    const rod = (a, b, y) => S.group([0, 0, 0], () => { const c = [(a[0] + b[0]) / 2, y, 1.25]; sm.push(S.box(1, .34, .34, C.wh, c, { rad: .08, e: 0 })); [a, b].forEach((e, i) => { const s = i ? 1 : -1; S.tube([[c[0] + s * .5, y, 1.25], [e[0] + s * .18, y, 1.25], [e[0] + s * .18, e[1] + .2, .9], [e[0], e[1], .3]], .05, C.ye, { bend: .2, m: 0 }); }); S.tube([[c[0], y - .17, 1.25], [c[0], y - .9, 1.6], [c[0] + .1, y - 1.5, 2]], .15, C.ye, { bend: .3, m: 0 }); }), r1 = rod(P, N, -1.75), r2 = rod(P2, N2, 1.95); r2.children.at(-1).visible = false;
+    // 螺絲起子和火花
+    const sd = S.group([0, 0, 0], () => { const s = S.cyl(.07, 2.5, C.st, [-1.75, -.9, .42], { ax: 'x', m: .7 }), h = S.cyl(.2, 1.2, C.hg, [.05, -.72, .42], { ax: 'x' }); s.rotation.z = Math.PI / 2 + .1; h.rotation.z = Math.PI / 2 + .1; });
+    S.dots(70, { r: .07, c: C.ye }, (i, t, q, dt, v) => { const s = t % 2.4 / .8, a = rnd(i) * TAU, d = (.3 + rnd(i, 1) * 1.5) * s, e = i % 2 ? P : N; q.x = e[0] + Math.cos(a) * d; q.y = e[1] + Math.sin(a) * d - s * s * .5; q.z = .5 + rnd(i, 2) * d * .7; q.c = i % 3 ? C.ye : C.hl; q.s = v && v.m === 3 && !v.k && s < 1 ? 1.2 - s : 0; });
+    // 存在電容裡的電
+    let U = 360; S.dots(90, { r: .065, c: C.ye }, (i, t, q, dt, v) => { const k = v && v.k, a = rnd(i) * TAU + t * (.5 + rnd(i, 1)), r = (.6 + rnd(i, 2) * .16), x = cx[i % 3]; if (k) { q.x = -1.9 + Math.cos(a) * 1.25; q.y = -2.4 + rnd(i, 3) * 2.9; q.z = Math.sin(a) * 1.25; } else { q.x = x + Math.cos(a) * r; q.y = 1 + Math.sin(a) * r; q.z = .1 + rnd(i, 3) * .8; } q.s = i / 90 < U / 360 ? 1 : 0; });
+    const lp = S.label('正極', [P[0], P[1] + .2, .3], 'h'), ln = S.label('負極', [N[0], N[1] + .2, .3]), lc = S.label('', [-1.9, 1.75, .5], 'y'), L = S.label('', [3.3, 1.75, .4], 'n'), R = S.label('', [-1.9, -2.95, 1.3], 'w'); let T0 = null, key = '', c0 = new T.Color(C.ye), c1 = new T.Color(C.st);
+    return (t, dt, v) => {
+      const m = v.m || 0, k = v.k || 0, top = k ? 311 : 360; if (m < 2) { T0 = null; U = v.V ?? (m === 1 ? top - (k ? 0 : 1.2 * (v.n || 0)) : top * Math.exp(-(v.n || 0) / 3.3)); } else { T0 ??= t; const q = (t - T0) % 9; U = m === 2 ? (q < 1.2 ? top : top * Math.exp(-(q - 1.2) * 1.5)) : top * (t % 2.4 < .1 ? 1 : .1); }
+      bd.visible = !k; rc.visible = !!k; l1.visible = !k && m < 2; l2.visible = !!k && m < 2; r1.visible = !k && m === 2; r2.visible = !!k && m === 2; sd.visible = !k && m === 3; lp.show(!k && m < 2); ln.show(!k && m < 2);
+      const f = clamp(U / 360, 0, 1); gl.forEach(g => { g.material.color.copy(c1).lerp(c0, Math.min(1, f * 1.6)); g.material.emissive.setRGB(f * .5, f * .36, 0); }); const hot = m === 2 ? clamp(1 - Math.abs(f - .45) * 1.7, 0, 1) : 0; sm.forEach(b => { b.material.emissive.setRGB(hot * .9, hot * .2, 0); });
+      const s = m === 3 ? '– – –' : Math.round(U) + ' V', safe = U <= 20; if (s + m + k !== key) { key = s + m + k; lcd(dm.d, [[s, 72, 50, m === 3 ? '#ffd21f' : safe ? '#7be0a5' : '#ff8a7a'], ['直流 DC', 102, 22]]); }
+      const hid = v.h && !v.open; L.show(!hid); lc.set(k ? '運轉電容' : hid ? '大電容' : safe ? '大電容：沒電了' : '大電容：還有電', safe && !hid ? 'n' : 'y'); L.set(m === 3 ? '不要這樣做' : safe ? '20 V 以下，可以動手' : '還不能碰', m === 3 || !safe ? 'h' : 'n');
+      R.show((m > 1 || k) && !hid).set(m === 3 ? '瞬間短路，噴火花' : m === 2 ? (safe ? '放完了，再量一次' : '電阻發熱，把電放掉') : '線拔掉了，電還在裡面', m === 3 ? 'h' : m === 2 && safe ? 'n' : 'w');
+    };
+  }
+});
+
 chapter('完整版');
 
 topic({
-  id: 'more', t: '還有 32 個主題', cam: [-20, 14], fit: [11.6, 6.4], at: [0, -.2, 0],
+  id: 'more', t: '還有 34 個主題', cam: [-20, 14], fit: [11.6, 6.4], at: [0, -.2, 0],
   k: '你現在看的是免費試用版。完整版還在準備中。',
-  p: ['全部 38 個 3D 主題，包括看錶抓故障、過熱度過冷度、充氮焊接、變頻、熱泵、冷凍庫和台灣法規。', '一步一步看的導覽，加上「換你判斷」的情境題。', '丙級術科三站，照步驟看 3D 該怎麼做、哪裡會被扣分。', '600 多題官方題附重點說明，答錯可以直接跳到對應的 3D。', '可以印出來的隨身卡和試運轉檢查表，整本都有朗讀。', '149 題觀念題，每題都有解說。試用版放了 25 題。'],
-  x: `<div class="poll" id="poll"><h3>花 10 秒告訴我你的想法</h3><p>完整版如果要付費，你會考慮嗎？</p><div class="pk" data-k="buy"><button>會考慮</button><button>看價錢</button><button>不會</button></div><p>最想看哪些主題？可以選好幾個</p><div class="pk" data-k="top"><button>看錶抓故障</button><button>過熱度</button><button>充氮焊接</button><button>變頻與定頻</button><button>熱泵暖氣與除霜</button><button>冷凍庫與冷藏庫</button><button>壓縮機三個接點怎麼量</button><button>電容與起動</button><button>第一站：電冰箱系統處理</button><button>第二站：分離式安裝</button><button>第三站：故障診斷</button><button>冷媒回收</button></div><button class="more cp" id="pollCopy"><span>複製我的回答</span><span aria-hidden="true">→</span></button><p id="pollSay" role="status">選好後按複製，貼到貼文底下留言，或傳回給分享連結給你的人。這個網頁不會收集你的資料。</p><textarea id="pollText" readonly hidden aria-label="你的回答"></textarea></div>`,
+  p: ['全部 41 個 3D 主題，包括室內機和室外機拆解、看錶抓故障、過熱度過冷度、充氮焊接、變頻、熱泵、冷凍庫和台灣法規。', '一步一步看的導覽，加上「換你判斷」的情境題。', '丙級術科三站，照步驟看 3D 該怎麼做、哪裡會被扣分。', '600 多題官方題附重點說明，答錯可以直接跳到對應的 3D。', '可以印出來的隨身卡和試運轉檢查表，整本都有朗讀。', '156 題觀念題，每題都有解說。試用版放了 28 題。'],
+  x: `<div class="poll" id="poll"><h3>花 10 秒告訴我你的想法</h3><p>完整版如果要付費，你會考慮嗎？</p><div class="pk" data-k="buy"><button>會考慮</button><button>看價錢</button><button>不會</button></div><p>最想看哪些主題？可以選好幾個</p><div class="pk" data-k="top"><button>室內機拆解</button><button>室外機拆解</button><button>看錶抓故障</button><button>過熱度</button><button>充氮焊接</button><button>變頻與定頻</button><button>熱泵暖氣與除霜</button><button>冷凍庫與冷藏庫</button><button>壓縮機三個接點怎麼量</button><button>電容與起動</button><button>第一站：電冰箱系統處理</button><button>第二站：分離式安裝</button><button>第三站：故障診斷</button><button>冷媒回收</button></div><button class="more cp" id="pollCopy"><span>複製我的回答</span><span aria-hidden="true">→</span></button><p id="pollSay" role="status">選好後按複製，貼到貼文底下留言，或傳回給分享連結給你的人。這個網頁不會收集你的資料。</p><textarea id="pollText" readonly hidden aria-label="你的回答"></textarea></div>`,
   build(S) {
     S.floor(-2.6); const g = S.group([0, -2.5, 0], () => { S.cyl(4.6, .2, C.dk, [0, 0, 0], { seg: 72 }); S.cyl(4.7, .08, C.ye, [0, -.08, 0], { seg: 72 }); });
     const ring = S.group([0, 0, 0], () => { S.group([-2.6, -.95, 0], () => S.outdoor([0, 0, 0])); S.comp([0, -1.2, 2.4], 1); S.tank([2.7, -1.3, .6]); S.gauge([0, -.6, -2.5]); });

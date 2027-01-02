@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>冷凍空調 3D 圖解 免費試用版</title>
-<meta name="description" content="冷媒怎麼流、壓力怎麼變，用會動的 3D 看。6 個主題免費看，附丙級官方學科題 1,062 題和模擬考。手機電腦直接開。">
+<meta name="description" content="冷媒怎麼流、壓力怎麼變，用會動的 3D 看。7 個主題免費看，附丙級官方學科題 1,062 題和模擬考。手機電腦直接開。">
 <meta property="og:title" content="冷凍空調 3D 圖解 免費試用版">
-<meta property="og:description" content="冷媒怎麼流、壓力怎麼變，用會動的 3D 看。6 個主題免費看，附丙級官方學科題 1,062 題和模擬考。手機電腦直接開。">
+<meta property="og:description" content="冷媒怎麼流、壓力怎麼變，用會動的 3D 看。7 個主題免費看，附丙級官方學科題 1,062 題和模擬考。手機電腦直接開。">
 <meta property="og:image" content="https://steve19860004.github.io/timeline-macrodroid-guide/hvac3d-img/cover.jpg">
 <meta property="og:url" content="https://steve19860004.github.io/timeline-macrodroid-guide/hvac3d-trial/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -135,6 +135,7 @@ body.say .paper{padding-bottom:96px}
 @media(orientation:landscape) and (max-height:560px){.card h2{font-size:22px}.lead{font-size:17px}.paper{padding-inline:18px;font-size:16px;gap:12px}.hd{padding-top:10px}}
 .card ul{padding:0;list-style:none;display:grid;gap:10px}.card li b{font-weight:900}
 .figs{display:flex;flex-wrap:wrap;gap:8px 24px}.figs div{display:grid}.figs b{font-size:23px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}.figs span{font-size:14px;color:var(--mut)}
+.dz{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border-radius:10px;background:#c92318;color:#fff;font-weight:900;text-decoration:none;line-height:1.35}.dz span{flex:none;text-decoration:underline;text-underline-offset:3px;font-weight:700}
 .warn{background:var(--ye);color:#191a1c;padding:12px 14px;border-radius:8px}.warn b{display:block}
 .card table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}.card th,.card td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}.card th{font-size:14px;color:var(--mut);white-space:nowrap}.card td:first-child{font-weight:700}
 .more{min-height:52px;border-radius:10px;background:var(--stage);font-weight:700;padding:8px 16px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -177,6 +178,7 @@ body.full{grid-template:"stage" minmax(0,1fr) "ctls" auto / minmax(0,1fr)!import
 <p>壓力溫度與 R32 循環數值用 CoolProp 物性程式計算，除了莫里爾圖用絕對壓力，其他都是表壓。除非另外寫明，範例條件是 R32、蒸發 7°C、冷凝 45°C、過熱度與過冷度各 5 K。變頻機的壓力會隨轉速變，現場請對照該機型的資料。</p>
 <p>施工數值取自<a href="https://costco.com.tw/mediapermalink/144873_pdf_02-240329">大金 R32 分離式安裝說明書</a>和<a href="https://br.fujitsu-general.com/tw/download/support/aircon/aocg090kmta-installmanual.pdf">富士通 AOCG090KMTA 安裝說明書</a>；每個機型不同，一律以手上那台的說明書和銘牌為準。</p>
 <p>安全分級依 ASHRAE 34；GWP 用 IPCC AR4 的 100 年值，不同版本的數字會不同。可燃範圍取自 <a href="https://engineering.purdue.edu/Herrick/about/news/Conferences/2024/Thursday%20Plenary%20-%20Bachir%20Bella.pdf">Purdue 會議簡報</a>。回收規定見<a href="https://6laws.net/6law/law3/%E6%B0%AB%E6%B0%9F%E7%A2%B3%E5%8C%96%E7%89%A9%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%95.htm">氫氟碳化物管理辦法</a>第 16 條與<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0020052">氟氯烴管理辦法</a>第 17、18 條。泵集時吸入空氣造成壓縮機爆炸的實驗，見<a href="https://heatpumpingtechnologies.org/?p=54317">國際能源署熱泵計畫的論文摘要</a>。</p>
+<p>電容放電和拆解順序，參考<a href="https://laundry.manualsonline.com/manuals/mfg/toshiba/rasm18eave.html?p=79">東芝</a>、<a href="https://www.manualslib.fr/manual/328291/Hitachi-Ram-60Qh4.html?page=134">日立</a>、<a href="https://manualslib.com/manual/1713719/Mitsubishi-Electric-Puhy-Hp72.html?page=75">三菱（20 V 以下、風吹風扇會再充電）</a>、<a href="https://s3.amazonaws.com/enter.mehvac.com/DAMRoot/Original/10003/MUY-A-NA_disassembly.pdf">三菱室外機拆解</a>、<a href="https://manualmachine.com/daikin/ftx35kevm/23854599-service-manual">大金室內機拆解</a>、<a href="https://manualslib.com/manual/908448/Panasonic-Cs-Mre7mke.html?page=83">國際牌風扇</a>的維修手冊。不同機型會不一樣，畫面上的電壓下降速度是示意。</p>
 <p>除霜和結冰的判斷，參考 ACHR News 的<a href="https://www.achrnews.com/articles/135634-causes-of-and-cures-for-an-iced-evaporator">盤管結冰原因</a>和<a href="https://www.achrnews.com/articles/164021-troubleshooting-frosty-freezer-problems">冷凍庫結霜排除</a>。情境題只放最常見的原因，實際要以量測結果為準。</p>
 <p>丙級檢定：學科題目和答案出自勞動部勞動力發展署技能檢定中心公開題庫，文字檔取自 <a href="https://github.com/lalawgwg99/cert-quiz-tw">cert-quiz-tw</a>；<a href="https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg027222/ch08/type2/gov82/num22/images/Eg01.pdf">技能檢定規範</a>、<a href="https://www.taivs.tp.edu.tw/static/webroot/G160013309932120/application/NW172429794256920.pdf">術科應檢參考資料（108 年 10 月修訂）</a>、<a href="https://skill.tcte.edu.tw/">116 年度報名網站</a>。各梯次有沒有開丙級和費用，取自<a href="https://longepass.com/courses/c00100">民間整理的 116 年度職類查詢</a>，報名前請再對一次官方簡章。</p>
 <p>3D 場景是為了看懂原理畫的示意，零件比例和流速經過簡化。</p>
