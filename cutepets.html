@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>萌寵樂園 3D｜Android 下載與玩法教學｜冷氣師傅秉承的工具箱</title>
-<meta name="description" content="讓小朋友照顧幼貓、兔子、老鼠與小企鵝。看 3D 互動和換裝影片，下載 Android APK，學會餵食、洗澡、玩六款小遊戲與收集 24 個姿勢。離線遊玩，無廣告。">
+<meta name="description" content="讓小朋友照顧幼貓、兔子、老鼠與小企鵝。看三階段成長、自由探索和換裝影片，下載 Android APK，學會餵食、洗澡、玩六款小遊戲與收集 24 個姿勢。離線遊玩，無廣告。">
 <link rel="canonical" href="https://steve19860004.github.io/timeline-macrodroid-guide/cutepets.html">
-<meta property="og:title" content="萌寵樂園｜今天，帶誰去尋寶？">
-<meta property="og:description" content="四隻 3D 小動物、每日任務、戶外尋寶、家具裝潢和六款小遊戲。Android 離線遊玩，無廣告。">
+<meta property="og:title" content="萌寵樂園｜從森林出發，一起跑到海邊！">
+<meta property="og:description" content="四隻 3D 小動物、三階段成長、自由探索與小鳥救援、家具裝潢和六款小遊戲。Android 離線遊玩，無廣告。">
 <meta property="og:image" content="https://steve19860004.github.io/timeline-macrodroid-guide/assets/cutepets-390/faces.jpg">
 <meta property="og:url" content="https://steve19860004.github.io/timeline-macrodroid-guide/cutepets.html">
 <meta name="theme-color" content="#0c3350">
@@ -64,6 +64,12 @@ h2 i{vertical-align:2px}.meta{font-size:13px}footer .w{gap:10px}#tip{min-height:
 .questShots img{width:100%;height:auto;border-radius:18px;display:block}
 .questShots strong{display:block;color:var(--green);margin:12px 0 5px}
 @media(max-width:640px){.questShots{grid-template-columns:1fr}.questShots article{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:16px}}
+.growthPick{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.growthPick button{font:inherit;cursor:pointer;border-radius:30px;border:1px solid #aacdc5;background:white;color:#14594a;padding:9px 15px}
+.growthPick [aria-pressed=true]{background:#195e50;color:white}
+.growthStrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,20px);max-width:840px;margin:0 auto 32px}
+.growthStrip img{display:block;width:100%;height:auto;aspect-ratio:390/440;object-fit:cover;object-position:50% 40%;border-radius:16px}
+.growthStrip div{text-align:center;color:#165444;font-weight:750}
 </style>
 </head>
 <body>
@@ -73,10 +79,10 @@ h2 i{vertical-align:2px}.meta{font-size:13px}footer .w{gap:10px}#tip{min-height:
 <div>
 <div class="kicker">ANDROID　·　完全離線　·　無廣告</div>
 <h1>萌寵樂園<small>3D</small></h1>
-<p class="lead">今天，帶誰去尋寶？</p>
-<p class="intro">摸摸小貓的頭，看牠瞇起眼睛。換兔子上場，點一下小腳，看看那對長耳朵怎麼跟著跳！每天陪牠長大，去森林找寶物，再用賺來的星星替客廳換張新沙發。</p>
+<p class="lead">從森林出發，一起跑到海邊！</p>
+<p class="intro">養大一隻小動物，陪牠穿越森林和公園，撿貝殼、送小鳥回家。三個地方都拿到獎章後，回公園北邊找寶箱。</p>
 <div class="row"><a class="cta" href="https://github.com/steve19860004/cute-pets/releases/latest/download/CutePets.apk">↓ 下載 Android APK</a><a href="#watch">▷ 看遊戲影片</a></div>
-<div class="meta">v4.1.0　·　Android 7.0 以上　·　39.5 MB</div>
+<div class="meta">v4.2.0　·　Android 7.0 以上　·　39.5 MB</div>
 </div>
 <figure aria-label="切換寵物，看看牠最愛什麼">
 <div class="scene"><div class="sun"></div><img id="pet" src="assets/cutepets-390/kitten.webp" alt="小紫貓的虎斑幼貓造型"><span id="food">最愛吃魚</span></div>
@@ -103,10 +109,20 @@ h2 i{vertical-align:2px}.meta{font-size:13px}footer .w{gap:10px}#tip{min-height:
 </dl></div>
 <img loading="lazy" src="assets/cutepets-390/faces.jpg" alt="3D 遊戲特寫，虎斑幼貓、白鼻斑兔子、棕色小鼠和企鵝幼鳥">
 </section>
-<h3>從生活手帳開始，陪小紫貓過一天</h3>
+<h3>從幼年到長大，哪裡變了？</h3>
+<p>選一隻寵物，比比看牠的頭身、四肢和耳朵。四隻寵物各有三套 Blender 成長模型與骨架。遊戲裡的成長值達到 12 和 45 就會進入下一階段。</p>
+<div class="growthPick" aria-label="選擇成長照片"><button aria-pressed="true">小紫貓</button><button aria-pressed="false">粉紅兔</button><button aria-pressed="false">嚕嚕鼠</button><button aria-pressed="false">胖企鵝</button></div>
+<div class="growthStrip"><div><img loading="lazy" src="assets/cutepets-420/kittenAge0.png" width="390" height="720" alt="小紫貓幼年">幼年</div><div><img loading="lazy" src="assets/cutepets-420/kittenAge1.png" width="390" height="720" alt="小紫貓少年">少年</div><div><img loading="lazy" src="assets/cutepets-420/kittenAge2.png" width="390" height="720" alt="小紫貓長大">長大</div></div>
+<h3>帶寵物出門，走遍三個地方</h3>
+<p>在 3D 小屋點「生活」再選「戶外探索」。三區相連，從森林就能走到海邊。親密度達 5 和 15 後，可以直接從公園或海灘出發。</p>
 <div class="questShots">
+<article><img loading="lazy" src="assets/cutepets-420/forest420.png" width="720" height="1280" alt="松果森林裡的蘑菇與左下角搖桿"><div><strong>左手移動，右手跳躍</strong>拖搖桿或點地面前進，左右滑動轉向。按快跑加速，遇到木頭就跳過去。點左上角地圖也能指定目的地。</div></article>
+<article><img loading="lazy" src="assets/cutepets-420/petals420.png" width="720" height="1280" alt="小紫貓靠近晴空公園的向日葵"><div><strong>跟著黃色箭頭</strong>點右上方目標，靠近後按右下角互動。每區採集三件得 2 星，第一次另加 2 星。出發前可先看冒險簿，回小屋會重置這一趟的採集數。</div></article>
+<article><img loading="lazy" src="assets/cutepets-420/beach420.png" width="720" height="1280" alt="小紫貓在貝殼海灘採集完成，首次獲得四顆星"><div><strong>送小鳥回家，找寶箱</strong>發現黃色小鳥就靠近救援，帶牠回同區的鳥巢，每區首次得 3 星。三地獎章集滿後，到公園北方開一次寶箱，再拿 5 星。</div></article>
+</div>
+<h3>從生活手帳開始，陪小紫貓過一天</h3>
+<div class="questShots" style="max-width:600px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
 <article><img loading="lazy" width="720" height="1280" src="assets/cutepets-410/journalDone.png" alt="生活手帳顯示三項打勾的每日任務和五顆星獎勵"><div><strong>照顧牠，看牠慢慢長大</strong>在 3D 小屋上方點「生活」。摸摸頭、餵食或一起玩，累積成長和親密度。成長到 12 進入少年期，到 45 就長大了。每天完成三項任務，記得回手帳領 5 顆星。</div></article>
-<article><img loading="lazy" width="720" height="1280" src="assets/cutepets-410/park410.png" alt="小紫貓在晴空公園找蘋果，左上方有一顆紅蘋果"><div><strong>找找看，蘋果在哪裡？</strong>先去松果森林，親密度到 5 就能撒嬌、去晴空公園，到 15 再去貝殼海灘。照下方提示找對三次，拿 2 顆星。每個地點第一次過關再多 2 顆。</div></article>
 <article><img loading="lazy" width="720" height="1280" src="assets/cutepets-410/cozy.png" alt="海洋沙發和粉紅花瓣地毯擺在小紫貓的客廳"><div><strong>讓四隻小夥伴住得更舒服</strong>點「生活」裡的「布置客廳」。2 顆星就能買花瓣地毯，5 顆星能換海洋沙發。五件家具都能免費收起再擺回。每隻寵物各自長大，家具、星星和每日任務全家共用。</div></article>
 </div>
 <h3>試試看，幫粉紅兔拿到第一頂皇冠</h3>
@@ -117,19 +133,19 @@ h2 i{vertical-align:2px}.meta{font-size:13px}footer .w{gap:10px}#tip{min-height:
 </div>
 <section id="install">
 <h2><i>3</i>請家長協助安裝</h2>
-<ol><li>用 Android 手機下載 <a href="https://github.com/steve19860004/cute-pets/releases/download/v4.1.0-build11/CutePets.apk">萌寵樂園 v4.1.0 安裝檔</a>。檔名為 <code>CutePets.apk</code>。</li>
+<ol><li>用 Android 手機下載 <a href="https://github.com/steve19860004/cute-pets/releases/download/v4.2.0-build12/CutePets.apk">萌寵樂園 v4.2.0 安裝檔</a>。檔名為 <code>CutePets.apk</code>。</li>
 <li>下載完成後開啟檔案。若系統要求授權，確認來源是本頁連結的 GitHub 專案，再允許這次使用的瀏覽器或檔案管理程式安裝。安裝後可關閉該授權。</li>
 <li>選「安裝」或「更新」，完成後開啟「萌寵樂園」。安裝好就能離線玩。iPhone 和 iPad 無法安裝 APK。</li></ol>
 <p class="note"><b>已安裝正式版？</b>從舊版更新時請直接點「更新」，保留原有進度。開發版 <code>tw.local.cutepets.studio</code> 與正式版分開存檔，進度不會自動轉移。</p>
-<details><summary>3D 畫面沒有出現，怎麼辦？</summary><p>若使用 v3.9.0 時只見按鈕、看不到動物，請先直接安裝 v4.1.0 更新，無須解除安裝或清除資料。此版已在 MuMu Android 15 模擬器驗證。3D 畫面需要支援 WebGL 2 的 Android System WebView。請先更新系統的 WebView 和 Chrome，再重新開啟遊戲。也可在房間上方切換「經典版」。</p></details>
-<details><summary>怎麼核對下載檔？</summary><p>正式套件為 <code>tw.local.cutepets</code>。可比對 <a href="https://github.com/steve19860004/cute-pets/releases/tag/v4.1.0-build11">GitHub 發布紀錄</a>與本版 APK 的 SHA-256。</p><code>23805fa1a60099c022aa01639516c0c81ab4038760c6e8c323716d45f1175f24</code></details>
+<details><summary>3D 畫面沒有出現，怎麼辦？</summary><p>若使用 v3.9.0 時只見按鈕、看不到動物，請先直接安裝 v4.2.0 更新，無須解除安裝或清除資料。此版已在 MuMu Android 15 模擬器驗證。3D 畫面需要支援 WebGL 2 的 Android System WebView。請先更新系統的 WebView 和 Chrome，再重新開啟遊戲。也可在房間上方切換「經典版」。</p></details>
+<details><summary>怎麼核對下載檔？</summary><p>正式套件為 <code>tw.local.cutepets</code>。可比對 <a href="https://github.com/steve19860004/cute-pets/releases/tag/v4.2.0-build12">GitHub 發布紀錄</a>與本版 APK 的 SHA-256。</p><code>d64f3f316053a6610dc61e5da76434a4eb95aaf99776fef4279380ef8ef01dc2</code></details>
 </section>
 <section id="parents">
 <h2><i>4</i>給家長的使用說明</h2>
 <p>首頁右上角的鎖頭要按住 <b>2 秒</b>才會開啟家長專區。可調整音效與音樂、查看收集進度或離開 App。清除進度也會清掉成長、親密度、星星和家具。更新版本請直接覆蓋安裝。</p>
 <p class="note">遊戲沒有網路權限、廣告或內購，不用註冊。進度存在裝置內。這個介紹頁的影片和下載連結需要網路。</p>
 <details><summary>想讓孩子留在遊戲裡？</summary><p>如果手機支援「螢幕固定」，可在系統設定搜尋「固定」，依裝置提示啟用。開啟遊戲後，在最近使用的 App 清單點選萌寵樂園圖示，選「固定」。</p></details>
-<details><summary>更新紀錄與開源授權</summary><p><b>v4.1.0</b>　生活手帳記錄成長和親密度。新增每日任務、三地尋寶和五件客廳家具。</p><p><b>v4.0.0</b>　新增 12 個心願、四頂寶石皇冠、記腳印和六枚遊戲獎章。</p><p><b>v3.9.1</b>　修正部分 Android WebView 將遊戲畫面縮至零高度，導致看不到寵物的問題。</p><p><b>v3.9.0</b>　加入 3D 小屋、互動換裝、跑跳、3D 圖鑑與五款 3D 小遊戲。經典版仍可使用，兩種衣櫥分開記錄。</p><p><b>v2.1.0</b>　更新字型、按鈕及整套換裝圖片。</p><p><b>v2.0 系列</b>　加入生活照顧、衣櫥與小遊戲。</p><p><b>v1.0.0</b>　推出四隻動物、貼紙收集與家長專區。</p><p>本專案採用 GPLv3 授權。<a href="https://github.com/steve19860004/cute-pets">原始碼</a> · <a href="https://github.com/steve19860004/cute-pets/blob/main/STUDIO.md">3D 模型製作說明</a></p></details>
+<details><summary>更新紀錄與開源授權</summary><p><b>v4.2.0</b>　四隻寵物各有三個成長階段與獨立骨架。新增相連的戶外地圖、自由移動、採集、救援與寶箱。</p><p><b>v4.1.0</b>　生活手帳記錄成長和親密度。新增每日任務、三地尋寶和五件客廳家具。</p><p><b>v4.0.0</b>　新增 12 個心願、四頂寶石皇冠、記腳印和六枚遊戲獎章。</p><p><b>v3.9.1</b>　修正部分 Android WebView 將遊戲畫面縮至零高度，導致看不到寵物的問題。</p><p><b>v3.9.0</b>　加入 3D 小屋、互動換裝、跑跳、3D 圖鑑與五款 3D 小遊戲。經典版仍可使用，兩種衣櫥分開記錄。</p><p><b>v2.1.0</b>　更新字型、按鈕及整套換裝圖片。</p><p><b>v2.0 系列</b>　加入生活照顧、衣櫥與小遊戲。</p><p><b>v1.0.0</b>　推出四隻動物、貼紙收集與家長專區。</p><p>本專案採用 GPLv3 授權。<a href="https://github.com/steve19860004/cute-pets">原始碼</a> · <a href="https://github.com/steve19860004/cute-pets/blob/main/STUDIO.md">3D 模型製作說明</a></p></details>
 <a class="support" href="support.html?app=cutepets">支持開發・回報問題　→</a>
 </section>
 </main>
@@ -143,6 +159,14 @@ choices.forEach((b,i)=>b.onclick=()=>{
  choices.forEach(x=>x.setAttribute('aria-pressed',String(b===x)))
  document.querySelector('#food').textContent='最愛吃'+food
  document.querySelector('#tip').textContent=b.textContent+'最愛吃'+food+'。'+hint
+})
+const ageButtons=document.querySelectorAll('.growthPick button')
+ageButtons.forEach((button,i)=>button.onclick=()=>{
+ ageButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+ document.querySelectorAll('.growthStrip img').forEach((img,k)=>{
+  img.src='assets/cutepets-420/'+pets[i][0]+'Age'+k+'.png'
+  img.alt=button.textContent+['幼年','少年','長大'][k]
+ })
 })
 const movies=document.querySelectorAll('video')
 movies.forEach(v=>v.addEventListener('play',()=>movies.forEach(x=>{if(x!==v)x.pause()})))
