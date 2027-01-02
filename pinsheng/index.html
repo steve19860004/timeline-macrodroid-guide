@@ -445,6 +445,20 @@ p{margin:.5em 0}
 .svc ul{padding-left:1.1em;margin:10px 0 14px;color:var(--sub);font-size:16px}
 .svc .from{font-size:15px;color:var(--sub)}.svc .from b{font-size:24px;color:var(--ink)}
 .svc .btn{width:100%;margin-top:12px;min-height:48px;font-size:16px}
+/* size */
+.size{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:start}
+.size label.q{display:block;font-weight:700;margin:20px 0 8px}
+.size .num{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.size input[type=number]{width:130px;min-height:54px;padding:8px 14px;font:inherit;font-size:24px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px}
+.size input[type=number]:focus-visible{outline:3px solid #8cc0f5;outline-offset:2px}
+.size .opt{display:flex;align-items:center;gap:10px;min-height:46px;font-size:17px;cursor:pointer}
+.size .opt input{width:22px;height:22px;accent-color:var(--blue)}
+.sizeout{background:var(--deep);color:#fff;border-radius:16px;padding:26px}
+.sizeout p{color:#c4d8ee}.sizeout .kw{font-size:clamp(40px,6vw,58px);font-weight:900;line-height:1.1;color:#fff}
+.sizeout dl{margin:18px 0;border-top:1px solid rgba(255,255,255,.25)}
+.sizeout dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.sizeout dt{color:#c4d8ee}.sizeout dd{margin:0;font-weight:700;text-align:right}
+.sizeout .btn{width:100%}
 /* prices */
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:22px 0 14px;padding-bottom:4px}
 .tab{flex:none;min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:700;color:var(--sub);cursor:pointer}
@@ -493,7 +507,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
  .art{max-width:460px;margin:0 auto}
  .bar nav{display:none}
  .svc,.why{grid-template-columns:minmax(0,1fr)}
- .info{grid-template-columns:minmax(0,1fr)}
+ .info,.size{grid-template-columns:minmax(0,1fr)}
  .flow{grid-template-columns:minmax(0,1fr);gap:16px}.flow::before{display:none}
  .st{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;text-align:left;align-items:center;padding:0}.st i{margin:0}
  .acts .btn{flex:1 1 100%}
@@ -517,7 +531,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
  <div class="wrap">
   <div class="bar">
    <a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#fff"/><g stroke="#0b6bcb" stroke-width="3" stroke-linecap="round"><path d="M20 8v24M9.6 14l20.8 12M9.6 26l20.8-12"/></g></svg>品盛冷氣行</a>
-   <nav aria-label="主選單"><a href="#svc">服務項目</a><a href="#price">價目表</a><a href="#flow">服務流程</a><a href="#info">服務區域</a><a href="#faq">常見問題</a></nav>
+   <nav aria-label="主選單"><a href="#svc">服務項目</a><a href="#size">坪數試算</a><a href="#price">價目表</a><a href="#flow">服務流程</a><a href="#info">服務區域</a><a href="#faq">常見問題</a></nav>
   </div>
   <div class="hero">
    <div>
@@ -573,14 +587,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
   <p class="lead">家用分離式、窗型、吊隱式冷氣都可以做。到府前先報價，現場若需要額外處理，會先說明價格，您同意才施工。</p>
   <div class="svc">
    <article><div class="ic"><svg><use href="#i-snow"/></svg></div><h3>冷氣安裝</h3>
-    <ul><li>新機安裝、換機拆舊、移機</li><li>依冷氣 kW 數分級計價</li><li>含 5 米銅管、明管施工</li></ul>
+    <ul><li>新機安裝、換機拆舊、移機</li><li>依冷氣 kW 數分級計價</li><li>含 5 米銅管、明管施工</li><li>可配合裝潢配管、收邊</li></ul>
     <div class="from">分離式安裝 <b>$4,500</b> 起／台</div><a class="btn b-or" data-form href="#">填單估價</a></article>
    <article><div class="ic"><svg><use href="#i-drop"/></svg></div><h3>清洗保養</h3>
-    <ul><li>分離式掛洗、拆洗，窗型清洗</li><li>完工附清洗前後照片報告</li><li>到期主動提醒下次保養</li></ul>
+    <ul><li>分離式掛洗、拆洗，窗型清洗</li><li>完工附清洗前後照片報告</li><li>到期主動提醒下次保養</li><li>公司行號可談定期保養</li></ul>
     <div class="from">分離式掛洗 <b>$1,500</b>／台</div><a class="btn b-or" data-book href="#">預約清洗</a></article>
    <article><div class="ic"><svg><use href="#i-tool"/></svg></div><h3>維修檢測</h3>
     <ul><li>不冷、漏水、異音、跳電、故障碼</li><li>量電流、壓力、溫差找出原因</li><li>有維修就不另收檢測費</li></ul>
     <div class="from">到府檢測 <b>$600</b></div><a class="btn b-or" data-form href="#">填寫問題</a></article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="size" style="padding-top:0">
+ <div class="wrap size">
+  <div><h2>這個房間要裝多大台？</h2>
+   <p class="lead">填坪數就能先抓大概的冷氣大小和安裝費。</p>
+   <label class="q" for="ping">房間坪數</label>
+   <div class="num"><input type="number" id="ping" inputmode="decimal" min="1" max="60" step="0.5" value="5"> 坪</div>
+   <label class="q">房間狀況（沒有就不用勾）</label>
+   <label class="opt"><input type="checkbox" id="roof"> 頂樓</label>
+   <label class="opt"><input type="checkbox" id="west"> 下午會西曬</label>
+  </div>
+  <div class="sizeout" aria-live="polite">
+   <p>建議冷房能力</p><div class="kw" id="kwOut">2.9 kW</div>
+   <dl><div><dt>分離式安裝費</dt><dd id="kwSplit"></dd></div><div><dt>窗型安裝費</dt><dd id="kwWin"></dd></div></dl>
+   <p id="kwNote">安裝費不含冷氣機。人多、挑高、大片窗戶或開放式空間要再加大，實際大小由師傅看過現場再確認。</p>
+   <a class="btn b-or" data-form href="#">填單請師傅確認</a>
   </div>
  </div>
 </section>
@@ -611,7 +644,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
   <div class="flow">
    <div class="st"><i>1</i><div><b>線上預約或填單</b><span>點一點，約 1 分鐘</span></div></div>
    <div class="st"><i>2</i><div><b>確認價格時間</b><span>清洗直接排好，問題師傅報價</span></div></div>
-   <div class="st"><i>3</i><div><b>到府施工</b><span>額外處理先問過您</span></div></div>
+   <div class="st"><i>3</i><div><b>到府施工</b><span>先鋪保護，額外處理先問過您</span></div></div>
    <div class="st"><i>4</i><div><b>完工報告</b><span>前後照片、檢查結果</span></div></div>
    <div class="st"><i>5</i><div><b>保養提醒</b><span>該洗冷氣時通知您</span></div></div>
   </div>
@@ -715,6 +748,19 @@ function show(i){tabs.querySelectorAll('.tab').forEach((t,j)=>t.setAttribute('ar
   tb.innerHTML=P[i][1].map(([n,s,v])=>{const pv=PRICE_PROMO[n];return`<tr><td>${esc(n)}${pv?'<span class="tagp">活動價</span>':''}${s?`<small>${esc(s)}</small>`:''}</td><td>${pv?`<s>${esc(money(v))}</s>${esc(money(pv))}`:esc(money(v))}</td></tr>`}).join('')}
 tabs.innerHTML=P.map((p,i)=>`<button class="tab" role="tab" data-i="${i}">${esc(p[0])}</button>`).join('');
 tabs.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(+t.dataset.i));show(0);
+
+/* 坪數試算：一般每坪 500 kcal/h，頂樓、西曬各加 100；860 kcal/h = 1 kW。安裝費直接用上面的價目表 */
+const $=id=>document.getElementById(id);
+function size(){
+  const n=parseFloat($('ping').value),ok=n>0&&n<=60;
+  if(!ok){$('kwOut').textContent='請填 1–60 坪';$('kwSplit').textContent=$('kwWin').textContent='–';return}
+  const kw=Math.max(2.2,Math.round(n*(500+($('roof').checked?100:0)+($('west').checked?100:0))/86)/10); /* 2.2 kW 是價目表最小一級 */
+  const pick=(rows,last)=>{const f=rows.find(([t])=>{const m=t.match(/–([\d.]+) kW/);return m&&kw<=+m[1]});return f?money(f[2]):last};
+  $('kwOut').textContent='約 '+kw.toFixed(1)+' kW';
+  $('kwSplit').textContent=pick(P[0][1],'現場報價');
+  $('kwWin').textContent=pick(P[1][1],kw<=11?money(P[1][1][4][2]):'建議改分離式');
+}
+['ping','roof','west'].forEach(i=>$(i).addEventListener('input',size));size();
 }
 </script>
 </body>
